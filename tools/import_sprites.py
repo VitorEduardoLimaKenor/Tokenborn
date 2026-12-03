@@ -25,6 +25,7 @@ SPRITES = {
     "hollerina.png": ("assets/sprites/npcs/hollerina.png", 640),
     "boolinho.png": ("assets/sprites/npcs/boolinho.png", 520),
     "zusen.png": ("assets/sprites/npcs/zusen.png", 680),
+    "atanasio.png": ("assets/sprites/npcs/atanasio.png", 640),
     "hedra.png": ("assets/sprites/npcs/hedra.png", 640),
     "adelace.png": ("assets/sprites/npcs/adelace.png", 680),
     "von_neumar.png": ("assets/sprites/npcs/von_neumar.png", 640),
