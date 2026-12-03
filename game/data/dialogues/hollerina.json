@@ -21,7 +21,8 @@
     },
     {
       "all": [
-        "talked_hollerina"
+        "talked_hollerina",
+        "area_hollerith_open"
       ],
       "none": [
         "cards_quest_started"
