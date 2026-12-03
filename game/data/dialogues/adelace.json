@@ -9,7 +9,7 @@
   "nodes": {
     "intro": {
       "speaker": "adelace",
-      "text": "Você acordou! Bem-vinda, ou bem-vindo, {nome}. Eu sou a Arquimaga Adelace, da Ordem de Dartmoor.",
+      "text": "Você acordou! Bem-vinda, ou bem-vindo, {nome}. Eu sou a Arquimaga Adelace, da *Ordem de Dartmoor*.",
       "next": "i2"
     },
     "i2": {
@@ -19,7 +19,7 @@
     },
     "i3": {
       "speaker": "adelace",
-      "text": "Esse pedacinho se chama *token*. É com tokens que as IAs leem e escrevem. Você nasceu do último token limpo da Rede.",
+      "text": "Esse pedacinho se chama *token*. É com tokens que as IAs leem e escrevem. Você nasceu do último token limpo da *Rede*.",
       "next": "i4"
     },
     "i4": {

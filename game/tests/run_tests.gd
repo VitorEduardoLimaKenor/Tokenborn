@@ -18,6 +18,7 @@ func _ready() -> void:
 	_test_corrupted_save()
 	_test_formatting()
 	_test_dialogue_files()
+	_test_codex()
 	await _test_dialogue_flow()
 	await _test_player_stays_inside_babbagem()
 
@@ -187,3 +188,38 @@ func _test_dialogue_flow() -> void:
 	await _talk_through("adelace", "adelace", true)
 	check(SaveManager.has_flag("met_adelace") and SaveManager.has_flag("quest_explore_babbagem"), "Adelace inicia a missão")
 	check(int(SaveManager.read_slot(1)["player"]["tokens"]) == 10, "Adelace dá 10 tokens e o jogo é salvo")
+
+
+func _test_codex() -> void:
+	var ids := {}
+	var cats := CodexData.categories().map(func(c): return c["id"])
+	for e in CodexData.entries():
+		check(not ids.has(e["id"]), "página %s não repete id" % e["id"])
+		ids[e["id"]] = true
+		check(e.get("category") in cats, "página %s tem categoria válida" % e["id"])
+		check(str(e.get("body", "")).count("*") % 2 == 0, "página %s sem '*' sobrando" % e["id"])
+		if e.has("sprite"):
+			check(ResourceLoader.exists(e["sprite"]), "imagem da página %s existe" % e["id"])
+	# Every highlighted term in the dialogues opens a Códex page.
+	var dir := DirAccess.open(DialogueData.DIALOGUES_DIR)
+	for file in dir.get_files():
+		if not file.ends_with(".json"):
+			continue
+		for node in DialogueData.load_dialogue(file.get_basename()).get("nodes", {}).values():
+			for term in CodexData.terms_in(str(node.get("text", ""))):
+				check(CodexData.id_for_term(term) != "", "termo '%s' (%s) tem página no Códex" % [term, file])
+	# Each talking character has a page.
+	for c in DialogueData.characters():
+		if c != "player":
+			check(not CodexData.entry("char_" + c).is_empty(), "personagem %s tem página no Códex" % c)
+
+	SaveManager.new_game(1, _sample_player("Ada"))
+	check(CodexData.unlocked_count() == 0, "Códex começa vazio")
+	var new_titles := CodexData.unlock_terms("Isso é um *token* e também *dados*.")
+	check(new_titles.size() == 2 and CodexData.is_unlocked("token"), "termos destacados desbloqueiam páginas")
+	check(CodexData.unlock_terms("*token* de novo").is_empty(), "página já aberta não conta como nova")
+	check(CodexData.unread_count() == 2, "páginas novas ficam como não lidas")
+	CodexData.mark_read("token")
+	SaveManager.save_game()
+	SaveManager.load_game(1)
+	check(CodexData.is_read("token") and not CodexData.is_read("dados"), "progresso do Códex fica salvo")

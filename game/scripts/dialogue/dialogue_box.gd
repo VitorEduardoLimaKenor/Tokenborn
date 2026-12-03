@@ -22,6 +22,8 @@ var _name_label: Label
 var _text: RichTextLabel
 var _choices: VBoxContainer
 var _hint: Label
+var _root: Control
+var _codex_note: PanelContainer
 
 
 ## Opens the conversation `dialogue_id` with the character `character_id`.
@@ -31,6 +33,8 @@ func start(dialogue_id: String, character_id: String) -> void:
 	var player: Dictionary = SaveManager.data.get("player", {})
 	_player_name = str(player.get("name", "Lumen"))
 	_build(player.get("appearance", {}))
+	if CodexData.unlock("char_" + character_id):
+		_note_codex([CodexData.entry("char_" + character_id)["title"]])
 	_show(DialogueData.start_node(_dialogue, SaveManager.has_flag))
 
 
@@ -42,6 +46,7 @@ func _build(appearance: Dictionary) -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.gui_input.connect(_on_root_input)
 	add_child(root)
+	_root = root
 
 	# Darken the scene, more at the bottom where the text is.
 	var shade := TextureRect.new()
@@ -139,6 +144,33 @@ func _show(key: String) -> void:
 		SaveManager.set_flag(flag)
 	if _node.has("give_tokens"):
 		SaveManager.add_tokens(int(_node["give_tokens"]))
+	var new_pages := CodexData.unlock_terms(str(_node.get("text", "")))
+	if not new_pages.is_empty():
+		_note_codex(new_pages)
+
+
+## "New in the Códex" note in the top-right corner.
+func _note_codex(titles: Array) -> void:
+	if _codex_note:
+		_codex_note.queue_free()
+	_codex_note = PanelContainer.new()
+	_codex_note.theme_type_variation = "GlowPanel"
+	_codex_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	_codex_note.add_child(v)
+	v.add_child(UiTheme.label("◆ Novo no Códex", "AccentLabel", 16))
+	v.add_child(UiTheme.label(", ".join(titles), "", 18))
+	_codex_note.position = Vector2(1280 - 40, 24)
+	_root.add_child(_codex_note)
+	await get_tree().process_frame
+	if not is_instance_valid(_codex_note):
+		return
+	_codex_note.position.x = 1280 - _codex_note.size.x - 24
+	var note := _codex_note
+	var tw := note.create_tween()
+	tw.tween_interval(3.0)
+	tw.tween_property(note, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(note.queue_free)
 
 
 func _process(delta: float) -> void:

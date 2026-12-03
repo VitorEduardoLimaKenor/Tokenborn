@@ -86,9 +86,17 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - **Secundárias:** cada uma reforça um conceito, com escolhas de diálogo que têm resposta certa ou errada
   (errar não pune forte: gera uma explicação e uma recompensa menor).
 
-### 7. Códex
-- Enciclopédia desbloqueada ao encontrar inimigos, itens, conceitos e personagens.
-- Cada página tem: explicação simples, exemplo da vida real e "quem inspirou" (no caso dos aliados).
+### 7. Códex (implementado)
+- Enciclopédia em `game/data/codex.json`, em 3 categorias: **Conceitos de IA**, **Personagens** e **Lugares**.
+- Cada página: explicação simples, caixa **"Na vida real"** e, para personagens e lugares, **"Inspirado em"**
+  (a pessoa ou fato histórico real). Páginas de personagens mostram a pintura deles.
+- Desbloqueio: termo `*destacado*` num diálogo abre a página que o lista em `terms`; conversar com alguém abre
+  `char_<personagem>`; entrar numa área abre `place_<área>`. Aviso "Novo no Códex" no diálogo e no mapa.
+- Páginas bloqueadas aparecem como "???" e o contador mostra "Páginas descobertas: X de Y". As novas ficam
+  marcadas (●) até serem lidas. Abre com **C**, com o botão **Códex** (mostra quantas não lidas) ou pelo menu de pausa.
+- Já existem páginas (bloqueadas) dos conceitos dos próximos atos: alucinação, overfitting, envenenamento de
+  dados, câmara de eco e janela de contexto.
+- Os testes garantem que todo termo destacado nos diálogos tem página e que todo personagem tem página.
 
 ### 8. Diálogos (implementado)
 - Perto de um personagem aparece **"E · Conversar"**; **E / Espaço / Enter** ou **clique** nele (Lumen anda até lá).

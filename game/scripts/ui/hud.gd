@@ -4,6 +4,7 @@ extends CanvasLayer
 ## short controls hint.
 
 signal menu_requested
+signal codex_requested
 
 const HP_COLOR := Color("c0392b")
 const CONTEXT_COLOR := Color("2f86d6")
@@ -14,6 +15,7 @@ var _context_bar: ProgressBar
 var _context_text: Label
 var _root: Control
 var _tokens: Label
+var _codex_button: Button
 
 
 func _ready() -> void:
@@ -63,6 +65,16 @@ func _ready() -> void:
 	menu.pressed.connect(func(): menu_requested.emit())
 	root.add_child(menu)
 
+	_codex_button = UiTheme.button("Códex", "", 150)
+	_codex_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_codex_button.offset_left = -322
+	_codex_button.offset_right = -168
+	_codex_button.offset_top = 16
+	_codex_button.offset_bottom = 68
+	_codex_button.focus_mode = Control.FOCUS_NONE
+	_codex_button.pressed.connect(func(): codex_requested.emit())
+	root.add_child(_codex_button)
+
 	refresh()
 
 
@@ -107,6 +119,9 @@ func refresh() -> void:
 	_context_bar.value = context
 	_context_text.text = "Contexto %d / %d" % [context, stats.max_context]
 	_tokens.text = "◆ %d tokens" % int(player.get("tokens", 0))
+	var unread := CodexData.unread_count()
+	_codex_button.text = "Códex (%d)" % unread if unread > 0 else "Códex"
+	_codex_button.theme_type_variation = "PrimaryButton" if unread > 0 else ""
 
 
 ## Big area name that fades in and out, like entering a new region.

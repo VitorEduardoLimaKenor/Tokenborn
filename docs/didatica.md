@@ -57,6 +57,12 @@ Ao terminar o jogo, o jogador deve conseguir explicar com as próprias palavras:
 | **Comitê de Modelos** | Invoca IAs aliadas | *Ensemble*: várias opiniões |
 | **Dropout** | Esquiva temporária | Técnica contra overfitting |
 
+## Onde o conteúdo está no jogo (implementado)
+- **Diálogos** (`game/data/dialogues/`): conceitos apresentados em conversa, com perguntas de escolha.
+- **Códex** (`game/data/codex.json`): 26 páginas: conceitos de IA, personagens inspirados em pioneiros
+  reais da computação e lugares. Cada página tem um exemplo "Na vida real".
+- **Criação de personagem:** cada atributo explica o conceito real ("Na vida real").
+
 ## Avaliação da aprendizagem (para o relatório da disciplina)
 
 - **Questionário antes e depois** (5 a 10 perguntas) aplicado a jogadores de teste.

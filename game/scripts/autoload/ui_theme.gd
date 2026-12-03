@@ -104,6 +104,13 @@ func _build_theme() -> Theme:
 	t.set_font_size("font_size", "ChipButton", 17)
 	t.set_constant("outline_size", "ChipButton", 0)
 	_set_button_frames(t, "ChipButton", "chip", "chip_selected", "chip_selected", 10.0, 14.0, 6.0)
+	# Keyboard focus on chips: a thin outline, so it doesn't look like the selected one.
+	var chip_focus := StyleBoxFlat.new()
+	chip_focus.draw_center = false
+	chip_focus.border_color = Color(CYAN, 0.45)
+	chip_focus.set_border_width_all(1)
+	chip_focus.set_corner_radius_all(4)
+	t.set_stylebox("focus", "ChipButton", chip_focus)
 
 	# Panels.
 	t.set_stylebox("panel", "PanelContainer", _frame("panel", 30.0, 26.0, 22.0))

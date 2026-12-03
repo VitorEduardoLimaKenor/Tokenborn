@@ -38,6 +38,22 @@ func _ready() -> void:
 		screen.player.position = Vector2(float(xy[0]), float(xy[1])) * screen._scale
 		for i in 15:
 			await get_tree().process_frame
+	# --unlock=token,vies opens those Códex pages; --codex shows the Códex.
+	if args.has("unlock"):
+		for id in str(args["unlock"]).split(","):
+			CodexData.unlock(id)
+		if screen.get("hud") != null:
+			screen.hud.refresh()
+	if args.has("codex") and screen.has_method("open_codex"):
+		screen.open_codex()
+		for i in 10:
+			await get_tree().process_frame
+		if args.has("page"):
+			screen._codex._tabs[CodexData.entry(args["page"])["category"]].button_pressed = true
+			screen._codex._show_category(CodexData.entry(args["page"])["category"])
+			screen._codex._select(args["page"])
+		for i in 5:
+			await get_tree().process_frame
 	# --talk=adelace opens that NPC's dialogue; --node=q1 jumps to a line of it.
 	if args.has("talk") and screen.get("npcs") != null:
 		for npc in screen.npcs:

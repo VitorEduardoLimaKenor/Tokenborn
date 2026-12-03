@@ -27,6 +27,7 @@ var _menu: Dictionary = {}
 var _talk_target: Npc        # NPC clicked on: talk when the player gets there
 var _nearest: Npc            # NPC that would answer to E right now
 var _dialogue: DialogueBox
+var _codex: CodexScreen
 
 
 func _ready() -> void:
@@ -49,10 +50,20 @@ func _ready() -> void:
 
 	hud = Hud.new()
 	hud.menu_requested.connect(_open_menu)
+	hud.codex_requested.connect(open_codex)
 	add_child(hud)
 	hud.show_area_title(data.get("name", ""), data.get("subtitle", ""))
-	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · Esc abre o menu")
+	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · C abre o Códex · Esc abre o menu")
 
+	if CodexData.unlock("place_" + area_id):
+		var note := Timer.new()  # child of the area: never fires after leaving it
+		note.wait_time = 3.8
+		note.one_shot = true
+		note.autostart = true
+		note.timeout.connect(func():
+			hud.toast("◆ Novo no Códex: %s · aperte C" % CodexData.entry("place_" + area_id)["title"])
+			hud.refresh())
+		add_child(note)
 	SaveManager.data["location"] = {"area": area_id, "label": data.get("name", area_id)}
 	_save()
 	var timer := Timer.new()
@@ -319,6 +330,21 @@ func start_dialogue(npc: Npc) -> void:
 		hud.refresh())
 
 
+func open_codex() -> void:
+	if _codex or _dialogue:
+		return
+	_close_menu()
+	player.frozen = true
+	hud.visible = false
+	_codex = CodexScreen.new()
+	_codex.closed.connect(func():
+		_codex = null
+		player.frozen = false
+		hud.visible = true
+		hud.refresh())
+	add_child(_codex)
+
+
 func _npc_at(point: Vector2) -> Npc:
 	for npc in npcs:
 		if npc.can_talk() and npc.body_rect().has_point(point):
@@ -327,8 +353,8 @@ func _npc_at(point: Vector2) -> Npc:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _dialogue:
-		return  # the dialogue box handles input
+	if _dialogue or _codex:
+		return  # those screens handle input
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not player.frozen:
 			var clicked := _npc_at(get_global_mouse_position())
@@ -342,6 +368,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and _nearest and not player.frozen:
 		get_viewport().set_input_as_handled()
 		start_dialogue(_nearest)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and _menu.is_empty():
+		get_viewport().set_input_as_handled()
+		open_codex()
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_F3:
 		_debug.visible = not _debug.visible
 		_debug.queue_redraw()
@@ -383,6 +412,9 @@ func _open_menu() -> void:
 		_save()
 		status.text = "Jogo salvo no slot %d." % SaveManager.current_slot)
 	box.add_child(save)
+	var codex := UiTheme.button("Códex")
+	codex.pressed.connect(open_codex)
+	box.add_child(codex)
 	var title_button := UiTheme.button("Salvar e sair para o título")
 	title_button.pressed.connect(func():
 		_save()
@@ -397,7 +429,8 @@ func _close_menu() -> void:
 		_menu_layer.queue_free()
 	_menu_layer = null
 	_menu = {}
-	player.frozen = false
+	if player:
+		player.frozen = false
 
 
 func _notification(what: int) -> void:
