@@ -559,7 +559,13 @@ func _test_battle_extras() -> void:
 
 func _test_music() -> void:
 	check(Music.track_for("title") == "title" and Music.track_for("creation") == "title", "menus tocam o tema da tela inicial")
-	check(Music.track_for("rio") == "exploration" and Music.track_for("battle") == "exploration", "o resto do jogo toca o tema de exploração")
+	check(Music.track_for("rio") == "exploration" and Music.track_for("act1_end") == "exploration", "o resto do jogo toca o tema de exploração")
+	var saved_pending := BattleScreen.pending
+	BattleScreen.pending = {"enemies": ["spamling", "duplicata"]}
+	check(Music.track_for("battle") == "battle", "batalha comum toca a música de batalha")
+	BattleScreen.pending = {"enemies": ["spamhydra"]}
+	check(Music.track_for("battle") == "boss", "a Spamhydra toca a música de chefe")
+	BattleScreen.pending = saved_pending
 	for key in Music.TRACKS:
 		var path: String = Music.TRACKS[key]["path"]
 		check(ResourceLoader.exists(path), "música existe: " + path)

@@ -90,7 +90,9 @@ func _open_credits() -> void:
 		+ "Engine: Godot 4 · Fontes: Cinzel e Atkinson Hyperlegible (SIL Open Font License)\n"
 		+ "Arte conceitual gerada com IA a partir de prompts do projeto.\n\n"
 		+ "Música da tela inicial: \"RPG Title 1\", de Hitctrl (CC-BY 3.0, OpenGameArt.org)\n"
-		+ "Tema de exploração: \"Exploration Theme\", de CleytonKauffman (CC0, OpenGameArt.org)")
+		+ "Tema de exploração: \"Exploration Theme\", de CleytonKauffman (CC0, OpenGameArt.org)\n"
+		+ "Música de batalha: \"Battle March\", de PlayOnLoop.com (CC-BY 3.0)\n"
+		+ "Música de chefe: \"Battle in the winter\", de jobromedia (CC-BY 3.0, OpenGameArt.org)")
 	box.add_child(text)
 	var close := UiTheme.button("Fechar", "PrimaryButton")
 	close.pressed.connect(func():

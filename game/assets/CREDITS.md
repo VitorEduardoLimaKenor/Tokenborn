@@ -13,6 +13,8 @@ Preferência: licenças **CC0** (domínio público) ou **CC-BY** (exige crédito
 | sprites/enemies/*.png (Spamhydra, Duplicata, Fantasma de Ruído, Lacuna, Raspador, Outlier), backgrounds/battle/*.jpg, art_src/areas/rio.png | Gerados por IA (Gemini, via Antigravity); prompts em art_src/prompts/ e art_src/generated/LEIAME*.md | — | Gerada por IA |
 | audio/music/title_theme.ogg ("RPG Title 1") | Hitctrl | [OpenGameArt](https://opengameart.org/content/rpg-title-1) | CC-BY 3.0 (crédito obrigatório; na tela de Créditos) |
 | audio/music/exploration_theme.ogg ("Exploration Theme") | CleytonKauffman | [OpenGameArt](https://opengameart.org/content/exploration-theme) | CC0 |
+| audio/music/battle_theme.ogg ("Battle March", versão curta, convertida para OGG) | PlayOnLoop | [OpenGameArt](https://opengameart.org/content/battle-march-epic-orchestral-music-loop) · [Playonloop.com](https://www.playonloop.com) | CC-BY 3.0 (crédito com link para Playonloop.com; na tela de Créditos) |
+| audio/music/boss_theme.ogg ("Battle in the winter", convertida para OGG) | jobromedia | [OpenGameArt](https://opengameart.org/content/battle-in-the-winter) | CC-BY 3.0 (crédito obrigatório; na tela de Créditos) |
 | backgrounds/title.png, menu_blur.jpg, areas/babbagem.png | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
 
 ## Arte conceitual (docs/arte-conceitual/)

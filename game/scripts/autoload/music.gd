@@ -1,13 +1,16 @@
 extends Node
-## Background music: the title theme in the menus, the exploration theme in the rest of the
-## game. Tracks loop and crossfade when the Router changes to a scene with a different track.
+## Background music: the title theme in the menus, the battle theme in fights (the boss theme
+## against a boss), the exploration theme in the rest of the game. Tracks loop and crossfade
+## when the Router changes to a scene with a different track.
 ## The overall volume follows Settings.volume (master bus).
 
 const TRACKS := {
 	"title": {"path": "res://assets/audio/music/title_theme.ogg", "db": -4.0},
 	"exploration": {"path": "res://assets/audio/music/exploration_theme.ogg", "db": -8.0},
+	"battle": {"path": "res://assets/audio/music/battle_theme.ogg", "db": -6.0},
+	"boss": {"path": "res://assets/audio/music/boss_theme.ogg", "db": -5.0},
 }
-# Scenes of the Router that play the title theme; every other scene plays exploration.
+# Scenes of the Router that play the title theme.
 const TITLE_SCENES := ["title", "slots", "creation"]
 const FADE_TIME := 1.2
 const SILENT_DB := -40.0
@@ -38,13 +41,23 @@ func _start_for_current_scene() -> void:
 		if Router.SCENES[key] == path:
 			play("title")
 			return
-	if path.begins_with("res://scenes/"):
+	if path == Router.SCENES["battle"]:
+		play(track_for("battle"))
+	elif path.begins_with("res://scenes/"):
 		play("exploration")
 
 
-## Track for a Router scene key.
+## Track for a Router scene key (for "battle", the enemies waiting in BattleScreen.pending).
 static func track_for(scene_key: String) -> String:
-	return "title" if scene_key in TITLE_SCENES else "exploration"
+	if scene_key in TITLE_SCENES:
+		return "title"
+	if scene_key == "battle":
+		for kind in BattleScreen.pending.get("enemies", []):
+			var info := Battle.enemy_info(str(kind))
+			if info.get("boss", false):
+				return "boss"
+		return "battle"
+	return "exploration"
 
 
 func play_for_scene(scene_key: String) -> void:
