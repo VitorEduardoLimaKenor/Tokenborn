@@ -1,0 +1,66 @@
+{
+ "id": "grota_gigo",
+ "name": "Grota GIGO",
+ "subtitle": "o covil da Spamhydra",
+ "region": "Vale dos Dados Brutos",
+ "_note": "Coordenadas em pixels da pintura original (art_src/areas/grota_gigo.png). Depois de mudar 'props' ou 'npcs', rode: python3 tools/build_area_layers.py grota_gigo. No jogo, F3 mostra colisões e camadas.",
+ "source": "art_src/areas/grota_gigo.png",
+ "layers_dir": "res://assets/areas/grota_gigo",
+ "scale": 1.6,
+ "actor_scale": 1.6,
+ "world_pos": [440, 700],
+ "battle_bg": "res://assets/backgrounds/battle/grota.jpg",
+ "spawn": [165, 45],
+ "entries": {
+  "from_rio": [165, 45]
+ },
+ "walkable": [[70, 0], [235, 0], [290, 55], [375, 105], [420, 185], [480, 245], [540, 290], [600, 275], [620, 235], [700, 228], [750, 262], [820, 298], [905, 335], [985, 390], [1015, 445], [1005, 560], [955, 618], [820, 648], [640, 658], [555, 640], [470, 600], [400, 570], [372, 515], [350, 450], [315, 395], [292, 345], [262, 290], [242, 228], [205, 180], [150, 128], [105, 75], [70, 30]],
+ "obstacles": [],
+ "props": [],
+ "npcs": [],
+ "objects": [],
+ "lights": [],
+ "exits": [
+  {
+   "id": "to_rio",
+   "label": "Margem do Rio",
+   "target": "rio",
+   "target_entry": "from_grota",
+   "direction": [-0.3, -1],
+   "arrow": [150, 30],
+   "zone": [[70, 0], [235, 0], [235, 18], [70, 18]]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "spamhydra",
+   "enemies": ["spamhydra"],
+   "flag": "defeated_spamhydra",
+   "sprite": "res://assets/sprites/enemies/spamhydra_3.png",
+   "feet": [700, 395],
+   "height": 190,
+   "trigger_radius": 150,
+   "warning": "A Spamhydra desperta do lixo de dados!",
+   "background": "res://assets/backgrounds/battle/grota.jpg",
+   "win_scene": "act1_end",
+   "tint": "ffffff"
+  }
+ ],
+ "triggers": [],
+ "interactables": [
+  {
+   "id": "reg2",
+   "kind": "registro",
+   "pos": [425, 548],
+   "height": 56,
+   "hidden": true,
+   "reveal_radius": 120,
+   "record": "registro_2",
+   "set_flags": ["record_2"]
+  }
+ ],
+ "on_enter_flags": ["reached_grota"],
+ "flag_groups": {
+  "records_all_found": ["record_1", "record_2", "record_3", "record_4"]
+ }
+}

@@ -340,7 +340,7 @@
   {
    "id": "to_grota",
    "label": "Covil da Spamhydra",
-   "target": "",
+   "target": "grota_gigo",
    "target_entry": "from_rio",
    "direction": [
     -0.6,
@@ -370,16 +370,6 @@
    ],
    "requires_flag": "talked_atanasio",
    "blocked_text": "Fale com o soldado ferido antes de seguir.",
-   "battle": {
-    "enemies": [
-     "spamhydra"
-    ],
-    "flag": "defeated_spamhydra",
-    "background": "res://assets/backgrounds/battle/grota.jpg",
-    "win_scene": "act1_end",
-    "tint": "ffffff"
-   },
-   "battle_text": "Você desce até a Grota GIGO... a Spamhydra desperta!",
    "set_flags": [
     "reached_grota"
    ]
