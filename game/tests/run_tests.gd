@@ -326,7 +326,7 @@ func _test_battle_rules() -> void:
 	b2.setup(p, ["duplicata"])
 	var base_hit := b2.player_hit_chance(0)
 	b2.player["statuses"]["bias"] = 3
-	check(b2.player_hit_chance(0) == base_hit - 25, "Viés tira 25% de acerto")
+	check(b2.player_hit_chance(0) == maxi(base_hit - 55, 5), "Viés tira 55% de acerto")
 	b2.player["statuses"]["hallucination"] = 2
 	var ctx_before: int = b2.player["ctx"]
 	b2.use_skill("fact_check", 0)
@@ -335,11 +335,25 @@ func _test_battle_rules() -> void:
 	b2.player["ctx"] = 0
 	check(b2.use_skill("consult_archive", 0).is_empty(), "sem Contexto a habilidade não é usada")
 	# Poison ticks and expires.
-	b2.player["statuses"]["poisoned"] = 1
+	b2.player["statuses"]["poisoned"] = 2
 	var hp_before: int = b2.player["hp"]
 	b2.end_round()
-	check(b2.player["hp"] == hp_before - 6 and not b2.player["statuses"].has("poisoned"), "envenenamento tira 6 de Vida e acaba")
-	check(b2.player["ctx"] == 3, "Contexto recupera 3 por turno")
+	check(b2.player["hp"] == hp_before - 8, "envenenamento tira 8 de Vida no primeiro turno")
+	b2.end_round()
+	check(b2.player["hp"] == hp_before - 8 - 12 and not b2.player["statuses"].has("poisoned"), "sem limpeza o veneno piora (12) e depois acaba")
+	# Hallucination: a mirage strike can hurt the player.
+	var bh := Battle.new()
+	bh.setup(p, ["spamling"])
+	bh.player["statuses"]["hallucination"] = 9
+	var hurt := false
+	for i in 40:
+		var hp0: int = bh.player["hp"]
+		bh.attack(0)
+		if bh.player["hp"] < hp0:
+			hurt = true
+		bh.enemies[0]["hp"] = bh.enemies[0]["max_hp"]
+	check(hurt, "atacar alucinado pode ferir a si mesmo")
+	check(b2.player["ctx"] == 6, "Contexto recupera 3 por turno (2 turnos)")
 	# Data cleaning hits dirty-data enemies harder (same roll).
 	var b3 := Battle.new()
 	b3.setup(p, ["spamling"], ["spamling"])

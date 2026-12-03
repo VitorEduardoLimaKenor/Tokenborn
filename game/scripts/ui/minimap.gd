@@ -90,10 +90,11 @@ func _draw_map() -> void:
 			_map.draw_circle(p, 5.0 + sin(_t * 4.0), Color("ffcf5a"))
 		else:
 			_map.draw_circle(p, 3.0, Color("e6dcc4"))
-	# Player: a cyan arrow pointing where Lumen faces.
+	# Player: a cyan arrow pointing the way the character last walked.
 	var c := _to_mini(area.player.position)
-	var f := -1.0 if area.player.facing_left() else 1.0
-	_map.draw_colored_polygon(PackedVector2Array([c + Vector2(8 * f, 0), c + Vector2(-5 * f, -6), c + Vector2(-2 * f, 0), c + Vector2(-5 * f, 6)]), UiTheme.CYAN)
+	var fwd: Vector2 = area.player.facing_dir
+	var side := Vector2(-fwd.y, fwd.x)
+	_map.draw_colored_polygon(PackedVector2Array([c + fwd * 8, c - fwd * 5 - side * 6, c - fwd * 2, c - fwd * 5 + side * 6]), UiTheme.CYAN)
 
 
 func _draw_ring() -> void:

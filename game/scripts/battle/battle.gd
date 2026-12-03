@@ -155,7 +155,7 @@ func won() -> bool:
 func player_hit_chance(target: int) -> int:
 	var chance := int(player["hit"]) - int(enemies[target]["dodge"])
 	if player["statuses"].has("bias"):
-		chance -= 25
+		chance -= int(rules().get("bias_hit_penalty", 25))
 	return clampi(chance, 5, 99)
 
 
@@ -227,8 +227,16 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 		target = alive[0]
 	var sure: bool = s.get("never_miss", false)
 	# Hallucination: the strike may go to a mirage.
-	if not sure and player["statuses"].has("hallucination") and rng.randf() < 0.4:
-		events.append({"type": "miss", "target": target, "text": "Alucinação! %s atacou uma miragem." % player["name"]})
+	if not sure and player["statuses"].has("hallucination") and rng.randf() < float(rules().get("mirage_chance", 0.4)):
+		# The mirage hits back: part of the blow comes back on the player ("mirage_self_damage").
+		var pw: Array = s.get("power", [0, 0])
+		var self_dmg := roundi(rng.randi_range(int(pw[0]), int(pw[1])) * float(rules().get("mirage_self_damage", 0.0))) if pw.size() == 2 else 0
+		if self_dmg > 0:
+			player["hp"] = maxi(player["hp"] - self_dmg, 0)
+			events.append({"type": "miss", "target": target, "text": "Alucinação! %s atacou uma miragem e se feriu." % player["name"]})
+			events.append({"type": "damage", "target": "player", "amount": self_dmg, "text": "Miragem"})
+		else:
+			events.append({"type": "miss", "target": target, "text": "Alucinação! %s atacou uma miragem." % player["name"]})
 		return events
 	if not sure and rng.randi_range(1, 100) > player_hit_chance(target):
 		events.append({"type": "miss", "target": target, "text": "Errou!"})
@@ -264,12 +272,17 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 				enemy["heads"] -= 1
 				events.append({"type": "heads", "target": target, "heads": enemy["heads"],
 					"text": "A Limpeza de Dados queimou uma cabeça!"})
-		elif enemy["heads"] < enemy["max_heads"]:
-			enemy["heads"] += 1
+		else:
+			# Cutting without cleaning always feeds it: it heals, and grows a head if it can.
 			var healed := mini(int(enemy.get("regrow_heal", 0)), enemy["max_hp"] - enemy["hp"])
 			enemy["hp"] += healed
-			events.append({"type": "heads", "target": target, "heads": enemy["heads"],
-				"text": "Nasceu outra cabeça! Agora são %d." % enemy["heads"]})
+			if enemy["heads"] < enemy["max_heads"]:
+				enemy["heads"] += 1
+				events.append({"type": "heads", "target": target, "heads": enemy["heads"],
+					"text": "Nasceu outra cabeça! Agora são %d." % enemy["heads"]})
+			else:
+				events.append({"type": "heads", "target": target, "heads": enemy["heads"],
+					"text": "O corte sem limpeza alimentou a Spamhydra!"})
 			if healed > 0:
 				events.append({"type": "heal", "target": target, "amount": healed})
 			events.append({"type": "status", "target": target, "status": "hydra_regrow", "text": ""})
@@ -337,8 +350,14 @@ func _enemy_act(i: int) -> Array[Dictionary]:
 func end_round() -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if player["statuses"].has("poisoned") and player["hp"] > 0:
-		player["hp"] = maxi(player["hp"] - 6, 0)
-		events.append({"type": "damage", "target": "player", "amount": 6, "text": "Dados Envenenados"})
+		# Poison left untreated gets worse every round ("poison_growth").
+		var ticks := int(player.get("poison_ticks", 0))
+		var poison := int(rules().get("poison_damage", 6)) + ticks * int(rules().get("poison_growth", 0))
+		player["poison_ticks"] = ticks + 1
+		player["hp"] = maxi(player["hp"] - poison, 0)
+		events.append({"type": "damage", "target": "player", "amount": poison, "text": "Dados Envenenados"})
+	if not player["statuses"].has("poisoned"):
+		player["poison_ticks"] = 0
 	for status in player["statuses"].keys():
 		player["statuses"][status] -= 1
 		if player["statuses"][status] <= 0:

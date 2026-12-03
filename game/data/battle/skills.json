@@ -72,20 +72,20 @@
     "name": "Enxurrada de Spam",
     "category": "enemy",
     "power": [
-      5,
-      8
+      8,
+      12
     ]
   },
   "fake_message": {
     "name": "Mensagem Falsa",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ],
     "apply": {
       "status": "hallucination",
-      "turns": 2,
+      "turns": 5,
       "chance": 0.7
     }
   },
@@ -93,8 +93,8 @@
     "name": "Golpe Copiado",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ],
     "hits": 2
   },
@@ -102,12 +102,12 @@
     "name": "Padrão Repetido",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ],
     "apply": {
       "status": "bias",
-      "turns": 3,
+      "turns": 5,
       "chance": 0.75
     }
   },
@@ -115,12 +115,12 @@
     "name": "Toque de Estática",
     "category": "enemy",
     "power": [
-      3,
-      6
+      4,
+      9
     ],
     "apply": {
       "status": "poisoned",
-      "turns": 3,
+      "turns": 5,
       "chance": 0.7
     }
   },
@@ -128,8 +128,8 @@
     "name": "Uivo de Ruído",
     "category": "enemy",
     "power": [
-      6,
-      9
+      9,
+      14
     ]
   },
   "hydra_bite": {
@@ -145,12 +145,12 @@
     "name": "Enxurrada de Boatos",
     "category": "enemy",
     "power": [
-      4,
-      6
+      6,
+      9
     ],
     "apply": {
       "status": "hallucination",
-      "turns": 2,
+      "turns": 5,
       "chance": 0.6
     }
   },
@@ -158,12 +158,12 @@
     "name": "Bafo de Ruído",
     "category": "enemy",
     "power": [
-      4,
-      6
+      6,
+      9
     ],
     "apply": {
       "status": "poisoned",
-      "turns": 3,
+      "turns": 5,
       "chance": 0.6
     }
   },
@@ -202,8 +202,8 @@
     "name": "Apagão",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ],
     "drain_ctx": 7
   },
@@ -211,16 +211,16 @@
     "name": "Toque Vazio",
     "category": "enemy",
     "power": [
-      5,
-      8
+      8,
+      12
     ]
   },
   "scrape": {
     "name": "Raspagem",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ],
     "steal_tokens": 4
   },
@@ -228,24 +228,24 @@
     "name": "Garra Coletora",
     "category": "enemy",
     "power": [
-      5,
-      8
+      8,
+      12
     ]
   },
   "small_jab": {
     "name": "Empurrão",
     "category": "enemy",
     "power": [
-      3,
-      5
+      4,
+      8
     ]
   },
   "extreme_blow": {
     "name": "Golpe Fora da Curva",
     "category": "enemy",
     "power": [
-      22,
-      30
+      33,
+      45
     ]
   },
   "filter_spam": {

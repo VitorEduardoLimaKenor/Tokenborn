@@ -1,7 +1,7 @@
 {
   "spamling": {
     "name": "Spamling",
-    "hp": 42,
+    "hp": 71,
     "dodge": 8,
     "accuracy": 85,
     "xp": 30,
@@ -34,7 +34,7 @@
   },
   "duplicata": {
     "name": "Duplicata",
-    "hp": 55,
+    "hp": 94,
     "dodge": 5,
     "accuracy": 85,
     "xp": 40,
@@ -71,7 +71,7 @@
   },
   "ruido": {
     "name": "Fantasma de Ruído",
-    "hp": 34,
+    "hp": 58,
     "dodge": 20,
     "accuracy": 88,
     "xp": 35,
@@ -108,7 +108,7 @@
   },
   "spamhydra": {
     "name": "Spamhydra",
-    "hp": 180,
+    "hp": 220,
     "dodge": 5,
     "accuracy": 88,
     "xp": 120,
@@ -152,7 +152,7 @@
   },
   "lacuna": {
     "name": "Lacuna",
-    "hp": 46,
+    "hp": 78,
     "dodge": 10,
     "accuracy": 86,
     "xp": 38,
@@ -189,7 +189,7 @@
   },
   "raspador": {
     "name": "Raspador",
-    "hp": 40,
+    "hp": 68,
     "dodge": 15,
     "accuracy": 88,
     "xp": 36,
@@ -224,7 +224,7 @@
   },
   "outlier": {
     "name": "Outlier",
-    "hp": 120,
+    "hp": 204,
     "dodge": 0,
     "accuracy": 80,
     "xp": 90,

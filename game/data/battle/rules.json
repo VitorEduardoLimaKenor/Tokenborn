@@ -13,5 +13,10 @@
     "blade": "attack_blade",
     "staff": "attack_staff"
   },
-  "flee_chance": 0.7
+  "flee_chance": 0.7,
+  "bias_hit_penalty": 55,
+  "mirage_chance": 0.6,
+  "poison_damage": 8,
+  "poison_growth": 4,
+  "mirage_self_damage": 0.8
 }

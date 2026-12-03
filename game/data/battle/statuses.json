@@ -1,21 +1,21 @@
 {
   "bias": {
     "name": "Viés",
-    "short": "Acerto −25%",
+    "short": "Acerto −55%",
     "codex": "vies",
     "explain": "Você foi treinado com exemplos repetidos e desequilibrados. Com *viés*, você erra mais. Use *Checagem de Fatos* para remover."
   },
   "hallucination": {
     "name": "Alucinação",
-    "short": "Pode atacar uma miragem",
+    "short": "Ataca miragens e se fere",
     "codex": "alucinacao",
-    "explain": "Você acreditou numa mensagem falsa e começou a *alucinar*: às vezes ataca algo que não existe. Use *Checagem de Fatos* para voltar à realidade."
+    "explain": "Você acreditou numa mensagem falsa e começou a *alucinar*: muitas vezes ataca algo que não existe e acaba se ferindo. Use *Checagem de Fatos* para voltar à realidade."
   },
   "poisoned": {
     "name": "Dados Envenenados",
-    "short": "−6 Vida por turno",
+    "short": "Perde Vida por turno, cada vez mais",
     "codex": "envenenamento",
-    "explain": "Ruído entrou nos seus dados de treino. *Dados envenenados* fazem você perder Vida a cada turno. Use *Limpeza de Dados* para remover."
+    "explain": "Ruído entrou nos seus dados de treino. *Dados envenenados* fazem você perder Vida a cada turno, e a perda cresce enquanto não forem limpos. Use *Limpeza de Dados* para remover."
   },
   "hydra_regrow": {
     "name": "Cabeça nova",

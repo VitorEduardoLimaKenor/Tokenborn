@@ -27,6 +27,12 @@ var frozen := false
 var _sprite: Sprite2D
 var _target := Vector2.INF
 var _walk_time := 0.0
+var _idle_time := 0.0
+var _base_scale := Vector2.ONE
+var _shadow: Polygon2D
+var _last_step := 0
+## Last direction walked (the minimap arrow points this way).
+var facing_dir := Vector2.RIGHT
 
 
 static func ensure_input_actions() -> void:
@@ -64,6 +70,7 @@ func setup(appearance: Dictionary, size_scale := 1.0) -> void:
 	shadow.polygon = pts
 	shadow.color = Color(0, 0, 0, 0.35)
 	add_child(shadow)
+	_shadow = shadow
 
 	_sprite = Sprite2D.new()
 	var weapon := CharacterData.option("weapon", appearance.get("weapon", ""))
@@ -71,6 +78,7 @@ func setup(appearance: Dictionary, size_scale := 1.0) -> void:
 	_sprite.centered = true
 	_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)  # feet at the node origin
 	_sprite.scale = Vector2.ONE * (height / _sprite.texture.get_height())
+	_base_scale = _sprite.scale
 	var mat := ShaderMaterial.new()
 	mat.shader = RECOLOR_SHADER
 	mat.set_shader_parameter("cloak_color", CharacterData.color_of("cloak", appearance.get("cloak", "")))
@@ -124,19 +132,63 @@ func _physics_process(delta: float) -> void:
 	_animate(dir, delta)
 
 
+## Walking without frames: a step bounce with squash and stretch, a lean toward where the
+## character goes, the shadow breathing with each step and a puff of dust at every footfall.
+## Standing still, a slow breathing.
+const STEP_SPEED := 10.0
+
+
 func _animate(dir: Vector2, delta: float) -> void:
 	if _sprite == null:
 		return
 	if dir.x != 0.0:
 		_sprite.flip_h = dir.x < 0.0
 	if dir != Vector2.ZERO:
-		_walk_time += delta * 9.0
-		_sprite.position.y = -absf(sin(_walk_time)) * 4.0
-		_sprite.rotation = sin(_walk_time) * 0.03
+		facing_dir = dir.normalized()
+		_idle_time = 0.0
+		_walk_time += delta * STEP_SPEED
+		var step := absf(sin(_walk_time))           # 0 at each footfall, 1 mid-stride
+		_sprite.position.y = -step * 7.0 * actor_scale
+		var squash := 1.0 - 0.06 * (1.0 - step)      # a little flatter when the foot lands
+		_sprite.scale = _base_scale * Vector2(2.0 - squash, squash)
+		_sprite.rotation = dir.x * 0.07 + sin(_walk_time) * 0.05
+		_shadow.scale = Vector2.ONE * (1.0 - step * 0.15)
+		var steps := int(_walk_time / PI)
+		if steps != _last_step:
+			_last_step = steps
+			_dust()
 	else:
 		_walk_time = 0.0
+		_idle_time += delta
+		var breath := sin(_idle_time * 2.2) * 0.012
 		_sprite.position.y = lerpf(_sprite.position.y, 0.0, 0.3)
 		_sprite.rotation = lerpf(_sprite.rotation, 0.0, 0.3)
+		_sprite.scale = _sprite.scale.lerp(_base_scale * Vector2(1.0 - breath * 0.5, 1.0 + breath), 0.3)
+		_shadow.scale = _shadow.scale.lerp(Vector2.ONE, 0.3)
+
+
+func _dust() -> void:
+	var puff := CPUParticles2D.new()
+	puff.one_shot = true
+	puff.emitting = true
+	puff.amount = 6
+	puff.lifetime = 0.45
+	puff.explosiveness = 0.9
+	puff.direction = Vector2(-facing_dir.x, -0.4)
+	puff.spread = 50.0
+	puff.gravity = Vector2(0, -12)
+	puff.initial_velocity_min = 10.0 * actor_scale
+	puff.initial_velocity_max = 26.0 * actor_scale
+	puff.scale_amount_min = 1.5 * actor_scale
+	puff.scale_amount_max = 3.0 * actor_scale
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.75, 0.72, 0.65, 0.45))
+	ramp.set_color(1, Color(0.75, 0.72, 0.65, 0.0))
+	puff.color_ramp = ramp
+	puff.position = Vector2(randf_range(-6, 6), 2) * actor_scale
+	puff.z_index = -1
+	add_child(puff)
+	puff.finished.connect(puff.queue_free)
 
 
 func facing_left() -> bool:
