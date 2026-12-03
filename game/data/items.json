@@ -108,7 +108,8 @@
         "generalization": 1
       },
       "description": "Presente do Sentinela Zusen. Bloqueia sinais falsos.",
-      "real_life": "Os filtros de spam do e-mail são IAs: aprenderam com milhões de mensagens marcadas como \"spam\" ou \"não é spam\"."
+      "real_life": "Os filtros de spam do e-mail são IAs: aprenderam com milhões de mensagens marcadas como \"spam\" ou \"não é spam\".",
+      "skill": "filter_spam"
     },
     {
       "id": "punched_cards",
@@ -135,7 +136,8 @@
         "context": 1
       },
       "description": "Uma calculadora de engrenagens esquecida numa carroça.",
-      "real_life": "A Pascalina, de 1642, já somava e subtraía com engrenagens. Uma calculadora é um computador especializado em contas."
+      "real_life": "A Pascalina, de 1642, já somava e subtraía com engrenagens. Uma calculadora é um computador especializado em contas.",
+      "skill": "exact_calc"
     },
     {
       "id": "compass",
@@ -163,7 +165,8 @@
         "robustness": 1
       },
       "description": "A chama ciano nunca se apaga.",
-      "real_life": "ELIZA, de 1966, foi um dos primeiros programas de conversa. Muita gente achava que ela entendia tudo, mas ela só seguia regras simples."
+      "real_life": "ELIZA, de 1966, foi um dos primeiros programas de conversa. Muita gente achava que ela entendia tudo, mas ela só seguia regras simples.",
+      "skill": "lantern_flame"
     },
     {
       "id": "blueprint",

@@ -16,6 +16,18 @@ Objeto inteiro e SOZINHO (NENHUMA mão, braço ou pessoa segurando), mesma persp
 7. lamp_post.png — poste de rua de ferro forjado com lanterna cujo cristal brilha CIANO (sem fogo).
 8. bench.png — banco de praça de madeira escura e ferro forjado.
 
+## A2) Ícones de itens e cartas de habilidade (para a tela de batalha)
+Ícones de itens: objeto sozinho, SEM mãos, centralizado, FUNDO LISO CINZA-CLARO #d0d0d0, quadrado 1:1, mínimo 1024 px, mesmo estilo pintado.
+15. icon_bread.png — um pão redondo rústico de casca dourada, com um leve vapor.
+16. icon_clean_data.png — um pequeno pacote/caixinha de madeira e latão com cartões de dados limpos dentro, brilhando ciano.
+Cartas de habilidade: MESMO formato, moldura e estilo das cartas da parte de baixo de docs/arte-conceitual/batalha.png (carta vertical com moldura de pedra/metal e símbolo ciano pintado no centro), proporção 3:4, sem texto.
+17. card_staff.png — símbolo: cajado com orbe de dados brilhando.
+18. card_mcp.png — símbolo: plugue/conector ligando a uma engrenagem (ferramenta conectada).
+19. card_ensemble.png — símbolo: três cabeças/silhuetas de IA lado a lado votando (três pontos de luz unidos).
+20. card_filter.png — símbolo: escudo-filtro (funil) bloqueando envelopes.
+21. card_lantern.png — símbolo: lampião com chama ciano.
+22. card_calc.png — símbolo: engrenagens de calculadora mecânica com um alvo.
+
 ## B) Áreas de exploração
 Vista de CIMA em 3/4 IGUAL à de exploracao.png e art_src/areas/rio.png (MESMA ESCALA de art_src/areas/rio.png: a ponte e as árvores com o mesmo tamanho relativo), 16:9 no MAIOR tamanho possível (mínimo 1376x768). SEM personagens, SEM criaturas, SEM interface, SEM texto. Caminhos de terra, pedra ou tábuas BEM VISÍVEIS e LARGOS; NÃO pinte papéis, envelopes ou cartas soltos no chão (ficam grandes demais para os personagens) nem brilhos fora da água; bordas com mato, rochas ou água (onde não se anda).
 9. area_brejo.png — Brejo do Ruído Branco: pântano enevoado com poças paradas, passarelas largas de tábuas, árvores mortas retorcidas, juncos altos; caminho principal da esquerda (meio) para a direita (meio); um caminho estreito secundário some entre juncos altos na parte de cima; pontinhos de estática cinza sobre a água.
@@ -28,7 +40,7 @@ Vista de CIMA em 3/4 IGUAL à de exploracao.png e art_src/areas/rio.png (MESMA E
 14. battle_bg_hollerith.png — trilha rochosa entre camadas de cartões perfurados gigantes, céu nublado.
 
 ## Entrega
-- Gere na ordem 1 a 14. Salve em PNG em art_src/generated/ com exatamente esses nomes (substitua se já existirem; não apague outros arquivos).
+- Gere na ordem: 1, 2, 3, 15, 16, 17, 18, 19, 20, 21, 22, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14. Salve em PNG em art_src/generated/ com exatamente esses nomes (substitua se já existirem; não apague outros arquivos).
 - Anote em art_src/generated/LEIAME-objetos.md (arquivo novo) uma tabela: arquivo, prompt exato usado, observações.
 - Se uma imagem sair errada (personagens ou criaturas nas áreas/fundos, interface, texto, perspectiva diferente das referências, cenário atrás de um objeto, cara de 3D, pixel art ou ícone), gere de novo, no máximo 2 tentativas extras.
 - Se a cota acabar no meio, entregue o que gerou e diga quais faltaram.

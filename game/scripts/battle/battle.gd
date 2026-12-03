@@ -66,6 +66,8 @@ func setup(save_player: Dictionary, kinds: Array, seen_kinds: Array = []) -> voi
 		"boss_bonus": SkillTree.sum(save_player, "boss_bonus"),
 		"ctx_on_hit": int(SkillTree.sum(save_player, "ctx_on_hit")),
 		"extra_skills": SkillTree.unlocked_skills(save_player),
+		"equip_skills": _equipment_skills(save_player),
+		"guard": 0.0,
 	}
 	enemies.clear()
 	for kind in kinds:
@@ -84,7 +86,39 @@ func setup(save_player: Dictionary, kinds: Array, seen_kinds: Array = []) -> voi
 # ---------- Queries ----------
 
 func player_skills() -> Array:
-	return rules().get("player_skills", []) + player.get("extra_skills", [])
+	return rules().get("player_skills", []) + player.get("extra_skills", []) + player.get("equip_skills", {}).keys()
+
+
+## {skill id: item name} for equipped items that grant a battle skill.
+static func _equipment_skills(save_player: Dictionary) -> Dictionary:
+	var result := {}
+	for slot in save_player.get("equipment", {}):
+		var it := ItemData.item(str(save_player["equipment"][slot]))
+		if it.has("skill"):
+			result[it["skill"]] = it["name"]
+	return result
+
+
+## Where a skill comes from, shown on its card: "Básica", "Rede Neural" or the item name.
+func skill_source(skill_id: String) -> String:
+	if player.get("equip_skills", {}).has(skill_id):
+		return player["equip_skills"][skill_id]
+	if skill_id in player.get("extra_skills", []):
+		return "Rede Neural"
+	return "Básica"
+
+
+## Fleeing: impossible against bosses; otherwise a chance (enemies act if it fails).
+func can_flee() -> bool:
+	for e in enemies:
+		var info := enemy_info(e["kind"])
+		if info.get("boss", false) or info.get("miniboss", false):
+			return false
+	return true
+
+
+func try_flee() -> bool:
+	return can_flee() and rng.randf() < float(rules().get("flee_chance", 0.7))
 
 
 ## The skill as this player uses it (Rede Neural changes applied: cost, heal...).
@@ -147,6 +181,9 @@ func use_skill(skill_id: String, target: int) -> Array[Dictionary]:
 			if alive_enemies().is_empty():
 				break
 			events.append_array(_player_strike(s, target))
+	if s.has("guard"):
+		player["guard"] = float(s["guard"])
+		events.append({"type": "log", "text": "%s ergueu um filtro: metade do dano será bloqueada." % player["name"]})
 	if s.has("ctx_gain"):
 		player["ctx"] = mini(player["ctx"] + int(s["ctx_gain"]), player["max_ctx"])
 		events.append({"type": "log", "text": "+%d Contexto." % int(s["ctx_gain"])})
@@ -274,7 +311,7 @@ func _enemy_act(i: int) -> Array[Dictionary]:
 			continue
 		var power: Array = s.get("power", [3, 5])
 		var raw := float(rng.randi_range(int(power[0]), int(power[1])))
-		var dmg := maxi(1, roundi(raw * (1.0 - minf(int(player["robustness"]) * 0.03, 0.5))))
+		var dmg := maxi(1, roundi(raw * (1.0 - minf(int(player["robustness"]) * 0.03, 0.5)) * (1.0 - float(player.get("guard", 0.0)))))
 		player["hp"] = maxi(player["hp"] - dmg, 0)
 		events.append({"type": "damage", "target": "player", "source": i, "amount": dmg})
 	if s.has("drain_ctx") and player["hp"] > 0:
@@ -309,6 +346,7 @@ func end_round() -> Array[Dictionary]:
 			events.append({"type": "cleanse", "target": "player", "status": status,
 				"text": "%s passou." % status_info(status).get("name", status)})
 	player["ctx"] = mini(player["ctx"] + int(rules().get("context_regen", 3)), player["max_ctx"])
+	player["guard"] = 0.0
 	turn += 1
 	return events
 

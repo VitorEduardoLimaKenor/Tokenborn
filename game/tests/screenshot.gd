@@ -27,6 +27,17 @@ func _ready() -> void:
 		SaveManager.data["play_time"] = 1520.0
 		SaveManager.save_game()
 
+	# --pre-learn=... / --pre-equip=... apply before the scene is built (for battle shots).
+	if args.has("with-save"):
+		var pl: Dictionary = SaveManager.data["player"]
+		for id in str(args.get("pre-learn", "")).split(",", false):
+			pl["weights"] = int(pl.get("weights", 0)) + 1
+			SkillTree.learn(pl, id)
+		for id in str(args.get("pre-equip", "")).split(",", false):
+			ItemData.add(pl, id)
+			ItemData.equip(pl, id)
+		for id in str(args.get("pre-give", "")).split(",", false):
+			ItemData.add(pl, id)
 	# --enemies=spamling,duplicata sets up the battle scene.
 	if args.has("enemies"):
 		BattleScreen.pending = {"enemies": str(args["enemies"]).split(","), "return_area": "babbagem"}

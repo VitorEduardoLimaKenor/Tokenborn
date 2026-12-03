@@ -61,6 +61,12 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Cada região abre quando o chefe da anterior é derrotado. No prazo atual, só o **Ato 1** é jogável.
 
 ### 2. Combate por turnos (vista lateral) (implementado)
+- Interface no estilo da referência: barras longas de Vida (nome dentro) e Contexto de Lumen à esquerda e do inimigo
+  alvo à direita, turno e efeitos no topo; embaixo, abas **Arma** (painel com a arte da arma equipada, dano e a
+  habilidade do equipamento) e **Habilidades** (cartas com custo e origem: Básica, Rede Neural ou item),
+  **itens** sempre à mão, **Passar turno** e **Fugir** (70%; não vale contra chefes). Teclas 1-9 e Tab.
+- Equipamentos com habilidade: Filtro Antispam (Filtrar Spam: bloqueia metade do dano por uma rodada e tira
+  Alucinação), Lampião (Chama da Primeira Voz: cura e tira envenenamento), Pascalina (Cálculo Exato: nunca erra).
 - Lumen à esquerda, inimigos à direita; topo: Vida, Contexto e efeitos de Lumen / nome e Vida dos inimigos.
 - Painel inferior: abas **Ataques** (sem custo), **Habilidades** (gastam Contexto) e **Itens** (consumíveis),
   cartas de ação (teclas 1, 2, 3...) e **Passar turno** (+8 Contexto). Contexto recupera +3 por turno.

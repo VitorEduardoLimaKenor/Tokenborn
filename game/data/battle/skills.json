@@ -180,7 +180,8 @@
     "ctx_gain": 4,
     "icon": "res://assets/sprites/items/compass.png",
     "codex": "mcp",
-    "desc": "Conecta a ferramenta certa: o golpe nunca erra e recupera 4 de Contexto."
+    "desc": "Conecta a ferramenta certa: o golpe nunca erra e recupera 4 de Contexto.",
+    "card": "res://assets/ui/cards/card_check.png"
   },
   "ensemble": {
     "name": "Comitê de Modelos",
@@ -194,7 +195,8 @@
     "hits": 3,
     "icon": "res://assets/sprites/items/blueprint.png",
     "codex": "ensemble",
-    "desc": "Três modelos atacam juntos: três golpes seguidos."
+    "desc": "Três modelos atacam juntos: três golpes seguidos.",
+    "card": "res://assets/ui/cards/card_clean.png"
   },
   "forget": {
     "name": "Apagão",
@@ -245,5 +247,40 @@
       22,
       30
     ]
+  },
+  "filter_spam": {
+    "name": "Filtrar Spam",
+    "category": "skill",
+    "cost": 5,
+    "cleanse": [
+      "hallucination"
+    ],
+    "guard": 0.5,
+    "card": "res://assets/ui/cards/card_check.png",
+    "desc": "Bloqueia metade do dano até o seu próximo turno e remove a Alucinação."
+  },
+  "lantern_flame": {
+    "name": "Chama da Primeira Voz",
+    "category": "skill",
+    "cost": 6,
+    "heal": 22,
+    "cleanse": [
+      "poisoned"
+    ],
+    "card": "res://assets/ui/cards/card_archive.png",
+    "desc": "Recupera 22 de Vida e queima os Dados Envenenados."
+  },
+  "exact_calc": {
+    "name": "Cálculo Exato",
+    "category": "skill",
+    "cost": 4,
+    "power": [
+      10,
+      13
+    ],
+    "scales": "precision",
+    "never_miss": true,
+    "card": "res://assets/ui/cards/card_attack.png",
+    "desc": "Um golpe calculado engrenagem por engrenagem: nunca erra."
   }
 }

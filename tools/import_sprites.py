@@ -40,6 +40,8 @@ SPRITES = {
     "lever.png": ("assets/sprites/objects/lever.png", 260),
     "lever_on.png": ("assets/sprites/objects/lever_on.png", 260),
     "lost_card.png": ("assets/sprites/objects/lost_card.png", 200),
+    "icon_bread.png": ("assets/sprites/items/bread.png", 128),
+    "icon_clean_data.png": ("assets/sprites/items/clean_data.png", 128),
     "spamhydra.png": ("assets/sprites/enemies/spamhydra.png", 760),
     "spamhydra_head.png": ("assets/sprites/enemies/spamhydra_head.png", 420),
     "duplicata.png": ("assets/sprites/enemies/duplicata.png", 640),

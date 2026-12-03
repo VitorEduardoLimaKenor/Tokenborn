@@ -12,5 +12,6 @@
   "attack_by_weapon": {
     "blade": "attack_blade",
     "staff": "attack_staff"
-  }
+  },
+  "flee_chance": 0.7
 }

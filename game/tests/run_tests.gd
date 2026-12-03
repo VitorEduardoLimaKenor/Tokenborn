@@ -25,6 +25,7 @@ func _ready() -> void:
 	_test_hydra()
 	_test_skill_tree()
 	_test_all_areas()
+	_test_battle_extras()
 	await _test_dialogue_flow()
 	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
@@ -529,3 +530,25 @@ func _test_all_areas() -> void:
 		for enc in a.get("encounters", []):
 			for kind in enc["enemies"]:
 				check(not Battle.enemy_info(kind).is_empty(), "%s: inimigo %s existe" % [id, kind])
+
+
+func _test_battle_extras() -> void:
+	var p := CharacterData.new_player("Ada", {"cloak": "night", "light": "cyan", "weapon": "staff"}, CharacterData.base_attributes())
+	ItemData.add(p, "spam_filter")
+	ItemData.equip(p, "spam_filter")
+	var b := Battle.new()
+	b.setup(p, ["spamling"])
+	check("filter_spam" in b.player_skills() and b.skill_source("filter_spam") == "Filtro Antispam", "equipamento dá habilidade e mostra a origem")
+	check(b.player["attack"] == "attack_staff", "cajado ataca com Pulso de Dados")
+	b.player["statuses"]["hallucination"] = 2
+	b.use_skill("filter_spam", 0)
+	check(not b.player["statuses"].has("hallucination") and b.player["guard"] == 0.5, "Filtrar Spam remove Alucinação e ergue o filtro")
+	b.end_round()
+	check(b.player["guard"] == 0.0, "o filtro dura só uma rodada")
+	check(b.can_flee(), "dá para fugir de inimigos comuns")
+	var boss := Battle.new()
+	boss.setup(p, ["spamhydra"])
+	check(not boss.can_flee() and not boss.try_flee(), "não dá para fugir de chefe")
+	var mini := Battle.new()
+	mini.setup(p, ["outlier"])
+	check(not mini.can_flee(), "não dá para fugir de mini-chefe")

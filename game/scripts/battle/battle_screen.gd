@@ -22,22 +22,27 @@ var cfg: Dictionary = {}
 var save_player: Dictionary = {}
 
 var _locked := true
-var _tab := "attack"
+var _tab := "weapon"
 var _target := 0
 
 var _lumen: LumenAvatar
 var _lumen_home := Vector2.ZERO
 var _enemy_nodes: Array[Control] = []
-var _enemy_bars: Array[ProgressBar] = []
+var _enemy_minibars: Array[ProgressBar] = []
 var _target_marker: Label
-var _hp_bar: ProgressBar
-var _hp_text: Label
-var _ctx_bar: ProgressBar
-var _ctx_text: Label
+var _hp: Dictionary
+var _ctx: Dictionary
+var _foe_hp: Dictionary
+var _foe_ctx: Dictionary
+var _foe_row: HBoxContainer
 var _status_row: HBoxContainer
 var _turn_label: Label
 var _log: Label
-var _cards: HBoxContainer
+var _main: HBoxContainer
+var _items: HBoxContainer
+var _actions: Array[Button] = []
+var _flee: Button
+var _desc: PanelContainer
 var _desc_title: Label
 var _desc_text: Label
 var _desc_cost: Label
@@ -61,7 +66,7 @@ func _ready() -> void:
 	_build_hud()
 	_build_panel()
 	_refresh_bars()
-	_show_tab("attack")
+	_show_tab("weapon")
 
 	var new_pages: Array[String] = []
 	for kind in cfg.get("enemies", []):
@@ -245,265 +250,446 @@ func _on_enemy_input(event: InputEvent, index: int) -> void:
 		_place_marker()
 
 
-# ---------- HUD ----------
+# ---------- HUD (top) ----------
+## Long bars like the reference: Vida with the name inside and the numbers on the outer
+## side, Contexto under it; the player on the left, the targeted enemy mirrored on the right.
 
-func _bar(color: Color) -> Dictionary:
+const HP_COLOR := Color("a8261f")
+const CTX_COLOR := Color("2d6fc2")
+
+
+func _bar(color: Color, size: Vector2, mirrored := false) -> Dictionary:
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(0, 24)
+	holder.custom_minimum_size = size
+	holder.size = size
 	var bar := ProgressBar.new()
 	bar.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bar.show_percentage = false
+	if mirrored:
+		bar.fill_mode = ProgressBar.FILL_END_TO_BEGIN
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color("070b0f")
-	bg.border_color = Color("3a4a57")
-	bg.set_border_width_all(1)
-	bg.set_corner_radius_all(3)
+	bg.bg_color = Color("07090c")
+	bg.border_color = Color("5a6470")
+	bg.set_border_width_all(2)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color
-	fill.border_color = color.lightened(0.35)
-	fill.border_width_top = 1
-	fill.set_corner_radius_all(3)
+	fill.border_color = color.lightened(0.45)
+	fill.border_width_top = 2
+	fill.set_expand_margin_all(-2)
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fill)
 	holder.add_child(bar)
-	var text := UiTheme.label("", "", 15)
-	text.set_anchors_preset(Control.PRESET_FULL_RECT)
-	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	text.add_theme_constant_override("outline_size", 4)
-	holder.add_child(text)
-	return {"root": holder, "bar": bar, "text": text}
+	var numbers := UiTheme.label("", "", 14)
+	numbers.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	numbers.add_theme_constant_override("outline_size", 4)
+	numbers.set_anchors_preset(Control.PRESET_FULL_RECT)
+	numbers.offset_left = 10
+	numbers.offset_right = -10
+	numbers.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	numbers.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if mirrored else HORIZONTAL_ALIGNMENT_LEFT
+	holder.add_child(numbers)
+	var title := UiTheme.label("", "HeadingLabel", 17)
+	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	title.add_theme_constant_override("outline_size", 5)
+	title.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	holder.add_child(title)
+	return {"root": holder, "bar": bar, "numbers": numbers, "title": title}
+
+
+func _plate(pos: Vector2, mirrored: bool) -> Dictionary:
+	var plate := PanelContainer.new()
+	plate.position = pos
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb: StyleBoxTexture = UiTheme.theme.get_stylebox("panel", "PanelContainer").duplicate()
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	plate.add_theme_stylebox_override("panel", sb)
+	add_child(plate)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	plate.add_child(v)
+	var hp := _bar(HP_COLOR, Vector2(420, 30), mirrored)
+	v.add_child(hp.root)
+	var ctx := _bar(CTX_COLOR, Vector2(300, 16), mirrored)
+	ctx.numbers.add_theme_font_size_override("font_size", 12)
+	if mirrored:
+		ctx.root.size_flags_horizontal = Control.SIZE_SHRINK_END
+	v.add_child(ctx.root)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	if mirrored:
+		row.alignment = BoxContainer.ALIGNMENT_END
+	v.add_child(row)
+	return {"hp": hp, "ctx": ctx, "row": row}
 
 
 func _build_hud() -> void:
-	var panel := PanelContainer.new()
-	panel.position = Vector2(16, 14)
-	panel.custom_minimum_size = Vector2(360, 0)
-	add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	panel.add_child(box)
-	var head := HBoxContainer.new()
-	box.add_child(head)
-	var n := UiTheme.label(str(battle.player["name"]), "HeadingLabel", 22)
-	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(n)
-	head.add_child(UiTheme.label("Nível %d" % int(save_player.get("level", 1)), "AccentLabel", 17))
-	var hp := _bar(Color("c0392b"))
-	_hp_bar = hp.bar
-	_hp_text = hp.text
-	box.add_child(hp.root)
-	var ctx := _bar(Color("2f86d6"))
-	_ctx_bar = ctx.bar
-	_ctx_text = ctx.text
-	box.add_child(ctx.root)
-	_status_row = HBoxContainer.new()
-	_status_row.add_theme_constant_override("separation", 6)
-	box.add_child(_status_row)
+	var me := _plate(Vector2(10, 8), false)
+	_hp = me.hp
+	_ctx = me.ctx
+	_status_row = me.row
+	_hp.title.text = str(battle.player["name"]).to_upper()
+	var foe := _plate(Vector2(1280 - 10 - 448, 8), true)
+	_foe_hp = foe.hp
+	_foe_ctx = foe.ctx
+	_foe_row = foe.row
+	_foe_ctx.root.visible = false
 
-	var right := VBoxContainer.new()
-	right.position = Vector2(890, 14)
-	right.custom_minimum_size = Vector2(374, 0)
-	right.add_theme_constant_override("separation", 8)
-	add_child(right)
-	var compact := battle.enemies.size() > 1
-	if compact:
-		right.add_theme_constant_override("separation", 4)
-	for e in battle.enemies:
-		var ep := PanelContainer.new()
-		right.add_child(ep)
-		var ev: BoxContainer = HBoxContainer.new() if compact else VBoxContainer.new()
-		ev.add_theme_constant_override("separation", 10)
-		ep.add_child(ev)
-		if compact:
-			var sb: StyleBoxTexture = UiTheme.theme.get_stylebox("panel", "PanelContainer").duplicate()
-			sb.content_margin_top = 8
-			sb.content_margin_bottom = 8
-			ep.add_theme_stylebox_override("panel", sb)
-		var en := UiTheme.label(e["name"], "HeadingLabel", 17 if compact else 20)
-		en.custom_minimum_size = Vector2(150, 0) if compact else Vector2.ZERO
-		en.add_theme_color_override("font_color", Color("ff9cc4"))
-		ev.add_child(en)
-		var b := _bar(UiTheme.MAGENTA.darkened(0.15))
-		b.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		ev.add_child(b.root)
-		_enemy_bars.append(b.bar)
-		b.bar.set_meta("text", b.text)
-		if e.has("heads"):
-			var hl := UiTheme.label("Cabeças: %d" % e["heads"], "", 15)
-			hl.add_theme_color_override("font_color", Color("ff9cc4"))
-			ev.add_child(hl)
-			_enemy_nodes[_enemy_bars.size() - 1].set_meta("heads_label", hl)
-
-	_turn_label = UiTheme.label("", "HeadingLabel", 22)
-	_turn_label.position = Vector2(0, 18)
-	_turn_label.size = Vector2(1280, 30)
+	# Center: turn medallion and the battle log.
+	var medal := Control.new()
+	medal.size = Vector2(60, 60)
+	medal.position = Vector2(640 - 30, 8)
+	medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	medal.draw.connect(func():
+		var c := Vector2(30, 30)
+		medal.draw_circle(c, 29, Color("0d1318"))
+		medal.draw_arc(c, 29, 0, TAU, 40, Color("6b7d8c"), 2.5, true)
+		medal.draw_arc(c, 23, 0, TAU, 40, Color(UiTheme.CYAN, 0.6), 1.5, true))
+	add_child(medal)
+	_turn_label = UiTheme.label("", "TitleLabel", 24)
+	_turn_label.size = medal.size
 	_turn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_turn_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_turn_label)
-	_log = UiTheme.label("", "", 19)
-	_log.position = Vector2(392, 52)
-	_log.size = Vector2(490, 60)
+	_turn_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_turn_label.tooltip_text = "Turno"
+	medal.add_child(_turn_label)
+	_log = UiTheme.label("", "", 18)
+	_log.position = Vector2(440, 74)
+	_log.size = Vector2(400, 60)
 	_log.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_log.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_log.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 	_log.add_theme_constant_override("outline_size", 6)
 	_log.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_log)
 
+	# Small bars over each enemy when there is more than one.
+	if battle.enemies.size() > 1:
+		for i in battle.enemies.size():
+			var node := _enemy_nodes[i]
+			var b := _bar(HP_COLOR, Vector2(110, 10))
+			b.numbers.visible = false
+			b.root.position = node.get_meta("home") + Vector2(node.size.x / 2.0 - 55, -18)
+			b.root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(b.root)
+			_enemy_minibars.append(b.bar)
+
+
+func _status_chip(text: String, tip: String, color: Color) -> Control:
+	var l := UiTheme.label(text, "", 13)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	l.add_theme_constant_override("outline_size", 4)
+	l.tooltip_text = tip
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	return l
+
 
 func _refresh_bars() -> void:
 	var p := battle.player
-	_hp_bar.max_value = p["max_hp"]
-	_hp_bar.value = p["hp"]
-	_hp_text.text = "Vida %d / %d" % [p["hp"], p["max_hp"]]
-	_ctx_bar.max_value = p["max_ctx"]
-	_ctx_bar.value = p["ctx"]
-	_ctx_text.text = "Contexto %d / %d" % [p["ctx"], p["max_ctx"]]
-	for i in battle.enemies.size():
-		var e: Dictionary = battle.enemies[i]
-		_enemy_bars[i].max_value = e["max_hp"]
-		_enemy_bars[i].value = e["hp"]
-		(_enemy_bars[i].get_meta("text") as Label).text = "%d / %d" % [e["hp"], e["max_hp"]]
+	_hp.bar.max_value = p["max_hp"]
+	_hp.bar.value = p["hp"]
+	_hp.numbers.text = "%d/%d" % [p["hp"], p["max_hp"]]
+	_ctx.bar.max_value = p["max_ctx"]
+	_ctx.bar.value = p["ctx"]
+	_ctx.numbers.text = "%d/%d" % [p["ctx"], p["max_ctx"]]
 	for child in _status_row.get_children():
 		child.queue_free()
 	for st in p["statuses"]:
 		var info := Battle.status_info(st)
-		var chip := UiTheme.label("%s (%d)" % [info.get("name", st), p["statuses"][st]], "", 15)
-		chip.add_theme_color_override("font_color", Color("ff9cc4"))
-		chip.tooltip_text = info.get("short", "")
-		chip.mouse_filter = Control.MOUSE_FILTER_PASS
-		_status_row.add_child(chip)
-	_turn_label.text = "Turno %d" % battle.turn
+		_status_row.add_child(_status_chip("● %s %d" % [info.get("name", st), p["statuses"][st]], info.get("short", ""), Color("ff8fbd")))
+	if float(p.get("guard", 0)) > 0:
+		_status_row.add_child(_status_chip("● Filtro ativo", "Metade do dano bloqueada", UiTheme.CYAN))
+
+	var alive := battle.alive_enemies()
+	var t: int = _target if _target in alive or alive.is_empty() else alive[0]
+	var e: Dictionary = battle.enemies[t]
+	_foe_hp.bar.max_value = e["max_hp"]
+	_foe_hp.bar.value = e["hp"]
+	_foe_hp.numbers.text = "%d/%d" % [e["hp"], e["max_hp"]]
+	_foe_hp.title.text = str(e["name"]).to_upper()
+	for child in _foe_row.get_children():
+		child.queue_free()
+	if e.has("heads"):
+		_foe_row.add_child(_status_chip("Cabeças: %d" % e["heads"], "Cortar sem limpar faz nascer mais", Color("ff8fbd")))
+	if battle.enemies.size() > 1:
+		_foe_row.add_child(_status_chip("Alvo %d de %d · clique num inimigo para mirar" % [alive.find(t) + 1, alive.size()], "", Color("c9d4dc")))
+	if battle.stolen_tokens > 0:
+		_foe_row.add_child(_status_chip("Tokens roubados: %d" % battle.stolen_tokens, "Vença para recuperar", Color("ffcf5a")))
+	for i in _enemy_minibars.size():
+		_enemy_minibars[i].max_value = battle.enemies[i]["max_hp"]
+		_enemy_minibars[i].value = battle.enemies[i]["hp"]
+		_enemy_minibars[i].get_parent().visible = battle.enemies[i]["hp"] > 0
+	_turn_label.text = str(battle.turn)
 
 
-# ---------- Action panel ----------
+# ---------- Action panel (bottom) ----------
+## [Arma | Habilidades]  [main area: weapon + equipment skill, or skill cards]  [items]  [Passar turno | Fugir]
+
+const PANEL_Y := 566.0
+
 
 func _build_panel() -> void:
-	var panel := PanelContainer.new()
-	panel.position = Vector2(0, 548)
-	panel.size = Vector2(1280, 172)
-	add_child(panel)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	panel.add_child(row)
+	var frame := PanelContainer.new()
+	frame.position = Vector2(0, PANEL_Y - 8)
+	frame.size = Vector2(1280, 720 - PANEL_Y + 8)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
 
 	var tabs := VBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 6)
-	tabs.custom_minimum_size = Vector2(190, 0)
-	row.add_child(tabs)
+	tabs.position = Vector2(14, PANEL_Y + 6)
+	tabs.add_theme_constant_override("separation", 8)
+	add_child(tabs)
 	var group := ButtonGroup.new()
-	for t in [["attack", "Ataques"], ["skill", "Habilidades"], ["item", "Itens"]]:
-		var b := UiTheme.button(t[1], "ChipButton")
-		b.custom_minimum_size = Vector2(0, 38)
+	for t in [["weapon", "Arma"], ["skill", "Habilidades"]]:
+		var b := UiTheme.button(t[1], "ChipButton", 160)
+		b.custom_minimum_size = Vector2(160, 58)
+		b.add_theme_font_override("font", UiTheme.title_font)
+		b.add_theme_font_size_override("font_size", 19)
 		b.toggle_mode = true
 		b.button_group = group
+		b.focus_mode = Control.FOCUS_NONE
 		b.pressed.connect(_show_tab.bind(t[0]))
 		tabs.add_child(b)
 		_tabs[t[0]] = b
 
-	_cards = HBoxContainer.new()
-	_cards.add_theme_constant_override("separation", 10)
-	_cards.custom_minimum_size = Vector2(470, 0)
-	row.add_child(_cards)
+	_main = HBoxContainer.new()
+	_main.position = Vector2(188, PANEL_Y)
+	_main.size = Vector2(680, 140)
+	_main.add_theme_constant_override("separation", 10)
+	add_child(_main)
 
-	var desc := VBoxContainer.new()
-	desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	desc.add_theme_constant_override("separation", 2)
-	row.add_child(desc)
-	_desc_title = UiTheme.label("", "HeadingLabel", 20)
-	desc.add_child(_desc_title)
-	_desc_cost = UiTheme.label("", "AccentLabel", 15)
-	desc.add_child(_desc_cost)
-	_desc_text = UiTheme.wrapped_label("", "", 15)
-	desc.add_child(_desc_text)
+	# Consumables, always at hand (like potions).
+	var items_box := VBoxContainer.new()
+	items_box.position = Vector2(884, PANEL_Y - 2)
+	items_box.add_theme_constant_override("separation", 2)
+	add_child(items_box)
+	var it_title := UiTheme.label("ITENS", "MutedLabel", 13)
+	it_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	items_box.add_child(it_title)
+	_items = HBoxContainer.new()
+	_items.add_theme_constant_override("separation", 8)
+	items_box.add_child(_items)
 
-	_skip = UiTheme.button("Passar turno", "", 190)
-	_skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_skip.tooltip_text = "Reorganiza a memória: +%d Contexto." % int(Battle.rules().get("skip_turn_context", 8))
-	_skip.mouse_entered.connect(_describe.bind("Passar turno", "Recupera mais Contexto, mas não ataca.", "+%d Contexto" % int(Battle.rules().get("skip_turn_context", 8))))
+	var right := VBoxContainer.new()
+	right.position = Vector2(1100, PANEL_Y + 6)
+	right.add_theme_constant_override("separation", 8)
+	add_child(right)
+	_skip = UiTheme.button("Passar turno", "DangerButton", 166)
+	_skip.custom_minimum_size = Vector2(166, 58)
+	_skip.add_theme_font_size_override("font_size", 17)
+	_skip.focus_mode = Control.FOCUS_NONE
+	_skip.mouse_entered.connect(_describe.bind("Passar turno", "Reorganiza a memória e recupera Contexto, mas não ataca.", "+%d Contexto" % int(Battle.rules().get("skip_turn_context", 8))))
 	_skip.pressed.connect(func(): _act("skip", ""))
-	row.add_child(_skip)
+	right.add_child(_skip)
+	_flee = UiTheme.button("Fugir", "DangerButton", 166)
+	_flee.custom_minimum_size = Vector2(166, 58)
+	_flee.add_theme_font_size_override("font_size", 17)
+	_flee.focus_mode = Control.FOCUS_NONE
+	_flee.disabled = not battle.can_flee()
+	_flee.tooltip_text = "" if battle.can_flee() else "Não dá para fugir de um chefe."
+	_flee.mouse_entered.connect(_describe.bind("Fugir", "Tenta escapar da luta (%d%% de chance). Se falhar, os inimigos atacam." % int(float(Battle.rules().get("flee_chance", 0.7)) * 100), ""))
+	_flee.pressed.connect(func(): _act("flee", ""))
+	right.add_child(_flee)
+
+	# Description strip just above the panel.
+	_desc = PanelContainer.new()
+	_desc.position = Vector2(188, PANEL_Y - 74)
+	_desc.custom_minimum_size = Vector2(900, 0)
+	_desc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desc.visible = false
+	add_child(_desc)
+	var dv := HBoxContainer.new()
+	dv.add_theme_constant_override("separation", 14)
+	_desc.add_child(dv)
+	_desc_title = UiTheme.label("", "HeadingLabel", 19)
+	dv.add_child(_desc_title)
+	_desc_cost = UiTheme.label("", "AccentLabel", 15)
+	dv.add_child(_desc_cost)
+	_desc_text = UiTheme.label("", "", 15)
+	_desc_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_desc_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dv.add_child(_desc_text)
 
 
 func _show_tab(tab: String) -> void:
 	_tab = tab
 	for key in _tabs:
 		_tabs[key].set_pressed_no_signal(key == tab)
-	for child in _cards.get_children():
+	for child in _main.get_children():
 		child.queue_free()
-	match tab:
-		"attack":
-			_add_skill_card(battle.player["attack"])
-		"skill":
-			for id in battle.player_skills():
-				_add_skill_card(id)
-		"item":
-			var any := false
-			for id in save_player.get("inventory", {}):
-				if ItemData.item(id).get("type") == "consumable":
-					_add_item_card(id)
-					any = true
-			if not any:
-				_cards.add_child(UiTheme.wrapped_label("Nenhum item de batalha. Pães e Dados Limpos aparecem aqui.", "MutedLabel", 15))
-	_describe("", "Escolha uma ação.", "")
-	if _cards.get_child_count() > 0 and _cards.get_child(0) is Button:
-		_cards.get_child(0).call_deferred("grab_focus")
+	_actions.clear()
+	if tab == "weapon":
+		_main.add_child(_weapon_panel())
+		_main.add_child(_equipment_panel())
+	else:
+		for id in battle.player_skills():
+			_main.add_child(_skill_card(id))
+	_refresh_items()
 
 
-func _card_button(texture: Texture2D) -> Button:
+func _refresh_items() -> void:
+	for child in _items.get_children():
+		child.queue_free()
+	var shown := 0
+	for id in save_player.get("inventory", {}):
+		var it := ItemData.item(id)
+		if it.get("type") != "consumable":
+			continue
+		_items.add_child(_item_slot(id))
+		shown += 1
+		if shown >= 2:
+			break
+	while shown < 2:
+		var empty := Button.new()
+		empty.theme_type_variation = "ChipButton"
+		empty.custom_minimum_size = Vector2(92, 118)
+		empty.disabled = true
+		_items.add_child(empty)
+		shown += 1
+
+
+func _slot_button(size: Vector2) -> Button:
 	var b := Button.new()
 	b.theme_type_variation = "ChipButton"
-	b.custom_minimum_size = Vector2(88, 122)
-	b.icon = texture
-	b.expand_icon = true
-	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = size
+	b.focus_mode = Control.FOCUS_NONE
 	return b
 
 
-func _overlay(b: Button, text: String, color: Color) -> void:
-	var l := UiTheme.label(text, "", 15)
-	l.add_theme_color_override("font_color", color)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
-	l.add_theme_constant_override("outline_size", 5)
-	l.position = Vector2(8, 92)
+func _tex(path: String, size: Vector2, pos: Vector2) -> TextureRect:
+	var r := TextureRect.new()
+	if ResourceLoader.exists(path):
+		r.texture = load(path)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.size = size
+	r.position = pos
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+func _text(t: String, variation: String, size: int, pos: Vector2, color := Color.WHITE) -> Label:
+	var l := UiTheme.label(t, variation, size)
+	l.position = pos
+	if color != Color.WHITE:
+		l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(l)
+	return l
 
 
-func _add_skill_card(id: String) -> void:
+## Damage range of a skill for this player (same math as Battle._player_strike, no bonuses).
+func _damage_range(s: Dictionary) -> String:
+	var power: Array = s.get("power", [0, 0])
+	var extra := int(battle.player["attrs"].get(s.get("scales", ""), 0)) * 0.8
+	var hits := int(s.get("hits", 1))
+	var txt := "%d - %d de dano" % [roundi(power[0] + extra), roundi(power[1] + extra)]
+	return txt + (" ×%d" % hits if hits > 1 else "")
+
+
+func _weapon_panel() -> Button:
+	var id: String = battle.player["attack"]
 	var s := battle.skill_for(id)
-	var b := _card_button(load(s.get("card", s.get("icon", ""))))
+	var weapon := ItemData.item(ItemData.equipped(save_player, "core"))
+	var b := _slot_button(Vector2(400, 136))
+	b.add_child(_tex(weapon.get("icon", s.get("card", "")), Vector2(116, 116), Vector2(10, 10)))
+	b.add_child(_text("ARMA · " + str(weapon.get("name", "Ataque")).to_upper(), "MutedLabel", 13, Vector2(138, 12)))
+	b.add_child(_text(s["name"], "HeadingLabel", 22, Vector2(138, 32)))
+	b.add_child(_text(_damage_range(s), "AccentLabel", 18, Vector2(138, 64), Color("e6dcc4")))
+	var names := {"precision": "Precisão", "context": "Contexto", "generalization": "Generalização"}
+	b.add_child(_text("Sem custo · mais forte com %s" % names.get(s.get("scales", ""), "?"), "MutedLabel", 13, Vector2(138, 96)))
+	_hook(b, s["name"], s.get("desc", ""), "Sem custo")
+	b.pressed.connect(func(): _act("skill", id))
+	_actions.append(b)
+	return b
+
+
+func _equipment_panel() -> Button:
+	var skills: Dictionary = battle.player.get("equip_skills", {})
+	var b := _slot_button(Vector2(270, 136))
+	if skills.is_empty():
+		b.disabled = true
+		b.add_child(_text("EQUIPAMENTO", "MutedLabel", 13, Vector2(14, 12)))
+		var l := UiTheme.wrapped_label("Equipe um Filtro ou Módulo com habilidade (Filtro Antispam, Lampião, Pascalina) para usá-la aqui.", "MutedLabel", 13)
+		l.position = Vector2(14, 34)
+		l.size = Vector2(242, 90)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(l)
+		return b
+	var id: String = skills.keys()[0]
+	var s := battle.skill_for(id)
+	var item_icon := ""
+	for slot in save_player.get("equipment", {}):
+		var it := ItemData.item(str(save_player["equipment"][slot]))
+		if it.get("skill", "") == id:
+			item_icon = it.get("icon", "")
+	b.add_child(_tex(item_icon, Vector2(84, 84), Vector2(10, 30)))
+	b.add_child(_text(str(skills[id]).to_upper(), "MutedLabel", 12, Vector2(12, 10)))
+	b.add_child(_text(s["name"], "HeadingLabel", 17, Vector2(102, 34)))
+	b.add_child(_text("%d ◆ Contexto" % int(s.get("cost", 0)), "AccentLabel", 15, Vector2(102, 62), UiTheme.CYAN if battle.can_use(id) else Color("ff7a7a")))
+	_hook(b, s["name"], s.get("desc", ""), "Custa %d de Contexto" % int(s.get("cost", 0)))
+	b.pressed.connect(_try_skill.bind(id))
+	if not battle.can_use(id):
+		b.modulate = Color(0.6, 0.6, 0.65)
+	_actions.append(b)
+	return b
+
+
+func _skill_card(id: String) -> Button:
+	var s := battle.skill_for(id)
+	var b := _slot_button(Vector2(92, 136))
+	b.add_child(_tex(s.get("card", s.get("icon", "")), Vector2(78, 104), Vector2(7, 6)))
 	var cost := int(s.get("cost", 0))
-	_overlay(b, "%d ◆" % cost if cost > 0 else "grátis", UiTheme.CYAN if battle.can_use(id) else Color("ff7a7a"))
-	var cost_text := "Custa %d de Contexto" % cost if cost > 0 else "Sem custo"
-	b.mouse_entered.connect(_describe.bind(s["name"], s.get("desc", ""), cost_text))
-	b.focus_entered.connect(_describe.bind(s["name"], s.get("desc", ""), cost_text))
-	b.pressed.connect(func():
-		if battle.can_use(id):
-			_act("skill", id)
-		else:
-			_log.text = "Contexto insuficiente. Passe o turno para recuperar.")
+	var c := _text("%d ◆" % cost if cost > 0 else "grátis", "", 14, Vector2(8, 88), UiTheme.CYAN if battle.can_use(id) else Color("ff7a7a"))
+	c.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	c.add_theme_constant_override("outline_size", 5)
+	b.add_child(c)
+	var src := battle.skill_source(id)
+	var tag := _text(src if src.length() <= 12 else src.substr(0, 11) + "…", "MutedLabel", 11, Vector2(6, 114))
+	tag.size = Vector2(80, 18)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_child(tag)
+	_hook(b, s["name"], s.get("desc", ""), ("Custa %d de Contexto" % cost if cost > 0 else "Sem custo") + " · " + src)
+	b.pressed.connect(_try_skill.bind(id))
 	if not battle.can_use(id):
 		b.modulate = Color(0.55, 0.55, 0.6)
-	_cards.add_child(b)
+	_actions.append(b)
+	return b
 
 
-func _add_item_card(id: String) -> void:
+func _item_slot(id: String) -> Button:
 	var it := ItemData.item(id)
-	var b := _card_button(load(it["icon"]))
-	_overlay(b, "×%d" % ItemData.count(save_player, id), UiTheme.INK)
-	b.mouse_entered.connect(_describe.bind(it["name"], it.get("description", ""), ItemData.bonus_text(it)))
-	b.focus_entered.connect(_describe.bind(it["name"], it.get("description", ""), ItemData.bonus_text(it)))
+	var b := _slot_button(Vector2(92, 118))
+	b.add_child(_tex(it["icon"], Vector2(76, 76), Vector2(8, 8)))
+	var q := _text("×%d" % ItemData.count(save_player, id), "TitleLabel", 20, Vector2(26, 84))
+	q.size = Vector2(40, 26)
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_child(q)
+	_hook(b, it["name"], it.get("description", ""), ItemData.bonus_text(it))
 	b.pressed.connect(func(): _act("item", id))
-	_cards.add_child(b)
+	return b
+
+
+func _hook(b: Button, title: String, text: String, cost: String) -> void:
+	b.mouse_entered.connect(_describe.bind(title, text, cost))
+	b.mouse_exited.connect(func(): _desc.visible = false)
+
+
+func _try_skill(id: String) -> void:
+	if battle.can_use(id):
+		_act("skill", id)
+	else:
+		_log.text = "Contexto insuficiente. Passe o turno para recuperar."
 
 
 func _describe(title: String, text: String, cost: String) -> void:
 	_desc_title.text = title
 	_desc_text.text = text
 	_desc_cost.text = cost
+	_desc.visible = title != ""
 
 
 # ---------- Turn flow ----------
@@ -515,8 +701,18 @@ func _act(kind: String, id: String) -> void:
 	_set_panel_enabled(false)
 	var events: Array[Dictionary] = []
 	match kind:
+		"flee":
+			if battle.try_flee():
+				_log.text = "%s escapou!" % battle.player["name"]
+				await _lunge(_lumen, _lumen_home, Vector2(-160, 0))
+				save_player["hp"] = battle.player["hp"]
+				save_player["context"] = battle.player["ctx"]
+				SaveManager.save_game()
+				Router.go(str(cfg.get("return_area", "babbagem")))
+				return
+			events = [{"type": "log", "text": "Não conseguiu fugir!"}]
 		"skill":
-			var s := Battle.skill(id)
+			var s := battle.skill_for(id)
 			if s.has("power"):
 				await _lunge(_lumen, _lumen_home, Vector2(70, 0))
 			events = battle.use_skill(id, _target)
@@ -541,10 +737,11 @@ func _act(kind: String, id: String) -> void:
 
 func _set_panel_enabled(on: bool) -> void:
 	_skip.disabled = not on
+	_flee.disabled = not on or not battle.can_flee()
 	for b in _tabs.values():
 		b.disabled = not on
-	for c in _cards.get_children():
-		if c is Button:
+	for c in _main.get_children() + _items.get_children():
+		if c is Button and c.get_child_count() > 0:
 			c.disabled = not on
 
 
@@ -727,6 +924,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _locked or not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var n: int = event.physical_keycode - KEY_1
-	if n >= 0 and n < _cards.get_child_count() and _cards.get_child(n) is Button:
+	if n >= 0 and n < _actions.size() and not _actions[n].disabled:
 		get_viewport().set_input_as_handled()
-		(_cards.get_child(n) as Button).pressed.emit()
+		_actions[n].pressed.emit()
+	elif event.physical_keycode == KEY_TAB:
+		get_viewport().set_input_as_handled()
+		_show_tab("skill" if _tab == "weapon" else "weapon")

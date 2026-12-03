@@ -28,6 +28,7 @@ const CHEST_OPEN := "res://assets/sprites/objects/chest_open.png"
 const CHEST_STANDIN := "res://assets/sprites/objects/crates.png"      # until the chest art exists
 const RECORD := "res://assets/sprites/objects/registro.png"
 const LOST_ITEM := "res://assets/sprites/objects/lost_card.png"
+const RECORD_STANDIN := "res://assets/sprites/objects/registro_standin.png"
 
 
 func setup(entry: Dictionary, area_id: String, art_scale: float) -> void:
@@ -83,7 +84,7 @@ func _texture_path() -> String:
 				return CHEST_OPEN
 			return CHEST if ResourceLoader.exists(CHEST) else CHEST_STANDIN
 		"registro":
-			return RECORD if ResourceLoader.exists(RECORD) else ""
+			return RECORD if ResourceLoader.exists(RECORD) else RECORD_STANDIN
 		"pickup":
 			return LOST_ITEM if ResourceLoader.exists(LOST_ITEM) else ""
 	return ""
