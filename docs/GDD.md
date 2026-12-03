@@ -42,6 +42,10 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Inimigos de missão visíveis no mapa; encontros aleatórios em áreas perigosas (ex.: Brejo do Ruído Branco).
 - Pontos de interesse: vilas (abrigos), baús, registros de história, NPCs com missões (marcados com "!").
 - **Viagem rápida entre abrigos**, para evitar caminhadas longas.
+- **Implementado (Babbagem):** cada área é descrita em `game/data/areas/<id>.json`: pintura de fundo, escala,
+  ponto de início, contorno andável, obstáculos e pontos dos NPCs, tudo em pixels da pintura. No jogo, **F3**
+  mostra as colisões para ajustar o arquivo. Esc abre o menu de pausa (Continuar, Salvar, Sair para o título).
+  A posição é salva a cada 60 s e ao sair.
 
 ### 1.1 Mapa do mundo
 - Mapa em estilo **pergaminho**, com um continente pequeno dividido em 5 regiões separadas por paredões de rocha.

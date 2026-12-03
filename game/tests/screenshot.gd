@@ -32,6 +32,19 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(screen)
 	for i in 30:
 		await get_tree().process_frame
+	# --debug shows an area's collision shapes (same as F3 in the game).
+	if args.has("debug") and screen.get("_debug") != null:
+		screen._debug.visible = true
+		screen._debug.queue_redraw()
+	# --zoom=0.5 zooms the camera out around the middle of the area.
+	if args.has("zoom") and screen.get("player") != null:
+		var cam := Camera2D.new()
+		cam.zoom = Vector2.ONE * float(args["zoom"])
+		cam.position = screen.world_size() / 2.0
+		screen.add_child(cam)
+		cam.make_current()
+	for i in 10:
+		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(args.get("out", "user://screenshot.png"))
 	for slot in range(1, SaveManager.SLOT_COUNT + 1):

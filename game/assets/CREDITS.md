@@ -8,7 +8,7 @@ Preferência: licenças **CC0** (domínio público) ou **CC-BY** (exige crédito
 | fonts/Cinzel.ttf | Natanael Gama | [Google Fonts](https://fonts.google.com/specimen/Cinzel) | SIL OFL 1.1 (`fonts/OFL.txt`) |
 | fonts/AtkinsonHyperlegible-*.ttf | Braille Institute | [Google Fonts](https://fonts.google.com/specimen/Atkinson+Hyperlegible) | SIL OFL 1.1 |
 | sprites/characters/lumen_blade.png, lumen_staff.png | Gerado por IA no Canva (referência: capa do projeto); fundo removido com tools/remove_flat_background.py | — | Gerada por IA |
-| backgrounds/title.png, menu_blur.jpg, babbagem_blur.jpg | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
+| backgrounds/title.png, menu_blur.jpg, areas/babbagem.png | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
 
 ## Arte conceitual (docs/arte-conceitual/)
 

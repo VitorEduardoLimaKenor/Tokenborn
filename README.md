@@ -77,7 +77,7 @@ godot --headless --path game res://tests/run_tests.tscn
 
 ## Status
 
-🚧 Em desenvolvimento: tela inicial, 2 slots de save e criação de personagem prontos. Próximo: exploração de Babbagem.
+🚧 Em desenvolvimento: tela inicial, 2 slots de save, criação de personagem e exploração de Babbagem prontos. Próximo: NPCs e diálogos.
 
 ## Licença
 

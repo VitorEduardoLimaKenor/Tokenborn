@@ -17,6 +17,7 @@ func _ready() -> void:
 	_test_delete_slot()
 	_test_corrupted_save()
 	_test_formatting()
+	await _test_player_stays_inside_babbagem()
 
 	_cleanup()
 	print("%d verificações, %d falhas" % [_checks, _failures])
@@ -102,3 +103,32 @@ func _test_corrupted_save() -> void:
 func _test_formatting() -> void:
 	check(SaveManager.format_play_time(3725) == "1h 02min", "tempo de jogo formatado")
 	check(SaveManager.format_date(0).length() == 16, "data no formato dd/mm/aaaa hh:mm")
+
+
+func _test_player_stays_inside_babbagem() -> void:
+	SaveManager.new_game(1, _sample_player("Ada"))
+	var area: Area = load("res://scenes/world/babbagem.tscn").instantiate()
+	add_child(area)
+	await get_tree().physics_frame
+	var boundary := area._to_world(area.data["walkable"])
+	check(Geometry2D.is_point_in_polygon(area.player.position, boundary), "jogador nasce dentro da área andável")
+
+	# Click far outside the map: the player walks until blocked and must stay inside.
+	area.player.walk_to(Vector2(-2000, -2000))
+	for i in 240:
+		await get_tree().physics_frame
+	check(Geometry2D.is_point_in_polygon(area.player.position, boundary), "clicar fora do mapa não tira o jogador da área")
+
+	# Hold "right" for 4 seconds: walls stop the player.
+	Input.action_press("move_right")
+	for i in 240:
+		await get_tree().physics_frame
+	Input.action_release("move_right")
+	check(Geometry2D.is_point_in_polygon(area.player.position, boundary), "andar contra a parede não atravessa")
+	check(area.player.position.x > area.data["spawn"][0] * area._scale, "o teclado move o jogador")
+
+	area._save()
+	var pos: Array = SaveManager.read_slot(1)["location"]["position"]
+	check(pos.size() == 2 and SaveManager.read_slot(1)["location"]["area"] == "babbagem", "posição e área ficam salvas")
+	area.queue_free()
+	await get_tree().process_frame
