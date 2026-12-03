@@ -33,7 +33,7 @@ Mapa completo em [`docs/didatica.md`](docs/didatica.md).
 
 ## Tecnologia
 
-- **Engine:** [Godot 4](https://godotengine.org/) (GDScript), renderizador *Compatibility*
+- **Engine:** [Godot 4.7](https://godotengine.org/) (GDScript), renderizador *Compatibility*
 - **Plataformas:** navegador (Web) e PC
 - **Arte:** pixel art 2D, resolução base 640×360
 
@@ -56,7 +56,7 @@ Tokenborn/
 
 ## Como rodar
 
-1. Instale o **Godot 4.5+** (versão padrão, não a .NET).
+1. Instale o **Godot 4.7+** (versão padrão, não a .NET).
 2. Abra o Godot → *Importar* → selecione `game/project.godot`.
 3. Pressione **F5**.
 

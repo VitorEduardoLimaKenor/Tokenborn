@@ -36,8 +36,7 @@ desktop.ini
 .idea/
 *.swp
 
-# --- Arquivos de trabalho de arte/áudio (fontes pesadas ficam fora do repo) ---
-*.psd
+# --- Backups automáticos de ferramentas de arte ---
 *.kra~
 *.blend1
 

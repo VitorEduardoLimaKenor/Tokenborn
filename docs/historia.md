@@ -1,6 +1,6 @@
 # História — Tokenborn
 
-> ⚠️ **Status:** rascunho. Os nomes dos personagens ainda são **propostas** aguardando aprovação.
+> **Status:** personagens aprovados. Os lugares são propostas e a lista cresce a cada entrega.
 
 ## Premissa
 
@@ -21,6 +21,9 @@ e se fortalece reunindo **conhecimento verdadeiro e sem viés**.
 - **Aliados** são paródias de pioneiros reais da computação e da IA (homenagens, nunca os nomes oficiais).
   O Códex conta quem foi a pessoa real que inspirou cada um.
 - **Vilões** são sempre **fictícios**: nenhuma pessoa real é retratada como vilã.
+- **Novos NPCs** seguem a mesma lógica: paródias de pessoas, máquinas ou marcos da história da computação.
+- **Lugares** (cidades, florestas, rios, montanhas) também: nomes criativos inspirados em máquinas,
+  linguagens, teorias e eventos da computação. As **regiões** mantêm nomes que descrevem o conceito do ato.
 
 ## Personagens
 
@@ -52,6 +55,21 @@ A **Ordem de Dartmoor** homenageia a Conferência de Dartmouth (1956), onde o te
 | **Spamhydra** | Dados de baixa qualidade / lixo | Chefe do Ato 1 |
 | **Duque Clickbaron** | *Clickbait* e notícias falsas | Chefe do Ato 2 |
 | **Alucina, a Rainha das Miragens** | Alucinação de IA | Chefe do Ato 4 |
+
+## Lugares (propostas)
+
+| Lugar | Tipo | Inspirado em | Onde |
+|---|---|---|---|
+| **Babbagem, a Cidade das Engrenagens** | Cidade inicial, sede da Ordem de Dartmoor | Charles Babbage e a Máquina Analítica | Ato 1 |
+| **Vila Pascalina** | Vilarejo | Pascalina, a calculadora de Pascal (1642) | Ato 1 |
+| **Rio Booleano** | Rio de dados que só corre em duas cores (verdadeiro/falso) | George Boole e a lógica booleana | Ato 1 |
+| **Montes Hollerith** | Montanhas de cartões perfurados | Herman Hollerith e os cartões perfurados | Ato 1 |
+| **Bosque Perceptra** | Floresta antiga dentro da Floresta dos Rótulos | Perceptron, o 1º neurônio artificial | Ato 2 |
+| **Lago Lisp** | Lago de águas que se repetem em espiral | Lisp, linguagem clássica da IA | Ato 2 |
+| **Fortaleza Bletchmoor** | Fortaleza onde vive Mestre Turvald | Bletchley Park, onde o código Enigma foi quebrado | Ato 3 |
+| **Ruínas de Eniákria** | Ruínas de um computador gigante | ENIAC, um dos primeiros computadores (1945) | Ato 3 |
+| **Desfiladeiro do Inverno** | Passagem congelada | Os "Invernos da IA", épocas em que a pesquisa parou | Ato 4 |
+| **Porto Arpanor** | Cidade portuária que liga as regiões | ARPANET, a avó da internet | Ato 4 |
 
 ## Estrutura em atos
 
