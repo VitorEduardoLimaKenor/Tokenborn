@@ -26,6 +26,7 @@ func _ready() -> void:
 	_test_skill_tree()
 	_test_all_areas()
 	_test_battle_extras()
+	_test_music()
 	await _test_dialogue_flow()
 	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
@@ -554,3 +555,16 @@ func _test_battle_extras() -> void:
 	var mini := Battle.new()
 	mini.setup(p, ["outlier"])
 	check(not mini.can_flee(), "não dá para fugir de mini-chefe")
+
+
+func _test_music() -> void:
+	check(Music.track_for("title") == "title" and Music.track_for("creation") == "title", "menus tocam o tema da tela inicial")
+	check(Music.track_for("rio") == "exploration" and Music.track_for("battle") == "exploration", "o resto do jogo toca o tema de exploração")
+	for key in Music.TRACKS:
+		var path: String = Music.TRACKS[key]["path"]
+		check(ResourceLoader.exists(path), "música existe: " + path)
+	Music.play("exploration")
+	check(Music.current == "exploration", "Music.play troca a faixa atual")
+	var stream = Music._players[Music._active].stream
+	check(stream is AudioStreamOggVorbis and stream.loop, "a música toca em loop")
+	Music.stop()

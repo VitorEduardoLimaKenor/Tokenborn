@@ -11,6 +11,8 @@ Preferência: licenças **CC0** (domínio público) ou **CC-BY** (exige crédito
 | sprites/npcs/*.png, sprites/objects/*.png | Gerados por IA (Gemini, via Antigravity) com os prompts de art_src/generated/LEIAME.md; fundo removido com tools/import_sprites.py | — | Gerada por IA |
 | backgrounds/battle/babbagem.jpg, sprites/enemies/spamling.png, ui/cards/*.png | Recortados da arte conceitual de batalha (gerada por IA) | — | Gerada por IA |
 | sprites/enemies/*.png (Spamhydra, Duplicata, Fantasma de Ruído, Lacuna, Raspador, Outlier), backgrounds/battle/*.jpg, art_src/areas/rio.png | Gerados por IA (Gemini, via Antigravity); prompts em art_src/prompts/ e art_src/generated/LEIAME*.md | — | Gerada por IA |
+| audio/music/title_theme.ogg ("RPG Title 1") | Hitctrl | [OpenGameArt](https://opengameart.org/content/rpg-title-1) | CC-BY 3.0 (crédito obrigatório; na tela de Créditos) |
+| audio/music/exploration_theme.ogg ("Exploration Theme") | CleytonKauffman | [OpenGameArt](https://opengameart.org/content/exploration-theme) | CC0 |
 | backgrounds/title.png, menu_blur.jpg, areas/babbagem.png | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
 
 ## Arte conceitual (docs/arte-conceitual/)

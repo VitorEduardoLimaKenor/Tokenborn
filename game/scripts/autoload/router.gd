@@ -32,6 +32,7 @@ func go(scene_key: String) -> void:
 	if _busy or not SCENES.has(scene_key):
 		return
 	_busy = true
+	Music.play_for_scene(scene_key)
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var out := create_tween()
 	out.tween_property(_fade, "color:a", 1.0, FADE_TIME)
