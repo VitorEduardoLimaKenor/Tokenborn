@@ -440,18 +440,18 @@ func _test_hydra() -> void:
 	b.setup(p, ["spamhydra"], ["spamhydra"])
 	b.player["hit"] = 200
 	b.player["ctx"] = 100
-	check(b.enemies[0]["heads"] == 5, "Spamhydra começa com 5 cabeças")
+	check(b.enemies[0]["heads"] == 3, "Spamhydra começa com 3 cabeças")
 	b.enemies[0]["hp"] = 100
 	b.attack(0)
-	check(b.enemies[0]["heads"] == 6, "atacar sem limpar faz nascer uma cabeça")
+	check(b.enemies[0]["heads"] == 4, "atacar sem limpar faz nascer uma cabeça")
 	b.use_skill("data_cleaning", 0)
-	check(b.enemies[0]["heads"] == 5, "Limpeza de Dados queima uma cabeça")
+	check(b.enemies[0]["heads"] == 3, "Limpeza de Dados queima uma cabeça")
 	b.enemies[0]["heads"] = 1
 	b.use_skill("data_cleaning", 0)
 	check(b.enemies[0]["heads"] == 1, "sempre sobra pelo menos uma cabeça")
-	b.enemies[0]["heads"] = 8
+	b.enemies[0]["heads"] = 5
 	b.attack(0)
-	check(b.enemies[0]["heads"] == 8, "no máximo 8 cabeças")
+	check(b.enemies[0]["heads"] == 5, "no máximo 5 cabeças")
 
 
 func _test_skill_tree() -> void:

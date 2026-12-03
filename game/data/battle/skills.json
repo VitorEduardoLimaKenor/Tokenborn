@@ -136,8 +136,8 @@
     "name": "Mordida de Spam",
     "category": "enemy",
     "power": [
-      4,
-      6
+      8,
+      10
     ],
     "per_head": true
   },

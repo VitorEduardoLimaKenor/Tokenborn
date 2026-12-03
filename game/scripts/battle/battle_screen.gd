@@ -172,10 +172,10 @@ func _enemy_visual(info: Dictionary, height: float) -> Control:
 	return holder
 
 
-## The Spamhydra: its painting already has PAINTED_HEADS heads; extra heads grow around it
-## as separate head sprites, and the body darkens a little as heads burn below that number.
-const PAINTED_HEADS := 5
-const EXTRA_HEAD_SPOTS := [Vector2(-0.05, 0.12), Vector2(1.0, 0.1), Vector2(0.5, -0.1)]
+## The Spamhydra has one painting per number of heads ("head_sprites", "%d" = heads); the art
+## swaps when a head burns or grows. Without that art it keeps its main painting and only
+## darkens as heads burn.
+const HYDRA_FULL_HEADS := 5
 
 
 func _hydra_visual(info: Dictionary, height: float) -> Control:
@@ -185,38 +185,42 @@ func _hydra_visual(info: Dictionary, height: float) -> Control:
 	holder.size = Vector2(w, height)
 	var body := _texture_rect(tex, holder.size)
 	body.name = "Body"
+	body.pivot_offset = holder.size * Vector2(0.5, 1.0)
 	holder.add_child(body)
-	var heads := Control.new()
-	heads.name = "Heads"
-	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(heads)
-	holder.set_meta("head_texture", load(info["hydra_parts"]["head"]))
+	holder.set_meta("head_sprites", str(info.get("head_sprites", "")))
+	holder.set_meta("base_texture", tex)
 	return holder
+
+
+func _hydra_texture(holder: Control, count: int) -> Texture2D:
+	var pattern: String = holder.get_meta("head_sprites")
+	if pattern != "":
+		var path := pattern % count
+		if ResourceLoader.exists(path):
+			return load(path)
+	return null
 
 
 func _set_heads(index: int, count: int, animate := true) -> void:
 	var holder := _enemy_nodes[index]
-	var heads: Control = holder.get_node("Heads")
-	var head_tex: Texture2D = holder.get_meta("head_texture")
-	var extra := clampi(count - PAINTED_HEADS, 0, EXTRA_HEAD_SPOTS.size())
-	var old := heads.get_child_count()
-	for i in range(heads.get_child_count() - 1, extra - 1, -1):
-		heads.get_child(i).queue_free()
-	var hs := Vector2(holder.size.x * 0.42, holder.size.x * 0.42 * head_tex.get_height() / head_tex.get_width())
-	for k in range(old, extra):
-		var head := _texture_rect(head_tex, hs)
-		head.pivot_offset = hs / 2.0
-		var spot: Vector2 = EXTRA_HEAD_SPOTS[k]
-		head.position = Vector2(spot.x * holder.size.x, spot.y * holder.size.y) - hs / 2.0
-		if spot.x > 0.6:
-			head.flip_h = true
-		heads.add_child(head)
-		if animate:
-			head.scale = Vector2.ZERO
-			head.create_tween().tween_property(head, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
-	# Fewer heads than painted: the body looks burnt.
-	var burnt := clampi(PAINTED_HEADS - count, 0, PAINTED_HEADS)
-	(holder.get_node("Body") as CanvasItem).modulate = Color(1, 1, 1).lerp(Color(0.55, 0.45, 0.5), burnt / 4.0)
+	var body: TextureRect = holder.get_node("Body")
+	var tex := _hydra_texture(holder, count)
+	var changed := tex != null and body.texture != tex
+	if tex:
+		body.texture = tex
+		body.modulate = Color.WHITE
+	else:
+		body.texture = holder.get_meta("base_texture")
+		var burnt := clampi(HYDRA_FULL_HEADS - count, 0, HYDRA_FULL_HEADS)
+		body.modulate = Color(1, 1, 1).lerp(Color(0.55, 0.45, 0.5), burnt / 4.0)
+	if animate and changed:
+		# A quick flash and squash so the change of heads reads clearly.
+		var base_mod := body.modulate
+		body.modulate = Color(2.2, 1.6, 2.0)
+		body.scale = Vector2(1.06, 0.94)
+		var tw := body.create_tween().set_parallel(true)
+		tw.tween_property(body, "modulate", base_mod, 0.45)
+		tw.tween_property(body, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
 	var label: Label = holder.get_meta("heads_label") if holder.has_meta("heads_label") else null
 	if label:
 		label.text = "Cabeças: %d" % count
