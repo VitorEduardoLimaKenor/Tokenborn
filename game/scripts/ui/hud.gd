@@ -9,6 +9,7 @@ signal menu_requested
 signal codex_requested
 signal inventory_requested
 signal quests_requested
+signal map_requested
 
 const HP_COLOR := Color("b8322a")
 const CONTEXT_COLOR := Color("2f7fd0")
@@ -45,6 +46,7 @@ func setup(area: Area) -> void:
 	minimap.size = Vector2(150, 150)
 	minimap.position = Vector2(1280 - 150 - 22, 20)
 	minimap.setup(area)
+	minimap.clicked.connect(func(): map_requested.emit())
 	_root.add_child(minimap)
 	_area_name = UiTheme.label(str(area.data.get("name", "")), "HeadingLabel", 16)
 	_area_name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
@@ -53,14 +55,47 @@ func setup(area: Area) -> void:
 	_area_name.size = Vector2(200, 24)
 	_area_name.position = minimap.position + Vector2(-25, 160)
 	_root.add_child(_area_name)
-	_tokens = UiTheme.label("", "AccentLabel", 16)
-	_tokens.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	_tokens.add_theme_constant_override("outline_size", 5)
+	# Currency box under the area name: a token coin and the amount.
+	var box := PanelContainer.new()
+	box.tooltip_text = "Tokens: a moeda da Rede"
+	var sb: StyleBoxTexture = UiTheme.theme.get_stylebox("panel", "PanelContainer").duplicate()
+	sb.texture_margin_left = 12
+	sb.texture_margin_right = 12
+	sb.texture_margin_top = 12
+	sb.texture_margin_bottom = 12
+	sb.content_margin_left = 10
+	sb.content_margin_right = 14
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	box.add_theme_stylebox_override("panel", sb)
+	box.custom_minimum_size = Vector2(120, 0)
+	box.position = minimap.position + Vector2(15, 188)
+	_root.add_child(box)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	box.add_child(row)
+	var coin := Control.new()
+	coin.custom_minimum_size = Vector2(26, 26)
+	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	coin.draw.connect(func():
+		var c := Vector2(13, 13)
+		var outer := PackedVector2Array()
+		var inner := PackedVector2Array()
+		for i in 7:
+			var a := TAU * i / 6.0 + PI / 6.0
+			outer.append(c + Vector2(cos(a), sin(a)) * 12.0)
+			inner.append(c + Vector2(cos(a), sin(a)) * 7.0)
+		coin.draw_circle(c, 13, Color(UiTheme.CYAN, 0.18))
+		coin.draw_colored_polygon(outer, Color("123a40"))
+		coin.draw_polyline(outer, UiTheme.CYAN, 2.0, true)
+		coin.draw_polyline(inner, Color(UiTheme.CYAN, 0.7), 1.2, true)
+		coin.draw_circle(c, 2.2, UiTheme.CYAN))
+	row.add_child(coin)
+	_tokens = UiTheme.label("", "HeadingLabel", 20)
+	_tokens.add_theme_color_override("font_color", Color("e6dcc4"))
+	_tokens.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tokens.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_tokens.size = Vector2(120, 24)
-	_tokens.position = minimap.position + Vector2(-132, 4)
-	_tokens.tooltip_text = "Tokens"
-	_root.add_child(_tokens)
+	row.add_child(_tokens)
 	refresh()
 
 
@@ -68,8 +103,8 @@ func _build_buttons() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.position = Vector2(16, 16)
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
 	_root.add_child(grid)
 	for spec in [["inventory", "bag", "I", "Inventário (I)", inventory_requested],
 			["codex", "book", "C", "Códex (C)", codex_requested],
@@ -192,7 +227,7 @@ func refresh() -> void:
 	_xp_bar.max_value = level * int(Battle.rules().get("xp_per_level", 100))
 	_xp_bar.value = int(player.get("xp", 0))
 	if _tokens:
-		_tokens.text = "◆ %d" % int(player.get("tokens", 0))
+		_tokens.text = str(int(player.get("tokens", 0)))
 	var unread := CodexData.unread_count()
 	_buttons["codex"].set_badge(str(unread) if unread > 0 else "")
 	var points := int(player.get("unspent_points", 0))

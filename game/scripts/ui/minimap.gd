@@ -3,7 +3,9 @@ extends Control
 ## Round minimap with a compass ring: the area painting around the player, with dots for
 ## NPCs (yellow "!" when they have news), exits (cyan arrows) and enemies (magenta).
 
-const SPAN := 1100.0          # world pixels across the minimap
+const SPAN := 760.0           # world pixels across the minimap (smaller than the map height)
+
+signal clicked
 const MASK_SHADER := preload("res://assets/shaders/circle_mask.gdshader")
 
 var area: Area
@@ -19,7 +21,12 @@ func setup(owner_area: Area) -> void:
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tooltip_text = "Mapa do mundo (M)"
+	gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			clicked.emit())
 	_map = Control.new()
 	_map.size = size
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -42,8 +49,16 @@ func _process(delta: float) -> void:
 	_map.queue_redraw()
 
 
+## Center of the view in world pixels: follows the player but never shows past the painting.
+func _view_center() -> Vector2:
+	var world := _ground.get_size() * area._scale
+	var half := SPAN / 2.0
+	var p := area.player.position
+	return Vector2(clampf(p.x, half, maxf(half, world.x - half)), clampf(p.y, half, maxf(half, world.y - half)))
+
+
 func _to_mini(world: Vector2) -> Vector2:
-	return size / 2.0 + (world - area.player.position) * (size.x / SPAN)
+	return size / 2.0 + (world - _view_center()) * (size.x / SPAN)
 
 
 func _draw_map() -> void:
@@ -52,7 +67,7 @@ func _draw_map() -> void:
 		return
 	var s: float = area._scale
 	var half := SPAN / 2.0 / s                       # in painting pixels
-	var center := area.player.position / s
+	var center := _view_center() / s
 	var want := Rect2(center - Vector2(half, half), Vector2(half, half) * 2.0)
 	var have := want.intersection(Rect2(Vector2.ZERO, _ground.get_size()))
 	if have.size.x > 0 and have.size.y > 0:
@@ -74,7 +89,7 @@ func _draw_map() -> void:
 		else:
 			_map.draw_circle(p, 3.0, Color("e6dcc4"))
 	# Player: a cyan arrow pointing where Lumen faces.
-	var c := size / 2.0
+	var c := _to_mini(area.player.position)
 	var f := -1.0 if area.player.facing_left() else 1.0
 	_map.draw_colored_polygon(PackedVector2Array([c + Vector2(8 * f, 0), c + Vector2(-5 * f, -6), c + Vector2(-2 * f, 0), c + Vector2(-5 * f, 6)]), UiTheme.CYAN)
 

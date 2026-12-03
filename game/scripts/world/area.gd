@@ -31,6 +31,7 @@ var _dialogue: DialogueBox
 var _exits_armed := false
 var _codex: CodexScreen
 var _journal: QuestJournal
+var _world_map: WorldMapScreen
 
 
 func _ready() -> void:
@@ -57,10 +58,11 @@ func _ready() -> void:
 	hud.codex_requested.connect(open_codex)
 	hud.inventory_requested.connect(open_inventory)
 	hud.quests_requested.connect(open_quests)
+	hud.map_requested.connect(open_world_map)
 	add_child(hud)
 	hud.setup(self)
 	hud.show_area_title(data.get("name", ""), data.get("subtitle", ""))
-	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · I inventário · C Códex · J missões · Esc menu")
+	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · I inventário · C Códex · J missões · M mapa · Esc menu")
 
 	if CodexData.unlock("place_" + area_id):
 		var note := Timer.new()  # child of the area: never fires after leaving it
@@ -405,7 +407,7 @@ func search(obj: WorldObject) -> void:
 
 
 func open_inventory() -> void:
-	if _inventory or _codex or _dialogue or _journal:
+	if _inventory or _codex or _dialogue or _journal or _world_map:
 		return
 	_close_menu()
 	player.frozen = true
@@ -419,8 +421,25 @@ func open_inventory() -> void:
 	add_child(_inventory)
 
 
+func open_world_map() -> void:
+	if _world_map or _journal or _codex or _dialogue or _inventory:
+		return
+	_close_menu()
+	player.frozen = true
+	hud.visible = false
+	_world_map = WorldMapScreen.new()
+	var wp: Array = data.get("world_pos", [265, 575])
+	_world_map.here = Vector2(wp[0], wp[1])
+	_world_map.here_name = data.get("name", "")
+	_world_map.closed.connect(func():
+		_world_map = null
+		player.frozen = false
+		hud.visible = true)
+	add_child(_world_map)
+
+
 func open_quests() -> void:
-	if _journal or _codex or _dialogue or _inventory:
+	if _journal or _codex or _dialogue or _inventory or _world_map:
 		return
 	_close_menu()
 	player.frozen = true
@@ -435,7 +454,7 @@ func open_quests() -> void:
 
 
 func open_codex() -> void:
-	if _codex or _dialogue or _inventory or _journal:
+	if _codex or _dialogue or _inventory or _journal or _world_map:
 		return
 	_close_menu()
 	player.frozen = true
@@ -457,7 +476,7 @@ func _npc_at(point: Vector2) -> Npc:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _dialogue or _codex or _inventory or _journal:
+	if _dialogue or _codex or _inventory or _journal or _world_map:
 		return  # those screens handle input
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not player.frozen:
@@ -475,6 +494,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			start_dialogue(_nearest)
 		elif _nearest is WorldObject:
 			search(_nearest)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_M and _menu.is_empty():
+		get_viewport().set_input_as_handled()
+		open_world_map()
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_J and _menu.is_empty():
 		get_viewport().set_input_as_handled()
 		open_quests()

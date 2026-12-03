@@ -32,12 +32,25 @@ func _ready() -> void:
 	mouse_exited.connect(_glyph.queue_redraw)
 
 	if key_hint != "":
-		var k := UiTheme.label(key_hint, "MutedLabel", 11)
-		k.position = Vector2(7, 34)
-		k.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-		k.add_theme_constant_override("outline_size", 3)
+		# Key cap fitted on the bottom-right corner, like part of the button.
+		var w := 16.0 + key_hint.length() * 7.0
+		var cap := Control.new()
+		cap.size = Vector2(w, 18)
+		cap.position = Vector2(58 - w + 5, 58 - 11)
+		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cap.draw.connect(func():
+			cap.draw_rect(Rect2(Vector2.ZERO, cap.size), Color("0b1117"))
+			cap.draw_rect(Rect2(Vector2.ZERO, cap.size), Color("5d7080"), false, 1.0)
+			cap.draw_line(Vector2(1, 1), Vector2(cap.size.x - 1, 1), Color(UiTheme.CYAN, 0.45), 1.0))
+		add_child(cap)
+		var k := UiTheme.label(key_hint, "", 11)
+		k.add_theme_font_override("font", UiTheme.body_bold)
+		k.add_theme_color_override("font_color", Color("c9d4dc"))
+		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		k.size = cap.size
 		k.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(k)
+		cap.add_child(k)
 
 	# Badge: a cyan disc with the label on top.
 	_badge_disc = Control.new()

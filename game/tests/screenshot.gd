@@ -64,6 +64,11 @@ func _ready() -> void:
 			screen._explain_status(args["explain"])
 		for i in 5:
 			await get_tree().process_frame
+	# --worldmap opens the world map.
+	if args.has("worldmap") and screen.has_method("open_world_map"):
+		screen.open_world_map()
+		for i in 5:
+			await get_tree().process_frame
 	# --quests opens the quest journal.
 	if args.has("quests") and screen.has_method("open_quests"):
 		SaveManager.set_flag("met_adelace")

@@ -1187,5 +1187,9 @@
    "trigger_radius": 48,
    "warning": "Um Spamling bloqueia o caminho para o Rio Booleano!"
   }
+ ],
+ "world_pos": [
+  265,
+  575
  ]
 }
