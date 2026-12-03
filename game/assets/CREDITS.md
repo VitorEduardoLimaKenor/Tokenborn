@@ -9,6 +9,7 @@ Preferência: licenças **CC0** (domínio público) ou **CC-BY** (exige crédito
 | fonts/AtkinsonHyperlegible-*.ttf | Braille Institute | [Google Fonts](https://fonts.google.com/specimen/Atkinson+Hyperlegible) | SIL OFL 1.1 |
 | sprites/characters/lumen_blade.png, lumen_staff.png | Gerado por IA no Canva (referência: capa do projeto); fundo removido com tools/remove_flat_background.py | — | Gerada por IA |
 | sprites/npcs/*.png, sprites/objects/*.png | Gerados por IA (Gemini, via Antigravity) com os prompts de art_src/generated/LEIAME.md; fundo removido com tools/import_sprites.py | — | Gerada por IA |
+| backgrounds/battle/babbagem.jpg, sprites/enemies/spamling.png, ui/cards/*.png | Recortados da arte conceitual de batalha (gerada por IA) | — | Gerada por IA |
 | backgrounds/title.png, menu_blur.jpg, areas/babbagem.png | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
 
 ## Arte conceitual (docs/arte-conceitual/)

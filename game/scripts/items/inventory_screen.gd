@@ -172,6 +172,9 @@ func _refresh_stats() -> void:
 	for child in _stats_box.get_children():
 		child.queue_free()
 	var total := ItemData.total_attributes(_player)
+	var points := int(_player.get("unspent_points", 0))
+	if points > 0:
+		_stats_box.add_child(UiTheme.label("Pontos para distribuir: %d" % points, "AccentLabel", 17))
 	for a in CharacterData.attribute_rules().get("list", []):
 		var line := HBoxContainer.new()
 		var n := UiTheme.label(a["name"], "", 17)
@@ -183,10 +186,29 @@ func _refresh_stats() -> void:
 		b.custom_minimum_size = Vector2(46, 0)
 		b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		line.add_child(b)
+		if points > 0:
+			var plus := UiTheme.button("+", "SmallButton", 34)
+			plus.custom_minimum_size = Vector2(34, 30)
+			plus.tooltip_text = a.get("real_life", "")
+			plus.pressed.connect(_spend_point.bind(a["id"]))
+			line.add_child(plus)
 		_stats_box.add_child(line)
 	var s := ItemData.stats_for(_player)
 	_stats_box.add_child(UiTheme.label("Vida %d/%d  ·  Contexto %d/%d  ·  Acerto %d%%" % [
 		int(_player.get("hp", s.max_hp)), s.max_hp, int(_player.get("context", s.max_context)), s.max_context, s.hit_chance], "MutedLabel", 15))
+
+
+func _spend_point(attribute: String) -> void:
+	if int(_player.get("unspent_points", 0)) <= 0:
+		return
+	_player["unspent_points"] = int(_player["unspent_points"]) - 1
+	_player["attributes"][attribute] = int(_player["attributes"].get(attribute, 0)) + 1
+	# A higher maximum also raises the current value by the same amount.
+	var before := ItemData.stats_for(_player)
+	_player["hp"] = int(_player.get("hp", before.max_hp)) + (10 if attribute == "robustness" else 0)
+	_player["context"] = int(_player.get("context", before.max_context)) + (5 if attribute == "context" else 0)
+	ItemData.clamp_resources(_player)
+	_refresh()
 
 
 func _select_item(id: String) -> void:

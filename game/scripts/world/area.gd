@@ -45,6 +45,7 @@ func _ready() -> void:
 	_build_collisions()
 	_spawn_player()
 	_build_exits()
+	_build_encounters()
 	var ambience := Ambience.new()
 	add_child(ambience)
 	ambience.setup(data.get("lights", []), _scale, world_size())
@@ -223,6 +224,35 @@ func _build_exits() -> void:
 			if body == player:
 				_use_exit(exit))
 		add_child(zone)
+
+
+func _build_encounters() -> void:
+	for entry in data.get("encounters", []):
+		if SaveManager.has_flag(entry.get("flag", "")):
+			continue
+		var enemy := MapEnemy.new()
+		_entities.add_child(enemy)
+		enemy.setup(entry, _scale)
+		enemy.touched.connect(_start_battle)
+
+
+func _start_battle(encounter: Dictionary) -> void:
+	if player.frozen:
+		return
+	player.frozen = true
+	# Come back a step away from the enemy, so the battle doesn't restart at once.
+	var feet := Vector2(encounter["feet"][0], encounter["feet"][1]) * _scale
+	var away := (player.position - feet).normalized()
+	if away == Vector2.ZERO:
+		away = Vector2.UP
+	var back := feet + away * (float(encounter.get("trigger_radius", 48)) * _scale + 40.0)
+	if is_walkable(back):
+		player.position = back
+	_save()
+	hud.toast(encounter.get("warning", "Um inimigo apareceu!"))
+	BattleScreen.pending = {"enemies": encounter["enemies"], "return_area": area_id, "flag": encounter.get("flag", "")}
+	await get_tree().create_timer(0.8).timeout
+	Router.go("battle")
 
 
 func _use_exit(exit: Dictionary) -> void:

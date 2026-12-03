@@ -1,0 +1,20 @@
+{
+  "bias": {
+    "name": "Viés",
+    "short": "Acerto −25%",
+    "codex": "vies",
+    "explain": "Você foi treinado com exemplos repetidos e desequilibrados. Com *viés*, você erra mais. Use *Checagem de Fatos* para remover."
+  },
+  "hallucination": {
+    "name": "Alucinação",
+    "short": "Pode atacar uma miragem",
+    "codex": "alucinacao",
+    "explain": "Você acreditou numa mensagem falsa e começou a *alucinar*: às vezes ataca algo que não existe. Use *Checagem de Fatos* para voltar à realidade."
+  },
+  "poisoned": {
+    "name": "Dados Envenenados",
+    "short": "−6 Vida por turno",
+    "codex": "envenenamento",
+    "explain": "Ruído entrou nos seus dados de treino. *Dados envenenados* fazem você perder Vida a cada turno. Use *Limpeza de Dados* para remover."
+  }
+}

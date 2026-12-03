@@ -36,3 +36,4 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Diálogos com as duas pinturas (Lumen e personagem), balão com texto letra a letra, escolhas e termos destacados; conteúdo em JSON | Pedido do autor; conteúdo fácil de editar | ✅ Aprovada |
 | 2026-12-03 | Códex com 26 páginas (conceitos, personagens, lugares), desbloqueadas por termos dos diálogos, conversas e áreas | Fixar o conteúdo educativo e ensinar história da computação | ✅ Aprovada |
 | 2026-12-03 | Inventário com 4 espaços (Núcleo, Camada, Filtro, Módulo), 5 raridades, consumíveis; ícones recortados das pinturas | Manter o estilo pintado sem depender de nova geração de imagens | ✅ Aprovada |
+| 2026-12-03 | Batalha lateral por turnos: Ataques/Habilidades/Itens, Contexto como "mana", efeitos educativos (Viés, Alucinação, Dados Envenenados) com explicação na primeira vez | Mesmo tipo de batalha da referência, com conteúdo didático | ✅ Aprovada |

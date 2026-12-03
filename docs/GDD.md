@@ -59,15 +59,24 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Rio Booleano atravessa o continente; a Torre do Eco fica no canto nordeste, com a corrupção magenta se espalhando.
 - Cada região abre quando o chefe da anterior é derrotado. No prazo atual, só o **Ato 1** é jogável.
 
-### 2. Combate por turnos (vista lateral)
-- Lumen à esquerda, inimigo(s) à direita, sobre uma pintura de fundo da região.
-- Topo: Vida e **Contexto** (a "mana") de Lumen à esquerda; nome e Vida do inimigo à direita.
-- Painel inferior: abas **Ataques** (básicos, sem custo), **Habilidades** (gastam Contexto) e **Itens**;
-  cartas de ação no centro; botão **Passar turno** à direita.
-- Contexto se recupera um pouco a cada turno; habilidades fortes exigem guardar Contexto.
-- Iniciativa definida pelos atributos.
-- Efeitos de status educativos (Viés, Alucinação, Dados Envenenados, Eco); ver `didatica.md`.
-- Vitória: Dados (XP), Tokens e itens. Derrota: volta ao último abrigo com penalidade leve.
+### 2. Combate por turnos (vista lateral) (implementado)
+- Lumen à esquerda, inimigos à direita; topo: Vida, Contexto e efeitos de Lumen / nome e Vida dos inimigos.
+- Painel inferior: abas **Ataques** (sem custo), **Habilidades** (gastam Contexto) e **Itens** (consumíveis),
+  cartas de ação (teclas 1, 2, 3...) e **Passar turno** (+8 Contexto). Contexto recupera +3 por turno.
+- Habilidades: **Checagem de Fatos** (remove Viés e Alucinação), **Limpeza de Dados** (dano extra em inimigos
+  de dados sujos, remove envenenamento), **Consultar o Acervo** (cura buscando em fontes confiáveis = RAG).
+- Efeitos: **Viés** (−25% de acerto), **Alucinação** (40% de atacar uma miragem), **Dados Envenenados**
+  (−6 Vida por turno). Na primeira vez, um aviso explica o conceito real e abre a página do Códex.
+- Atributos: Precisão = acerto e dano; Generalização = bônus de dano contra inimigos nunca vistos;
+  Robustez = Vida e menos dano recebido; Contexto = mais "mana".
+- Inimigos do Ato 1: Spamling (Alucinação), Duplicata (Viés), Fantasma de Ruído (envenena). Cada um tem página
+  no Códex (categoria Inimigos).
+- Vitória: Dados (XP), tokens e itens; a cada 100×nível de XP, sobe de nível, recupera tudo e ganha 2 pontos
+  (distribuídos no Inventário). Derrota: volta à praça com metade da Vida e perde 10% dos tokens.
+- No mapa: inimigos visíveis (`encounters` no JSON da área); um Spamling bloqueia a saída para o Rio Booleano.
+- Regras em `game/scripts/battle/battle.gd` (testadas sem tela); dados em `game/data/battle/`.
+- Arte provisória: fundo e Spamling recortados do conceito de batalha (`tools/make_battle_background.py`);
+  Duplicata e Fantasma de Ruído usam o Spamling com efeito até a arte própria ser gerada.
 
 ### 3. Progressão
 - **Nível** sobe com Dados (XP) e dá pontos de atributo (Precisão, Generalização, Robustez, Contexto).

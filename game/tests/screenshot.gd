@@ -27,6 +27,9 @@ func _ready() -> void:
 		SaveManager.data["play_time"] = 1520.0
 		SaveManager.save_game()
 
+	# --enemies=spamling,duplicata sets up the battle scene.
+	if args.has("enemies"):
+		BattleScreen.pending = {"enemies": str(args["enemies"]).split(","), "return_area": "babbagem"}
 	var scene: PackedScene = load(Router.SCENES[args.get("scene", "title")])
 	var screen := scene.instantiate()
 	get_tree().root.add_child.call_deferred(screen)
@@ -48,6 +51,17 @@ func _ready() -> void:
 			await get_tree().process_frame
 		if args.has("select"):
 			screen._inventory._select_item(args["select"])
+		for i in 5:
+			await get_tree().process_frame
+	# --status=bias,poisoned puts statuses on the player in battle; --tab=skill picks a tab.
+	if screen is BattleScreen:
+		for st in str(args.get("status", "")).split(",", false):
+			screen.battle.player["statuses"][st] = 2
+		screen._refresh_bars()
+		if args.has("tab"):
+			screen._show_tab(args["tab"])
+		if args.has("explain"):
+			screen._explain_status(args["explain"])
 		for i in 5:
 			await get_tree().process_frame
 	# --unlock=token,vies opens those Códex pages; --codex shows the Códex.

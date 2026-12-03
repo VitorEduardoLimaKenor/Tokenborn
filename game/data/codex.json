@@ -11,6 +11,10 @@
     {
       "id": "places",
       "name": "Lugares"
+    },
+    {
+      "id": "enemies",
+      "name": "Inimigos"
     }
   ],
   "entries": [
@@ -58,7 +62,8 @@
       "terms": [
         "lixo entra, lixo sai",
         "lixo entra",
-        "lixo sai"
+        "lixo sai",
+        "limpeza de dados"
       ]
     },
     {
@@ -101,7 +106,8 @@
       "body": "Antes de acreditar numa notícia, ou repassar, pergunte: quem disse? Quando? Outras fontes confiáveis confirmam? Uma boa IA também deve mostrar de onde tirou cada informação.",
       "real_life": "Notícias falsas costumam se espalhar mais rápido que as verdadeiras, porque assustam ou surpreendem. Conferir antes de repassar quebra a corrente.",
       "terms": [
-        "checar a fonte"
+        "checar a fonte",
+        "checagem de fatos"
       ]
     },
     {
@@ -124,6 +130,17 @@
       "terms": [
         "malgoritmo"
       ]
+    },
+    {
+      "id": "rag",
+      "category": "concepts",
+      "title": "Consultar fontes (RAG)",
+      "terms": [
+        "consultar o acervo",
+        "rag"
+      ],
+      "body": "Em vez de responder só com o que decorou, uma IA pode primeiro *buscar* em documentos confiáveis e depois responder com base neles. Essa técnica se chama RAG (geração aumentada por recuperação).",
+      "real_life": "Assistentes que mostram os links ou documentos de onde tiraram a resposta usam essa ideia: buscar antes de responder diminui as invenções."
     },
     {
       "id": "alucinacao",
@@ -281,6 +298,30 @@
         "ordem de dartmoor"
       ],
       "inspired_by": "A Conferência de Dartmouth (1956), nos Estados Unidos, onde pesquisadores se reuniram para estudar \"inteligência artificial\". O nome foi proposto por John McCarthy no projeto do evento."
+    },
+    {
+      "id": "enemy_spamling",
+      "category": "enemies",
+      "title": "Spamling",
+      "sprite": "res://assets/sprites/enemies/spamling.png",
+      "body": "Criatura feita de mensagens falsas. Seu ataque *Mensagem Falsa* faz quem acredita começar a *alucinar*.",
+      "real_life": "Spam é mensagem em massa, não pedida. Muitas tentam enganar com prêmios falsos ou pedidos urgentes. Filtros de spam são IAs que aprenderam a reconhecê-las."
+    },
+    {
+      "id": "enemy_duplicata",
+      "category": "enemies",
+      "title": "Duplicata",
+      "sprite": "res://assets/sprites/enemies/duplicata.png",
+      "body": "Uma IA corrompida feita de cópias de si mesma. Seu *Padrão Repetido* causa *viés*.",
+      "real_life": "Quando o mesmo exemplo aparece muitas vezes nos dados de treino, a IA dá peso demais a ele. Remover duplicatas é uma etapa importante da limpeza de dados."
+    },
+    {
+      "id": "enemy_ruido",
+      "category": "enemies",
+      "title": "Fantasma de Ruído",
+      "sprite": "res://assets/sprites/enemies/ruido.png",
+      "body": "Um espectro de estática que se esquiva com facilidade. Seu *Toque de Estática* deixa *dados envenenados*.",
+      "real_life": "Ruído são dados bagunçados ou errados: fotos borradas, rótulos trocados, textos cheios de erros. Um pouco de ruído é normal; demais atrapalha o aprendizado."
     }
   ]
 }

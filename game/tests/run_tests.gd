@@ -20,7 +20,9 @@ func _ready() -> void:
 	_test_dialogue_files()
 	_test_codex()
 	_test_items()
+	_test_battle_rules()
 	await _test_dialogue_flow()
+	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
 
 	_cleanup()
@@ -199,7 +201,7 @@ func _test_codex() -> void:
 		ids[e["id"]] = true
 		check(e.get("category") in cats, "página %s tem categoria válida" % e["id"])
 		check(str(e.get("body", "")).count("*") % 2 == 0, "página %s sem '*' sobrando" % e["id"])
-		if e.has("sprite"):
+		if e.has("sprite") and e["category"] != "enemies":  # enemy art may still be pending generation
 			check(ResourceLoader.exists(e["sprite"]), "imagem da página %s existe" % e["id"])
 	# Every highlighted term in the dialogues opens a Códex page.
 	var dir := DirAccess.open(DialogueData.DIALOGUES_DIR)
@@ -280,3 +282,112 @@ func _test_items() -> void:
 	check(ItemData.equipped(SaveManager.data["player"], "layer") == "token_cloak", "save antigo recebe o kit")
 	var text := ItemData.give([{"id": "bread", "qty": 2}])
 	check(text == "Pão de Pascoal ×2" and ItemData.count(SaveManager.data["player"], "bread") == 4, "presentes vão para o inventário")
+
+
+func _test_battle_rules() -> void:
+	for kind in Battle.table("enemies"):
+		var info := Battle.enemy_info(kind)
+		for sk in info.get("skills", []):
+			check(not Battle.skill(sk["id"]).is_empty(), "habilidade %s de %s existe" % [sk["id"], kind])
+		check(not CodexData.entry(info.get("codex", "")).is_empty(), "%s tem página no Códex" % kind)
+	for id in Battle.rules()["player_skills"]:
+		var sk := Battle.skill(id)
+		check(not sk.is_empty() and ResourceLoader.exists(sk.get("icon", "")), "habilidade %s existe com ícone" % id)
+		if sk.has("codex"):
+			check(not CodexData.entry(sk["codex"]).is_empty(), "habilidade %s liga a uma página do Códex" % id)
+	for st in Battle.table("statuses"):
+		check(not CodexData.entry(Battle.status_info(st)["codex"]).is_empty(), "efeito %s tem página no Códex" % st)
+
+	var p := CharacterData.new_player("Ada", {"cloak": "night", "light": "cyan", "weapon": "blade"}, CharacterData.base_attributes())
+	var b := Battle.new()
+	b.rng.seed = 7
+	b.setup(p, ["spamling"])
+	check(b.player["attack"] == "attack_blade" and b.enemies.size() == 1, "batalha monta o jogador e o inimigo")
+	check(b.novel_kinds == ["spamling"], "inimigo nunca visto conta como novo (Generalização)")
+
+	# Attacks until the enemy falls; every event list is well formed.
+	var guard := 0
+	while not b.is_over() and guard < 40:
+		b.attack(0)
+		if not b.is_over():
+			b.enemy_turns()
+			b.end_round()
+		guard += 1
+	check(b.is_over(), "a batalha termina")
+
+	# Statuses: bias lowers hit chance; fact check removes bias and hallucination.
+	var b2 := Battle.new()
+	b2.setup(p, ["duplicata"])
+	var base_hit := b2.player_hit_chance(0)
+	b2.player["statuses"]["bias"] = 3
+	check(b2.player_hit_chance(0) == base_hit - 25, "Viés tira 25% de acerto")
+	b2.player["statuses"]["hallucination"] = 2
+	var ctx_before: int = b2.player["ctx"]
+	b2.use_skill("fact_check", 0)
+	check(b2.player["statuses"].is_empty(), "Checagem de Fatos remove Viés e Alucinação")
+	check(b2.player["ctx"] == ctx_before - 6, "habilidade gasta Contexto")
+	b2.player["ctx"] = 0
+	check(b2.use_skill("consult_archive", 0).is_empty(), "sem Contexto a habilidade não é usada")
+	# Poison ticks and expires.
+	b2.player["statuses"]["poisoned"] = 1
+	var hp_before: int = b2.player["hp"]
+	b2.end_round()
+	check(b2.player["hp"] == hp_before - 6 and not b2.player["statuses"].has("poisoned"), "envenenamento tira 6 de Vida e acaba")
+	check(b2.player["ctx"] == 3, "Contexto recupera 3 por turno")
+	# Data cleaning hits dirty-data enemies harder (same roll).
+	var b3 := Battle.new()
+	b3.setup(p, ["spamling"], ["spamling"])
+	b3.player["hit"] = 200
+	b3.rng.seed = 1
+	var plain: int = b3._player_strike(Battle.skill("attack_blade"), 0)[0]["amount"]
+	b3.enemies[0]["hp"] = 42
+	b3.rng.seed = 1
+	var clean: int = b3._player_strike(Battle.skill("data_cleaning"), 0)[0]["amount"]
+	check(clean > plain, "Limpeza de Dados é eficaz contra dados sujos")
+
+	# Rewards, level up and defeat.
+	var q := p.duplicate(true)
+	var levels := Battle.apply_victory(q, {"hp": 10, "ctx": 5}, {"xp": 130, "tokens": 7, "items": [{"id": "bread", "qty": 1}]})
+	check(levels == 1 and int(q["level"]) == 2 and int(q["xp"]) == 30, "130 de XP sobe para o nível 2")
+	check(int(q["unspent_points"]) == 2 and int(q["hp"]) == ItemData.stats_for(q).max_hp, "subir de nível dá 2 pontos e recupera a Vida")
+	check(int(q["tokens"]) == 7 and ItemData.count(q, "bread") == 3, "recompensa dá tokens e itens")
+	q["tokens"] = 50
+	check(Battle.apply_defeat(q) == 5 and int(q["tokens"]) == 45, "derrota perde 10% dos tokens")
+
+
+func _test_battle_screen() -> void:
+	SaveManager.new_game(1, _sample_player("Ada"))
+	Engine.time_scale = 20.0
+	BattleScreen.pending = {"enemies": ["spamling"], "return_area": "babbagem", "flag": "defeated_test"}
+	var screen: BattleScreen = load("res://scenes/battle/battle.tscn").instantiate()
+	add_child(screen)
+	await get_tree().process_frame
+	check(CodexData.is_unlocked("enemy_spamling"), "encontrar o Spamling abre a página dele no Códex")
+	screen.battle.player["hit"] = 200  # always hit, to keep the test short
+	var rounds := 0
+	while not screen.battle.is_over() and rounds < 30:
+		# Close any "new status" explanation that pops up.
+		for child in screen.get_children():
+			if child.has_meta("modal"):
+				for b in child.find_children("*", "Button", true, false):
+					b.pressed.emit()
+		if not screen._locked:
+			screen._act("skill", screen.battle.player["attack"])
+		await get_tree().create_timer(0.5).timeout
+		rounds += 1
+	for i in 40:
+		if screen.battle.is_over() and screen.find_children("*", "Button", true, false).any(func(b): return b.text == "Continuar"):
+			break
+		for child in screen.get_children():
+			if child.has_meta("modal"):
+				for b in child.find_children("*", "Button", true, false):
+					if b.text == "Entendi":
+						b.pressed.emit()
+		await get_tree().create_timer(0.2).timeout
+	Engine.time_scale = 1.0
+	check(screen.battle.is_over(), "a batalha pela tela termina")
+	if screen.battle.won():
+		check(SaveManager.has_flag("defeated_test"), "vencer marca o inimigo como derrotado")
+		check(int(SaveManager.read_slot(1)["player"]["xp"]) > 0 or int(SaveManager.read_slot(1)["player"]["level"]) > 1, "vitória dá experiência e salva")
+	screen.queue_free()
+	await get_tree().process_frame

@@ -1155,5 +1155,22 @@
     10
    ]
   }
+ ],
+ "encounters": [
+  {
+   "id": "gate_spamling",
+   "enemies": [
+    "spamling"
+   ],
+   "flag": "defeated_gate_spamling",
+   "sprite": "res://assets/sprites/enemies/spamling.png",
+   "feet": [
+    188,
+    522
+   ],
+   "height": 46,
+   "trigger_radius": 48,
+   "warning": "Um Spamling bloqueia o caminho para o Rio Booleano!"
+  }
  ]
 }

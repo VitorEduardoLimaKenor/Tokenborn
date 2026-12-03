@@ -1,0 +1,109 @@
+{
+  "spamling": {
+    "name": "Spamling",
+    "hp": 42,
+    "dodge": 8,
+    "accuracy": 85,
+    "xp": 30,
+    "tokens": [
+      4,
+      8
+    ],
+    "tags": [
+      "dirty_data"
+    ],
+    "sprite": "res://assets/sprites/enemies/spamling.png",
+    "height": 230,
+    "codex": "enemy_spamling",
+    "skills": [
+      {
+        "id": "spam_burst",
+        "weight": 3
+      },
+      {
+        "id": "fake_message",
+        "weight": 2
+      }
+    ],
+    "drops": [
+      {
+        "id": "bread",
+        "chance": 0.35
+      }
+    ]
+  },
+  "duplicata": {
+    "name": "Duplicata",
+    "hp": 55,
+    "dodge": 5,
+    "accuracy": 85,
+    "xp": 40,
+    "tokens": [
+      6,
+      10
+    ],
+    "tags": [
+      "dirty_data"
+    ],
+    "sprite": "res://assets/sprites/enemies/duplicata.png",
+    "height": 330,
+    "codex": "enemy_duplicata",
+    "skills": [
+      {
+        "id": "copy_strike",
+        "weight": 3
+      },
+      {
+        "id": "repeat_pattern",
+        "weight": 2
+      }
+    ],
+    "drops": [
+      {
+        "id": "clean_data",
+        "chance": 0.25
+      }
+    ],
+    "placeholder": {
+      "base": "res://assets/sprites/enemies/spamling.png",
+      "style": "copies"
+    }
+  },
+  "ruido": {
+    "name": "Fantasma de Ruído",
+    "hp": 34,
+    "dodge": 20,
+    "accuracy": 88,
+    "xp": 35,
+    "tokens": [
+      5,
+      9
+    ],
+    "tags": [
+      "dirty_data"
+    ],
+    "sprite": "res://assets/sprites/enemies/ruido.png",
+    "height": 300,
+    "codex": "enemy_ruido",
+    "skills": [
+      {
+        "id": "noise_wail",
+        "weight": 2
+      },
+      {
+        "id": "static_touch",
+        "weight": 3
+      }
+    ],
+    "drops": [
+      {
+        "id": "clean_data",
+        "chance": 0.35
+      }
+    ],
+    "placeholder": {
+      "base": "res://assets/sprites/enemies/spamling.png",
+      "style": "static"
+    }
+  }
+}

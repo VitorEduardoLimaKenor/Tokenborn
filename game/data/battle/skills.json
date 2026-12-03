@@ -1,0 +1,134 @@
+{
+  "attack_blade": {
+    "name": "Corte de Luz",
+    "category": "attack",
+    "cost": 0,
+    "power": [
+      9,
+      13
+    ],
+    "scales": "precision",
+    "icon": "res://assets/sprites/items/light_blade.png",
+    "desc": "Golpe com a lâmina. Mais forte com Precisão.",
+    "card": "res://assets/ui/cards/card_attack.png"
+  },
+  "attack_staff": {
+    "name": "Pulso de Dados",
+    "category": "attack",
+    "cost": 0,
+    "power": [
+      8,
+      12
+    ],
+    "scales": "context",
+    "icon": "res://assets/sprites/items/data_staff.png",
+    "desc": "Disparo do cajado. Mais forte com Contexto.",
+    "card": "res://assets/ui/cards/card_attack.png"
+  },
+  "fact_check": {
+    "name": "Checagem de Fatos",
+    "category": "skill",
+    "cost": 6,
+    "cleanse": [
+      "bias",
+      "hallucination"
+    ],
+    "icon": "res://assets/sprites/items/spam_filter.png",
+    "codex": "fonte",
+    "desc": "Confere as fontes: remove Viés e Alucinação.",
+    "card": "res://assets/ui/cards/card_check.png"
+  },
+  "data_cleaning": {
+    "name": "Limpeza de Dados",
+    "category": "skill",
+    "cost": 8,
+    "power": [
+      10,
+      14
+    ],
+    "scales": "precision",
+    "bonus_vs": "dirty_data",
+    "bonus_mult": 1.6,
+    "cleanse": [
+      "poisoned"
+    ],
+    "icon": "res://assets/sprites/items/clean_data.png",
+    "codex": "gigo",
+    "desc": "Golpe que limpa: dano extra em inimigos de dados sujos e remove Dados Envenenados.",
+    "card": "res://assets/ui/cards/card_clean.png"
+  },
+  "consult_archive": {
+    "name": "Consultar o Acervo",
+    "category": "skill",
+    "cost": 7,
+    "heal": 28,
+    "icon": "res://assets/sprites/items/punched_cards.png",
+    "codex": "rag",
+    "desc": "Busca respostas em fontes confiáveis e recupera 28 de Vida.",
+    "card": "res://assets/ui/cards/card_archive.png"
+  },
+  "spam_burst": {
+    "name": "Enxurrada de Spam",
+    "category": "enemy",
+    "power": [
+      5,
+      8
+    ]
+  },
+  "fake_message": {
+    "name": "Mensagem Falsa",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ],
+    "apply": {
+      "status": "hallucination",
+      "turns": 2,
+      "chance": 0.7
+    }
+  },
+  "copy_strike": {
+    "name": "Golpe Copiado",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ],
+    "hits": 2
+  },
+  "repeat_pattern": {
+    "name": "Padrão Repetido",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ],
+    "apply": {
+      "status": "bias",
+      "turns": 3,
+      "chance": 0.75
+    }
+  },
+  "static_touch": {
+    "name": "Toque de Estática",
+    "category": "enemy",
+    "power": [
+      3,
+      6
+    ],
+    "apply": {
+      "status": "poisoned",
+      "turns": 3,
+      "chance": 0.7
+    }
+  },
+  "noise_wail": {
+    "name": "Uivo de Ruído",
+    "category": "enemy",
+    "power": [
+      6,
+      9
+    ]
+  }
+}

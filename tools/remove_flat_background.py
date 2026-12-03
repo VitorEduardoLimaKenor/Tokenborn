@@ -75,3 +75,15 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def keep_main_blob(img: Image.Image, seed=None) -> Image.Image:
+    """Drops loose specks: keeps only the opaque area connected to `seed` (default: center)."""
+    alpha = img.getchannel("A")
+    solid = alpha.point(lambda v: 255 if v > 40 else 0)
+    seed = seed or (img.width // 2, img.height // 2)
+    ImageDraw.floodfill(solid, seed, 128)
+    main = solid.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+    img = img.copy()
+    img.putalpha(ImageChops.multiply(alpha, main))
+    return img

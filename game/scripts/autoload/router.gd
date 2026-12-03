@@ -6,6 +6,7 @@ const SCENES := {
 	"slots": "res://scenes/ui/save_slots.tscn",
 	"creation": "res://scenes/ui/character_creation.tscn",
 	"babbagem": "res://scenes/world/babbagem.tscn",
+	"battle": "res://scenes/battle/battle.tscn",
 }
 const FADE_TIME := 0.25
 
