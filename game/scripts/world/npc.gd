@@ -1,13 +1,16 @@
 class_name Npc
 extends Node2D
-## A townsperson cut out of the area painting: stands where it was painted, breathes,
-## blocks the way and shows its name when the player comes close.
+## A townsperson standing in an area. Uses its own painted sprite ("sprite" in the area
+## JSON: full body, transparent background, the same art shown in dialogues); while that
+## art does not exist yet, falls back to the piece cut out of the area painting ("polygon").
 ## The node's origin is at the feet, so y-sorting puts it in front of / behind the player.
 
 const NAME_DISTANCE := 130.0
 
 var npc_id := ""
 var display_name := ""
+## Full-body art for dialogues ("" while the NPC still uses the cut-out).
+var portrait_path := ""
 
 var _pivot: Node2D
 var _sprite: Sprite2D
@@ -17,31 +20,41 @@ var _t := 0.0
 var _faded := false
 
 
-## `data` is the NPC entry of the area JSON; `layers_dir` holds npcs/<id>.png.
+## `data` is the NPC entry of the area JSON; `layers_dir` holds the cut-outs (npcs/<id>.png).
 func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 	npc_id = data["id"]
 	display_name = data.get("name", "")
 	var feet := Vector2(data["feet"][0], data["feet"][1])
-	var poly: Array = data["polygon"]
-	var top_left := Vector2(INF, INF)
-	for p in poly:
-		top_left = Vector2(minf(top_left.x, floorf(p[0])), minf(top_left.y, floorf(p[1])))
 	position = feet * art_scale
 
 	# Pivot at the feet: stretching it keeps the feet on the ground.
 	_pivot = Node2D.new()
 	add_child(_pivot)
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("%s/npcs/%s.png" % [layers_dir, npc_id])
-	_sprite.centered = false
-	_sprite.scale = Vector2.ONE * art_scale
-	# Placed so the painted pixels land exactly where they were in the painting.
-	_sprite.position = (top_left - feet) * art_scale
+	var sprite_path: String = data.get("sprite", "")
+	if sprite_path != "" and ResourceLoader.exists(sprite_path):
+		portrait_path = sprite_path
+		_sprite.texture = load(sprite_path)
+		var height := float(data.get("height", 60)) * art_scale
+		_sprite.scale = Vector2.ONE * (height / _sprite.texture.get_height())
+		_sprite.centered = true
+		_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)
+		_sprite.flip_h = data.get("facing", "left") == "right"  # the art faces left
+		_add_shadow(art_scale)
+	else:
+		var top_left := Vector2(INF, INF)
+		for p in data.get("polygon", []):
+			top_left = Vector2(minf(top_left.x, floorf(p[0])), minf(top_left.y, floorf(p[1])))
+		_sprite.texture = load("%s/npcs/%s.png" % [layers_dir, npc_id])
+		_sprite.centered = false
+		_sprite.scale = Vector2.ONE * art_scale
+		# Placed so the painted pixels land exactly where they were in the painting.
+		_sprite.position = (top_left - feet) * art_scale
 	_pivot.add_child(_sprite)
 
+	# Blocks the feet and a strip behind them, so the player can't tuck in right behind.
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
-	# Blocks the feet and a strip behind them, so the player can't tuck in right behind.
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(26.0, 22.0) * art_scale
 	shape.shape = rect
@@ -57,13 +70,25 @@ func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 	_name_tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_name_tag.add_theme_constant_override("outline_size", 6)
 	_name_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name_tag.size = Vector2(200, 30)
-	_name_tag.position = Vector2(-100, _sprite.position.y - 34)
+	_name_tag.size = Vector2(220, 30)
+	_name_tag.position = Vector2(-110, -body_size().y - 34)
 	_name_tag.modulate.a = 0.0
 	_name_tag.z_index = 20
 	add_child(_name_tag)
 
 	_phase = randf() * TAU
+
+
+func _add_shadow(art_scale: float) -> void:
+	var shadow := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in 20:
+		var a := TAU * i / 20.0
+		pts.append(Vector2(cos(a) * 15.0, sin(a) * 5.0) * art_scale)
+	shadow.polygon = pts
+	shadow.color = Color(0, 0, 0, 0.35)
+	add_child(shadow)
+	move_child(shadow, 0)
 
 
 func _process(delta: float) -> void:
@@ -89,6 +114,8 @@ func set_covering_player(covering: bool) -> void:
 	tw.tween_property(_pivot, "modulate:a", 0.4 if covering else 1.0, 0.15)
 
 
-## Painted size of the NPC in world pixels (width, height above the feet).
+## Drawn size of the NPC in world pixels (width, height above the feet).
 func body_size() -> Vector2:
-	return _sprite.texture.get_size() * _sprite.scale
+	if _sprite.centered:
+		return _sprite.texture.get_size() * _sprite.scale.abs()
+	return Vector2(_sprite.texture.get_width() * _sprite.scale.x, -_sprite.position.y)

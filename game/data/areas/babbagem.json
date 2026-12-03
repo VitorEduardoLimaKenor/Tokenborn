@@ -32,8 +32,12 @@
    114
   ],
   [
-   945,
-   110
+   872,
+   100
+  ],
+  [
+   952,
+   96
   ],
   [
    962,
@@ -763,7 +767,10 @@
      883,
      70
     ]
-   ]
+   ],
+   "sprite": "res://assets/sprites/npcs/hollerina.png",
+   "height": 58,
+   "facing": "left"
   },
   {
    "id": "child_north",
@@ -797,7 +804,10 @@
      915,
      80
     ]
-   ]
+   ],
+   "sprite": "res://assets/sprites/npcs/boolinho.png",
+   "height": 44,
+   "facing": "left"
   },
   {
    "id": "guard_east",
@@ -831,7 +841,10 @@
      1021,
      170
     ]
-   ]
+   ],
+   "sprite": "res://assets/sprites/npcs/zusen.png",
+   "height": 66,
+   "facing": "left"
   },
   {
    "id": "merchant_east",
@@ -865,7 +878,10 @@
      979,
      345
     ]
-   ]
+   ],
+   "sprite": "res://assets/sprites/npcs/hedra.png",
+   "height": 60,
+   "facing": "left"
   },
   {
    "id": "baker_south",
@@ -899,7 +915,10 @@
      799,
      380
     ]
-   ]
+   ],
+   "sprite": "res://assets/sprites/npcs/pascoal.png",
+   "height": 62,
+   "facing": "left"
   }
  ],
  "lights": [
@@ -993,6 +1012,94 @@
      80,
      575
     ]
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "cart",
+   "sprite": "res://assets/sprites/objects/cart.png",
+   "feet": [
+    1045,
+    462
+   ],
+   "height": 62,
+   "base": [
+    70,
+    16
+   ]
+  },
+  {
+   "id": "crates",
+   "sprite": "res://assets/sprites/objects/crates.png",
+   "feet": [
+    690,
+    240
+   ],
+   "height": 44,
+   "base": [
+    40,
+    14
+   ]
+  },
+  {
+   "id": "barrels",
+   "sprite": "res://assets/sprites/objects/barrels.png",
+   "feet": [
+    1072,
+    252
+   ],
+   "height": 34,
+   "base": [
+    34,
+    12
+   ]
+  },
+  {
+   "id": "lamp_west",
+   "sprite": "res://assets/sprites/objects/lamp_post.png",
+   "feet": [
+    700,
+    330
+   ],
+   "height": 80,
+   "base": [
+    10,
+    8
+   ],
+   "light": [
+    0,
+    -70
+   ]
+  },
+  {
+   "id": "lamp_east",
+   "sprite": "res://assets/sprites/objects/lamp_post.png",
+   "feet": [
+    985,
+    240
+   ],
+   "height": 80,
+   "base": [
+    10,
+    8
+   ],
+   "light": [
+    0,
+    -70
+   ]
+  },
+  {
+   "id": "bench",
+   "sprite": "res://assets/sprites/objects/bench.png",
+   "feet": [
+    930,
+    330
+   ],
+   "height": 30,
+   "base": [
+    48,
+    10
    ]
   }
  ]

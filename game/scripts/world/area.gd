@@ -14,6 +14,7 @@ var data: Dictionary = {}
 var player: Player
 var hud: Hud
 var npcs: Array[Npc] = []
+var objects: Array[WorldObject] = []
 
 var _scale := 1.0
 var _layers_dir := ""
@@ -32,6 +33,7 @@ func _ready() -> void:
 	_entities.y_sort_enabled = true  # props, NPCs and the player sorted by their feet
 	add_child(_entities)
 	_build_props()
+	_build_objects()
 	_build_npcs()
 	_build_collisions()
 	_spawn_player()
@@ -117,6 +119,16 @@ func _build_props() -> void:
 		anchor.add_child(sprite)
 
 
+func _build_objects() -> void:
+	for entry in data.get("objects", []):
+		if not ResourceLoader.exists(entry.get("sprite", "")):
+			continue  # art not generated yet
+		var obj := WorldObject.new()
+		obj.setup(entry, _scale)
+		_entities.add_child(obj)
+		objects.append(obj)
+
+
 func _build_npcs() -> void:
 	for entry in data.get("npcs", []):
 		var npc := Npc.new()
@@ -165,6 +177,9 @@ func _draw_debug() -> void:
 		if not prop.get("front", false) and prop.has("sort_y"):
 			var y := float(prop["sort_y"]) * _scale
 			_debug.draw_line(Vector2(poly[0].x - 30, y), Vector2(poly[0].x + 160, y), Color(1, 0.85, 0.1), 1.5)
+	for i in objects.size():
+		var entry: Dictionary = data["objects"].filter(func(o): return o["id"] == objects[i].name)[0]
+		_debug.draw_rect(objects[i].base_rect(_scale, entry), Color(1, 0.2, 0.5, 0.35))
 	for exit in data.get("exits", []):
 		_debug.draw_colored_polygon(_to_world(exit["zone"]), Color(0.3, 1, 0.4, 0.3))
 	if player:
@@ -201,6 +216,14 @@ func _use_exit(exit: Dictionary) -> void:
 		hud.toast("%s · caminho em construção" % exit.get("label", "Saída"))
 
 
+## True when something standing at `feet` (drawn `size` big) is in front of the player
+## (its feet lower on screen) and overlaps the player's body.
+func _covers_player(feet: Vector2, size: Vector2) -> bool:
+	var dx := absf(player.position.x - feet.x)
+	var dy := feet.y - player.position.y
+	return dy > 0.0 and dy < size.y + Player.HEIGHT * 0.5 and dx < size.x * 0.5 + 22.0
+
+
 func is_walkable(world_point: Vector2) -> bool:
 	return Geometry2D.is_point_in_polygon(world_point, _to_world(data.get("walkable", [])))
 
@@ -233,11 +256,9 @@ func _spawn_player() -> void:
 func _process(_delta: float) -> void:
 	for npc in npcs:
 		npc.set_player_distance(npc.position.distance_to(player.position))
-		# Behind the NPC (feet higher on screen) and overlapping its painted body?
-		var size := npc.body_size()
-		var dx := absf(player.position.x - npc.position.x)
-		var dy := npc.position.y - player.position.y
-		npc.set_covering_player(dy > 0.0 and dy < size.y + Player.HEIGHT * 0.5 and dx < size.x * 0.5 + 22.0)
+		npc.set_covering_player(_covers_player(npc.position, npc.body_size()))
+	for obj in objects:
+		obj.set_covering_player(_covers_player(obj.position, obj.body_size()))
 	if _debug.visible:
 		_debug.queue_redraw()
 

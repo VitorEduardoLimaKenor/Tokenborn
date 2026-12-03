@@ -112,6 +112,9 @@ func _test_player_stays_inside_babbagem() -> void:
 	await get_tree().physics_frame
 	var boundary := area._to_world(area.data["walkable"])
 	check(Geometry2D.is_point_in_polygon(area.player.position, boundary), "jogador nasce dentro da área andável")
+	for entry in area.data.get("npcs", []) + area.data.get("objects", []):
+		var feet := Vector2(entry["feet"][0], entry["feet"][1]) * area._scale
+		check(Geometry2D.is_point_in_polygon(feet, boundary), "%s está dentro da área andável" % entry["id"])
 
 	# Click far outside the map: the player walks until blocked and must stay inside.
 	area.player.walk_to(Vector2(-2000, -2000))
