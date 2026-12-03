@@ -13,6 +13,7 @@ var _hp_text: Label
 var _context_bar: ProgressBar
 var _context_text: Label
 var _root: Control
+var _tokens: Label
 
 
 func _ready() -> void:
@@ -48,6 +49,8 @@ func _ready() -> void:
 	_context_bar = ctx.bar
 	_context_text = ctx.text
 	box.add_child(ctx.root)
+	_tokens = UiTheme.label("", "AccentLabel", 16)
+	box.add_child(_tokens)
 
 	# Top-right: menu.
 	var menu := UiTheme.button("Menu", "", 140)
@@ -103,6 +106,7 @@ func refresh() -> void:
 	_context_bar.max_value = stats.max_context
 	_context_bar.value = context
 	_context_text.text = "Contexto %d / %d" % [context, stats.max_context]
+	_tokens.text = "◆ %d tokens" % int(player.get("tokens", 0))
 
 
 ## Big area name that fades in and out, like entering a new region.

@@ -13,6 +13,7 @@ const MOVE_KEYS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"move_up": [KEY_W, KEY_UP],
 	"move_down": [KEY_S, KEY_DOWN],
+	"interact": [KEY_E],
 }
 
 ## Set by the area while a menu or dialog is open.

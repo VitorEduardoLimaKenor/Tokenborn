@@ -38,6 +38,18 @@ func _ready() -> void:
 		screen.player.position = Vector2(float(xy[0]), float(xy[1])) * screen._scale
 		for i in 15:
 			await get_tree().process_frame
+	# --talk=adelace opens that NPC's dialogue; --node=q1 jumps to a line of it.
+	if args.has("talk") and screen.get("npcs") != null:
+		for npc in screen.npcs:
+			if npc.npc_id == args["talk"]:
+				screen.start_dialogue(npc)
+		for i in 20:
+			await get_tree().process_frame
+		if args.has("node"):
+			screen._dialogue._show(args["node"])
+		screen._dialogue._finish_typing()
+		for i in 5:
+			await get_tree().process_frame
 	# --debug shows an area's collision shapes (same as F3 in the game).
 	if args.has("debug") and screen.get("_debug") != null:
 		screen._debug.visible = true

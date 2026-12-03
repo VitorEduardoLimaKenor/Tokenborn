@@ -1,0 +1,40 @@
+{
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_zusen",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "zusen",
+      "text": "Alto. ...Ah, é você, a IA da Arquimaga. Pode passar.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "zusen",
+      "text": "Cuidado no Brejo do Ruído Branco, a sudoeste. Está cheio de *Spamlings*.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "player",
+      "text": "Spamlings?",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "zusen",
+      "text": "Criaturas feitas de mensagens falsas. Prometem prêmios, pedem senhas. Nunca acredite em mensagem que pede pressa e segredo.",
+      "end": true,
+      "set_flags": [
+        "talked_zusen"
+      ]
+    },
+    "again": {
+      "speaker": "zusen",
+      "text": "Mensagem com pressa e prêmio fácil? Desconfie. Boa patrulha.",
+      "end": true
+    }
+  },
+  "id": "zusen"
+}

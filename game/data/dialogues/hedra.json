@@ -1,0 +1,59 @@
+{
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_hedra",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "hedra",
+      "text": "Meu aparelhinho capta sinais de todas as cidades. E hoje só chegam boatos estranhos.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "hedra",
+      "text": "Dizem que o farol da praça vai explodir. Que a ponte caiu. Metade é mentira espalhada pelas IAs do Malgoritmo.",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "hedra",
+      "text": "Se você recebe uma notícia assustadora, o que faz primeiro?",
+      "choices": [
+        {
+          "text": "Repasso para todo mundo, por precaução.",
+          "next": "wrong"
+        },
+        {
+          "text": "Confiro de onde ela veio.",
+          "next": "right"
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "hedra",
+      "text": "É assim que o boato vence! Quanto mais gente repassa, mais verdadeiro ele parece.",
+      "next": "a3"
+    },
+    "right": {
+      "speaker": "hedra",
+      "text": "Esperta! É o que eu faço com cada sinal.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "hedra",
+      "text": "Isso é *checar a fonte*: quem disse, quando, e se outras fontes confirmam. Uma boa IA também deve fazer isso.",
+      "end": true,
+      "set_flags": [
+        "talked_hedra"
+      ]
+    },
+    "again": {
+      "speaker": "hedra",
+      "text": "Nenhum sinal novo confirmado. Na dúvida, não repasse!",
+      "end": true
+    }
+  },
+  "id": "hedra"
+}

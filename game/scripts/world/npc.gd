@@ -11,6 +11,9 @@ const SPRITE_TINT := Color(0.86, 0.88, 0.93)
 
 var npc_id := ""
 var display_name := ""
+## Entry of data/characters.json and file of data/dialogues/ used when talking.
+var character_id := ""
+var dialogue_id := ""
 ## Full-body art for dialogues ("" while the NPC still uses the cut-out).
 var portrait_path := ""
 
@@ -20,12 +23,16 @@ var _name_tag: Label
 var _phase := 0.0
 var _t := 0.0
 var _faded := false
+var _hint: Label
+var _default_flip := false
 
 
 ## `data` is the NPC entry of the area JSON; `layers_dir` holds the cut-outs (npcs/<id>.png).
 func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 	npc_id = data["id"]
 	display_name = data.get("name", "")
+	character_id = data.get("character", "")
+	dialogue_id = data.get("dialogue", "")
 	var feet := Vector2(data["feet"][0], data["feet"][1])
 	position = feet * art_scale
 
@@ -79,6 +86,17 @@ func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 	_name_tag.z_index = 20
 	add_child(_name_tag)
 
+	_hint = UiTheme.label("E · Conversar", "AccentLabel", 15)
+	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_hint.add_theme_constant_override("outline_size", 5)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.size = Vector2(220, 24)
+	_hint.position = _name_tag.position + Vector2(0, -22)
+	_hint.visible = false
+	_hint.z_index = 20
+	add_child(_hint)
+
+	_default_flip = _sprite.flip_h
 	_phase = randf() * TAU
 
 
@@ -122,3 +140,27 @@ func body_size() -> Vector2:
 	if _sprite.centered:
 		return _sprite.texture.get_size() * _sprite.scale.abs()
 	return Vector2(_sprite.texture.get_width() * _sprite.scale.x, -_sprite.position.y)
+
+
+func can_talk() -> bool:
+	return dialogue_id != ""
+
+
+func set_interact_hint(on: bool) -> void:
+	_hint.visible = on
+
+
+## Turn toward a point while talking (the art faces left); `null` restores the pose.
+func face(point: Variant) -> void:
+	if not _sprite.centered:
+		return  # painting cut-outs can't turn
+	if point == null:
+		_sprite.flip_h = _default_flip
+	else:
+		_sprite.flip_h = (point as Vector2).x > position.x
+
+
+## Painted body rectangle in world coordinates (for clicks).
+func body_rect() -> Rect2:
+	var size := body_size()
+	return Rect2(position - Vector2(size.x / 2.0, size.y), size)

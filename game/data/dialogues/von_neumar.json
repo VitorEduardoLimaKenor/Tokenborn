@@ -1,0 +1,40 @@
+{
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_von_neumar",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "von_neumar",
+      "text": "Von Neumar, arquiteto e comerciante. Projetei metade das torres desta cidade.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "von_neumar",
+      "text": "O segredo de toda boa máquina é simples: um lugar para guardar, a *memória*, e um lugar para pensar, o *processador*.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "von_neumar",
+      "text": "E na memória guardamos tanto as instruções quanto os dados. Foi essa ideia que fez os computadores modernos.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "von_neumar",
+      "text": "Minha loja ainda está em reforma. Volte em breve, e traga tokens!",
+      "end": true,
+      "set_flags": [
+        "talked_von_neumar"
+      ]
+    },
+    "again": {
+      "speaker": "von_neumar",
+      "text": "A loja abre em breve. Guarde seus tokens!",
+      "end": true
+    }
+  },
+  "id": "von_neumar"
+}

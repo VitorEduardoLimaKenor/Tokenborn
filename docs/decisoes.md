@@ -33,3 +33,4 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Moradores de Babbagem com nomes de paródia: Pascoal, Dona Hollerina, Boolinho, Sentinela Zusen, Hedra Lamar | Regra de nomes aprovada | ✅ Aprovada |
 | 2026-12-03 | Saídas do mapa com setas (norte e sudoeste); moradores ficam semitransparentes quando cobrem Lumen | Pedido do autor | ✅ Aprovada |
 | 2026-12-03 | Moradores e objetos como imagens próprias (corpo inteiro, fundo transparente) no mapa e nos diálogos | Pedido do autor: mais realismo e colisões corretas | ✅ Aprovada |
+| 2026-12-03 | Diálogos com as duas pinturas (Lumen e personagem), balão com texto letra a letra, escolhas e termos destacados; conteúdo em JSON | Pedido do autor; conteúdo fácil de editar | ✅ Aprovada |

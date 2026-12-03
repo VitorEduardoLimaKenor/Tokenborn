@@ -770,7 +770,9 @@
    ],
    "sprite": "res://assets/sprites/npcs/hollerina.png",
    "height": 58,
-   "facing": "left"
+   "facing": "left",
+   "character": "hollerina",
+   "dialogue": "hollerina"
   },
   {
    "id": "child_north",
@@ -807,7 +809,9 @@
    ],
    "sprite": "res://assets/sprites/npcs/boolinho.png",
    "height": 44,
-   "facing": "left"
+   "facing": "left",
+   "character": "boolinho",
+   "dialogue": "boolinho"
   },
   {
    "id": "guard_east",
@@ -844,7 +848,9 @@
    ],
    "sprite": "res://assets/sprites/npcs/zusen.png",
    "height": 66,
-   "facing": "left"
+   "facing": "left",
+   "character": "zusen",
+   "dialogue": "zusen"
   },
   {
    "id": "merchant_east",
@@ -881,7 +887,9 @@
    ],
    "sprite": "res://assets/sprites/npcs/hedra.png",
    "height": 60,
-   "facing": "left"
+   "facing": "left",
+   "character": "hedra",
+   "dialogue": "hedra"
   },
   {
    "id": "baker_south",
@@ -918,7 +926,9 @@
    ],
    "sprite": "res://assets/sprites/npcs/pascoal.png",
    "height": 62,
-   "facing": "left"
+   "facing": "left",
+   "character": "pascoal",
+   "dialogue": "pascoal"
   },
   {
    "id": "adelace",
@@ -929,7 +939,9 @@
     165
    ],
    "height": 64,
-   "facing": "left"
+   "facing": "left",
+   "character": "adelace",
+   "dialogue": "adelace"
   },
   {
    "id": "von_neumar",
@@ -940,7 +952,9 @@
     262
    ],
    "height": 60,
-   "facing": "right"
+   "facing": "right",
+   "character": "von_neumar",
+   "dialogue": "von_neumar"
   }
  ],
  "lights": [

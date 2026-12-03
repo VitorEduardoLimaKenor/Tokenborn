@@ -1,0 +1,59 @@
+{
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_hollerina",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "hollerina",
+      "text": "Ah, uma IA nova! Que coisa linda. Veja meus cartões: cada furinho guarda uma informação.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "hollerina",
+      "text": "Antigamente contaram um país inteiro assim, com cartões perfurados e máquinas. Levou meses em vez de anos!",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "hollerina",
+      "text": "Mas os cartões só servem se estiverem bem organizados. O que acontece se eu misturar o cartão de 'maçã' na pilha de 'pera'?",
+      "choices": [
+        {
+          "text": "Nada, a máquina descobre sozinha.",
+          "next": "wrong"
+        },
+        {
+          "text": "A máquina aprende errado.",
+          "next": "right"
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "hollerina",
+      "text": "Quem dera! A máquina confia no que está escrito. Se o rótulo está errado, ela aprende errado.",
+      "next": "a3"
+    },
+    "right": {
+      "speaker": "hollerina",
+      "text": "Isso mesmo, querida IA!",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "hollerina",
+      "text": "Dizer o que cada exemplo é se chama *rotular dados*. Rótulo trocado vira erro lá na frente.",
+      "end": true,
+      "set_flags": [
+        "talked_hollerina"
+      ]
+    },
+    "again": {
+      "speaker": "hollerina",
+      "text": "Cartão certo na pilha certa! Esse é o segredo.",
+      "end": true
+    }
+  },
+  "id": "hollerina"
+}

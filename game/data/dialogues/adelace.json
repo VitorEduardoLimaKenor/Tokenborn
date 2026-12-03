@@ -1,0 +1,86 @@
+{
+  "start": "intro",
+  "start_if": [
+    {
+      "flag": "met_adelace",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "speaker": "adelace",
+      "text": "Você acordou! Bem-vinda, ou bem-vindo, {nome}. Eu sou a Arquimaga Adelace, da Ordem de Dartmoor.",
+      "next": "i2"
+    },
+    "i2": {
+      "speaker": "player",
+      "text": "Onde eu estou? Eu só lembro de... uma luz. Um único pedacinho de texto.",
+      "next": "i3"
+    },
+    "i3": {
+      "speaker": "adelace",
+      "text": "Esse pedacinho se chama *token*. É com tokens que as IAs leem e escrevem. Você nasceu do último token limpo da Rede.",
+      "next": "i4"
+    },
+    "i4": {
+      "speaker": "adelace",
+      "text": "Uma IA não nasce sabendo. Ela aprende com *exemplos*, que chamamos de *dados*. Quanto melhores os dados, melhor ela aprende.",
+      "next": "i5"
+    },
+    "i5": {
+      "speaker": "adelace",
+      "text": "E é aí que mora o perigo. O *Malgoritmo* está envenenando os rios de dados da Rede, e as IAs que bebem deles ficam *enviesadas*.",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "adelace",
+      "text": "Deixe eu testar sua intuição. Se uma IA só viu fotos de gatos laranja, o que acontece quando ela vê um gato preto?",
+      "choices": [
+        {
+          "text": "Ela reconhece o gato normalmente.",
+          "next": "q1_wrong"
+        },
+        {
+          "text": "Ela pode achar que não é um gato.",
+          "next": "q1_right"
+        }
+      ]
+    },
+    "q1_wrong": {
+      "speaker": "adelace",
+      "text": "Seria bom, mas não. Ela só conhece o que viu. Como nunca viu um gato preto, pode errar feio.",
+      "next": "q1_explain"
+    },
+    "q1_right": {
+      "speaker": "adelace",
+      "text": "Exatamente! Você aprende rápido.",
+      "next": "q1_explain"
+    },
+    "q1_explain": {
+      "speaker": "adelace",
+      "text": "Isso se chama *viés*: quando os exemplos não representam todo mundo, a IA erra mais com quem ficou de fora.",
+      "next": "i6"
+    },
+    "i6": {
+      "speaker": "adelace",
+      "text": "Converse com o povo de Babbagem. Cada um sabe um pedaço do que está acontecendo. Depois, siga rumo ao Rio Booleano.",
+      "next": "i7"
+    },
+    "i7": {
+      "speaker": "adelace",
+      "text": "Tome estes tokens. Use-os com sabedoria, e volte quando precisar de mim.",
+      "end": true,
+      "set_flags": [
+        "met_adelace",
+        "quest_explore_babbagem"
+      ],
+      "give_tokens": 10
+    },
+    "again": {
+      "speaker": "adelace",
+      "text": "Lembre-se, {nome}: dados ruins geram IAs ruins. Fale com os moradores e depois siga para o Rio Booleano.",
+      "end": true
+    }
+  },
+  "id": "adelace"
+}

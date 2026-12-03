@@ -1,0 +1,54 @@
+{
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_boolinho",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "boolinho",
+      "text": "Oi! Eu só respondo sim ou não. Pergunta alguma coisa!",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "boolinho",
+      "text": "Tá, eu pergunto primeiro: você é uma IA?",
+      "choices": [
+        {
+          "text": "Sim.",
+          "next": "yes"
+        },
+        {
+          "text": "Não.",
+          "next": "no"
+        }
+      ]
+    },
+    "yes": {
+      "speaker": "boolinho",
+      "text": "Sim! Acendi a luz do meu colar. Luz acesa é 1, luz apagada é 0.",
+      "next": "a2"
+    },
+    "no": {
+      "speaker": "boolinho",
+      "text": "Não? Mas seu rosto brilha! Tudo bem: luz apagada é 0, luz acesa é 1.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "boolinho",
+      "text": "Meu avô disse que os computadores pensam assim, só com *0 e 1*, sim e não. Juntando um montão deles, dá pra fazer qualquer coisa!",
+      "end": true,
+      "set_flags": [
+        "talked_boolinho"
+      ]
+    },
+    "again": {
+      "speaker": "boolinho",
+      "text": "Sim! Não! Sim! ...Tá bom, vou brincar ali.",
+      "end": true
+    }
+  },
+  "id": "boolinho"
+}

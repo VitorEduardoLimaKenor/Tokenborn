@@ -1,0 +1,38 @@
+{
+  "player": {
+    "name": "{nome}",
+    "sprite": ""
+  },
+  "adelace": {
+    "name": "Arquimaga Adelace",
+    "sprite": "res://assets/sprites/npcs/adelace.png"
+  },
+  "pascoal": {
+    "name": "Pascoal",
+    "sprite": "res://assets/sprites/npcs/pascoal.png"
+  },
+  "hollerina": {
+    "name": "Dona Hollerina",
+    "sprite": "res://assets/sprites/npcs/hollerina.png"
+  },
+  "boolinho": {
+    "name": "Boolinho",
+    "sprite": "res://assets/sprites/npcs/boolinho.png"
+  },
+  "zusen": {
+    "name": "Sentinela Zusen",
+    "sprite": "res://assets/sprites/npcs/zusen.png"
+  },
+  "hedra": {
+    "name": "Hedra Lamar",
+    "sprite": "res://assets/sprites/npcs/hedra.png"
+  },
+  "von_neumar": {
+    "name": "Von Neumar",
+    "sprite": "res://assets/sprites/npcs/von_neumar.png"
+  },
+  "elisa": {
+    "name": "Vovó Elisa",
+    "sprite": "res://assets/sprites/npcs/elisa.png"
+  }
+}

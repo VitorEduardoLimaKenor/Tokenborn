@@ -90,9 +90,17 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Enciclopédia desbloqueada ao encontrar inimigos, itens, conceitos e personagens.
 - Cada página tem: explicação simples, exemplo da vida real e "quem inspirou" (no caso dos aliados).
 
-### 8. Diálogos
-- Caixa de texto com retrato, escolhas ramificadas e marcação de termos que abrem o Códex.
-- Conteúdo em arquivos de dados (`game/data/dialogues/`), não no código.
+### 8. Diálogos (implementado)
+- Perto de um personagem aparece **"E · Conversar"**; **E / Espaço / Enter** ou **clique** nele (Lumen anda até lá).
+- Tela: pintura de Lumen à esquerda e do personagem à direita (quem fala fica iluminado), balão com texto
+  letra a letra, termos de IA destacados em ciano e escolhas numeradas (teclas 1, 2...).
+- Conteúdo em `game/data/dialogues/<id>.json`; personagens (nome e pintura) em `game/data/characters.json`.
+  Formato: `start`, `start_if` (fala diferente conforme o progresso), `nodes` com `speaker`, `text`, `next`,
+  `choices` ou `end`, e efeitos `set_flags` / `give_tokens`. No texto: `{nome}` = nome do jogador; `*termo*` = destaque.
+- Os testes validam todos os arquivos de diálogo (nós inexistentes, personagem desconhecido, `*` sem par).
+- Conteúdo atual em Babbagem: Adelace (início da história, token, dados, viés + pergunta), Pascoal (lixo entra,
+  lixo sai), Dona Hollerina (rotular dados + pergunta), Boolinho (0 e 1 + pergunta), Zusen (spam), Hedra (checar
+  a fonte + pergunta), Von Neumar (memória e processador).
 
 ### 9. Salvamento
 - Salvamento automático nos abrigos + salvamento manual.

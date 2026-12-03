@@ -17,6 +17,8 @@ func _ready() -> void:
 	_test_delete_slot()
 	_test_corrupted_save()
 	_test_formatting()
+	_test_dialogue_files()
+	await _test_dialogue_flow()
 	await _test_player_stays_inside_babbagem()
 
 	_cleanup()
@@ -135,3 +137,53 @@ func _test_player_stays_inside_babbagem() -> void:
 	check(pos.size() == 2 and SaveManager.read_slot(1)["location"]["area"] == "babbagem", "posição e área ficam salvas")
 	area.queue_free()
 	await get_tree().process_frame
+
+
+func _test_dialogue_files() -> void:
+	var dir := DirAccess.open(DialogueData.DIALOGUES_DIR)
+	for file in dir.get_files():
+		if not file.ends_with(".json"):
+			continue
+		var d := DialogueData.load_dialogue(file.get_basename())
+		var errors := DialogueData.validate(d)
+		check(errors.is_empty(), "diálogo %s sem erros: %s" % [file, errors])
+	# Every NPC that talks points to an existing dialogue and character.
+	var area := DialogueData._read_json("res://data/areas/babbagem.json")
+	for npc in area.get("npcs", []):
+		if npc.has("dialogue"):
+			check(FileAccess.file_exists("%s/%s.json" % [DialogueData.DIALOGUES_DIR, npc["dialogue"]]), "%s tem arquivo de diálogo" % npc["id"])
+			check(DialogueData.characters().has(npc.get("character", "")), "%s tem personagem" % npc["id"])
+	check(DialogueData.format_text("Oi {nome}, *dados*!", "Ada").contains("[color=#3ff0e0][b]dados[/b][/color]"), "termos ficam destacados")
+	check(DialogueData.format_text("[x]", "Ada").begins_with("[lb]"), "colchetes do texto não viram BBCode")
+
+
+func _talk_through(dialogue_id: String, character_id: String, pick_last_choice := false) -> void:
+	var box := DialogueBox.new()
+	add_child(box)
+	box.start(dialogue_id, character_id)
+	var closed := [false]
+	box.finished.connect(func(): closed[0] = true)
+	for i in 60:
+		if closed[0]:
+			break
+		box._finish_typing()
+		var choices: Array = box._node.get("choices", [])
+		if choices.is_empty():
+			box._advance()
+		else:
+			box._show(choices[-1 if pick_last_choice else 0]["next"])
+		await get_tree().process_frame
+	check(closed[0], "diálogo %s chega ao fim" % dialogue_id)
+
+
+func _test_dialogue_flow() -> void:
+	SaveManager.new_game(1, _sample_player("Ada"))
+	check(not SaveManager.has_flag("talked_pascoal"), "começa sem ter falado com Pascoal")
+	await _talk_through("pascoal", "pascoal")
+	check(SaveManager.has_flag("talked_pascoal"), "falar com Pascoal marca o progresso")
+	var d := DialogueData.load_dialogue("pascoal")
+	check(DialogueData.start_node(d, SaveManager.has_flag) == "again", "na segunda vez Pascoal tem outra fala")
+
+	await _talk_through("adelace", "adelace", true)
+	check(SaveManager.has_flag("met_adelace") and SaveManager.has_flag("quest_explore_babbagem"), "Adelace inicia a missão")
+	check(int(SaveManager.read_slot(1)["player"]["tokens"]) == 10, "Adelace dá 10 tokens e o jogo é salvo")

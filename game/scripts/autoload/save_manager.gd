@@ -109,3 +109,22 @@ static func format_date(unix_time: float) -> String:
 	var bias_minutes: int = Time.get_time_zone_from_system().get("bias", 0)
 	var d := Time.get_datetime_dict_from_unix_time(int(unix_time) + bias_minutes * 60)
 	return "%02d/%02d/%d %02d:%02d" % [d.day, d.month, d.year, d.hour, d.minute]
+
+
+# ---------- Story progress (flags) and tokens ----------
+
+func has_flag(flag: String) -> bool:
+	return data.get("progress", {}).get("flags", {}).has(flag)
+
+
+func set_flag(flag: String) -> void:
+	if not data.has("progress"):
+		data["progress"] = {}
+	if not data["progress"].has("flags"):
+		data["progress"]["flags"] = {}
+	data["progress"]["flags"][flag] = true
+
+
+func add_tokens(amount: int) -> void:
+	if data.has("player"):
+		data["player"]["tokens"] = int(data["player"].get("tokens", 0)) + amount

@@ -7,6 +7,8 @@ extends Node2D
 ## F3 shows collisions (pink), the walkable edge (cyan) and the props' depth lines (yellow).
 
 const AUTOSAVE_SECONDS := 60.0
+## How close (world pixels) the player must be to talk to an NPC.
+const TALK_DISTANCE := 100.0
 
 @export var area_id := "babbagem"
 
@@ -22,6 +24,9 @@ var _entities: Node2D
 var _debug: Node2D
 var _menu_layer: CanvasLayer
 var _menu: Dictionary = {}
+var _talk_target: Npc        # NPC clicked on: talk when the player gets there
+var _nearest: Npc            # NPC that would answer to E right now
+var _dialogue: DialogueBox
 
 
 func _ready() -> void:
@@ -259,6 +264,11 @@ func _process(_delta: float) -> void:
 		npc.set_covering_player(_covers_player(npc.position, npc.body_size()))
 	for obj in objects:
 		obj.set_covering_player(_covers_player(obj.position, obj.body_size()))
+	_update_talk_hint()
+	if _talk_target and not _dialogue and player.position.distance_to(_talk_target.position) <= TALK_DISTANCE:
+		var npc := _talk_target
+		_talk_target = null
+		start_dialogue(npc)
 	if _debug.visible:
 		_debug.queue_redraw()
 
@@ -270,10 +280,68 @@ func _save() -> void:
 	SaveManager.save_game()
 
 
+# ---------- Talking ----------
+
+func _update_talk_hint() -> void:
+	var best: Npc = null
+	if not player.frozen:
+		var best_d := TALK_DISTANCE
+		for npc in npcs:
+			var d := npc.position.distance_to(player.position)
+			if npc.can_talk() and d <= best_d:
+				best = npc
+				best_d = d
+	if best != _nearest:
+		if _nearest:
+			_nearest.set_interact_hint(false)
+		if best:
+			best.set_interact_hint(true)
+		_nearest = best
+
+
+func start_dialogue(npc: Npc) -> void:
+	if _dialogue or not npc.can_talk():
+		return
+	player.frozen = true
+	npc.face(player.position)
+	if _nearest:
+		_nearest.set_interact_hint(false)
+		_nearest = null
+	hud.visible = false
+	_dialogue = DialogueBox.new()
+	add_child(_dialogue)
+	_dialogue.start(npc.dialogue_id, npc.character_id)
+	_dialogue.finished.connect(func():
+		npc.face(null)
+		player.frozen = false
+		_dialogue = null
+		hud.visible = true
+		hud.refresh())
+
+
+func _npc_at(point: Vector2) -> Npc:
+	for npc in npcs:
+		if npc.can_talk() and npc.body_rect().has_point(point):
+			return npc
+	return null
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _dialogue:
+		return  # the dialogue box handles input
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not player.frozen:
-			player.walk_to(get_global_mouse_position())
+			var clicked := _npc_at(get_global_mouse_position())
+			_talk_target = clicked
+			if clicked:
+				# Walk to the side of the NPC closest to the player.
+				var side := signf(player.position.x - clicked.position.x)
+				player.walk_to(clicked.position + Vector2((side if side != 0.0 else 1.0) * 60.0, 10.0))
+			else:
+				player.walk_to(get_global_mouse_position())
+	elif (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and _nearest and not player.frozen:
+		get_viewport().set_input_as_handled()
+		start_dialogue(_nearest)
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_F3:
 		_debug.visible = not _debug.visible
 		_debug.queue_redraw()
