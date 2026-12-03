@@ -404,7 +404,7 @@ func _use_exit(exit: Dictionary) -> void:
 func _covers_player(feet: Vector2, size: Vector2) -> bool:
 	var dx := absf(player.position.x - feet.x)
 	var dy := feet.y - player.position.y
-	return dy > 0.0 and dy < size.y * 0.85 and dx < size.x * 0.5 + 14.0
+	return dy > 0.0 and dy < size.y * 0.85 and dx < size.x * 0.5 + 14.0 * player.actor_scale
 
 
 func is_walkable(world_point: Vector2) -> bool:
@@ -413,7 +413,7 @@ func is_walkable(world_point: Vector2) -> bool:
 
 func _spawn_player() -> void:
 	player = Player.new()
-	player.setup(SaveManager.data.get("player", {}).get("appearance", {}))
+	player.setup(SaveManager.data.get("player", {}).get("appearance", {}), float(data.get("actor_scale", 1.0)))
 	var spawn: Array = data.get("spawn", [0, 0])
 	player.position = Vector2(spawn[0], spawn[1]) * _scale
 	var loc: Dictionary = SaveManager.data.get("location", {})
@@ -588,6 +588,7 @@ func use_interactable(it: Interactable) -> void:
 			it.visible = false
 			hud.toast("◆ " + str(d.get("message", "Pegou: " + ", ".join(found))))
 		"chest":
+			it.refresh()  # shows the open chest from now on
 			hud.toast("◆ Baú aberto: " + (", ".join(found) if not found.is_empty() else "vazio"))
 		"switch":
 			_build_gates()

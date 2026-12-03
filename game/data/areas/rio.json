@@ -33,144 +33,182 @@
   ],
   [
    0,
-   610
+   600
   ],
   [
-   40,
-   440
+   30,
+   470
   ],
   [
-   170,
-   362
+   60,
+   400
   ],
   [
-   320,
-   358
+   150,
+   355
   ],
   [
-   470,
-   392
+   330,
+   352
   ],
   [
-   528,
+   450,
+   375
+  ],
+  [
+   520,
+   365
+  ],
+  [
+   548,
+   345
+  ],
+  [
+   635,
+   262
+  ],
+  [
+   745,
+   212
+  ],
+  [
+   795,
+   195
+  ],
+  [
+   790,
+   150
+  ],
+  [
+   820,
+   105
+  ],
+  [
+   930,
+   85
+  ],
+  [
+   1040,
+   120
+  ],
+  [
+   1110,
+   95
+  ],
+  [
+   1200,
+   40
+  ],
+  [
+   1300,
+   0
+  ],
+  [
+   1376,
+   0
+  ],
+  [
+   1376,
+   380
+  ],
+  [
+   1290,
+   400
+  ],
+  [
+   1220,
    372
   ],
   [
-   565,
-   350
+   1150,
+   352
   ],
   [
-   950,
-   252
+   1110,
+   332
   ],
   [
-   990,
-   205
+   1040,
+   302
   ],
   [
-   1100,
-   135
+   988,
+   262
   ],
   [
-   1250,
-   62
+   870,
+   264
   ],
   [
-   1376,
-   25
+   765,
+   314
   ],
   [
-   1376,
-   360
+   655,
+   398
   ],
   [
-   1250,
-   368
+   628,
+   418
   ],
   [
-   1130,
-   335
-  ],
-  [
-   1030,
-   305
-  ],
-  [
-   975,
-   288
-  ],
-  [
-   585,
-   402
-  ],
-  [
-   612,
+   650,
    445
   ],
   [
-   590,
+   640,
    520
   ],
   [
-   640,
-   620
+   700,
+   600
   ],
   [
-   690,
-   705
+   720,
+   690
   ],
   [
-   420,
-   705
+   500,
+   712
   ],
   [
-   200,
-   740
+   300,
+   722
   ],
   [
-   120,
+   150,
+   752
+  ],
+  [
+   100,
    768
   ]
  ],
  "obstacles": [
   [
    [
-    205,
-    300
-   ],
-   [
-    290,
-    300
-   ],
-   [
-    300,
-    350
-   ],
-   [
-    210,
-    355
-   ]
-  ],
-  [
-   [
-    585,
+    565,
     470
    ],
    [
-    650,
-    462
+    640,
+    456
    ],
    [
     700,
     520
    ],
    [
-    662,
-    600
+    690,
+    612
    ],
    [
-    600,
-    560
+    615,
+    632
+   ],
+   [
+    572,
+    556
    ]
   ]
  ],
@@ -267,11 +305,11 @@
    "flag": "defeated_rio_duplicata",
    "sprite": "res://assets/sprites/enemies/duplicata.png",
    "feet": [
-    760,
-    322
+    742,
+    262
    ],
-   "height": 62,
-   "trigger_radius": 44,
+   "height": 100,
+   "trigger_radius": 50,
    "warning": "Uma Duplicata bloqueia a Ponte do Bit!"
   },
   {
@@ -283,11 +321,11 @@
    "flag": "defeated_rio_raspador",
    "sprite": "res://assets/sprites/enemies/raspador.png",
    "feet": [
-    1085,
-    290
+    1125,
+    215
    ],
-   "height": 42,
-   "trigger_radius": 46,
+   "height": 72,
+   "trigger_radius": 55,
    "warning": "Um Raspador está pegando tudo o que encontra!"
   },
   {
@@ -301,8 +339,8 @@
     300,
     560
    ],
-   "height": 60,
-   "trigger_radius": 44,
+   "height": 96,
+   "trigger_radius": 50,
    "warning": "Uma Lacuna surge do caminho!"
   },
   {
@@ -316,8 +354,8 @@
     1215,
     185
    ],
-   "height": 120,
-   "trigger_radius": 70,
+   "height": 190,
+   "trigger_radius": 85,
    "warning": "A Spamhydra sai da Grota GIGO!",
    "background": "res://assets/backgrounds/battle/grota.jpg",
    "win_scene": "act1_end",
@@ -352,15 +390,15 @@
  ],
  "interactables": [
   {
-   "id": "chest_bridge",
+   "id": "chest_rocks",
    "kind": "chest",
    "pos": [
-    560,
-    452
+    465,
+    668
    ],
    "hidden": true,
-   "reveal_radius": 90,
-   "height": 30,
+   "reveal_radius": 110,
+   "height": 52,
    "loot": {
     "items": [
      {
@@ -378,7 +416,7 @@
     1235,
     318
    ],
-   "height": 34,
+   "height": 56,
    "record": "registro_1",
    "set_flags": [
     "record_1"
@@ -401,7 +439,8 @@
      }
     ]
    },
-   "message": "Escondido nos juncos: 2 Pães de Pascoal!"
+   "message": "Escondido nos juncos: 2 Pães de Pascoal!",
+   "height": 36
   }
  ],
  "flag_groups": {
@@ -411,5 +450,6 @@
    "record_3",
    "record_4"
   ]
- }
+ },
+ "actor_scale": 1.6
 }

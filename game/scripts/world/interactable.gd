@@ -21,6 +21,13 @@ var _hint: Label
 var _t := 0.0
 var _is_revealed := true
 var _art_scale := 1.0
+var _sprite: Sprite2D
+
+const CHEST := "res://assets/sprites/objects/chest.png"
+const CHEST_OPEN := "res://assets/sprites/objects/chest_open.png"
+const CHEST_STANDIN := "res://assets/sprites/objects/crates.png"      # until the chest art exists
+const RECORD := "res://assets/sprites/objects/registro.png"
+const RECORD_STANDIN := "res://assets/sprites/items/blueprint.png"
 
 
 func setup(entry: Dictionary, area_id: String, art_scale: float) -> void:
@@ -34,19 +41,11 @@ func setup(entry: Dictionary, area_id: String, art_scale: float) -> void:
 
 	_visual = Node2D.new()
 	add_child(_visual)
-	var sprite_path: String = entry.get("sprite", "")
-	if sprite_path == "":
-		sprite_path = {"chest": "res://assets/sprites/objects/chest.png",
-			"registro": "res://assets/sprites/objects/registro.png"}.get(entry.get("kind", ""), "")
-	if sprite_path != "" and ResourceLoader.exists(sprite_path):
-		var s := Sprite2D.new()
-		s.texture = load(sprite_path)
-		var h := float(entry.get("height", 34)) * art_scale
-		s.scale = Vector2.ONE * (h / s.texture.get_height())
-		s.offset = Vector2(0, -s.texture.get_height() / 2.0)
-		s.self_modulate = Npc.SPRITE_TINT
-		_visual.add_child(s)
-	_visual.draw.connect(_draw_fallback)
+	_sprite = Sprite2D.new()
+	_sprite.self_modulate = Npc.SPRITE_TINT
+	_visual.add_child(_sprite)
+	_update_sprite()
+	_visual.draw.connect(_draw_sparkle)
 
 	if entry.get("kind", "") in ["chest", "registro", "switch"] and not entry.get("walk_through", false):
 		var body := StaticBody2D.new()
@@ -72,6 +71,44 @@ func setup(entry: Dictionary, area_id: String, art_scale: float) -> void:
 		_visual.modulate.a = 0.0
 	if is_done() and entry.get("kind", "") == "pickup":
 		visible = false
+
+
+## Painted sprite for the current state (closed/open chest, record, item on the ground).
+func _texture_path() -> String:
+	if data.has("sprite"):
+		return data["sprite"]
+	match data.get("kind", ""):
+		"chest":
+			if is_done() and ResourceLoader.exists(CHEST_OPEN):
+				return CHEST_OPEN
+			return CHEST if ResourceLoader.exists(CHEST) else CHEST_STANDIN
+		"registro":
+			return RECORD if ResourceLoader.exists(RECORD) else RECORD_STANDIN
+		"pickup":
+			var items: Array = data.get("loot", {}).get("items", [])
+			if not items.is_empty():
+				return ItemData.item(items[0]["id"]).get("icon", "")
+			return "res://assets/sprites/items/punched_cards.png"
+	return ""
+
+
+func _update_sprite() -> void:
+	var path := _texture_path()
+	if path == "" or not ResourceLoader.exists(path):
+		_sprite.texture = null
+		return
+	_sprite.texture = load(path)
+	var h := float(data.get("height", 34)) * _art_scale
+	_sprite.scale = Vector2.ONE * (h / _sprite.texture.get_height())
+	_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)
+	# An opened stand-in chest (no open art yet) just looks emptier.
+	var opened_standin: bool = data.get("kind", "") == "chest" and is_done() and path != CHEST_OPEN
+	_sprite.modulate = Color(0.6, 0.6, 0.65) if opened_standin else Color.WHITE
+
+
+## Called by the area after using it (e.g. the chest is now open).
+func refresh() -> void:
+	_update_sprite()
 
 
 func _hint_text() -> String:
@@ -121,41 +158,17 @@ func _process(delta: float) -> void:
 	_visual.queue_redraw()
 
 
-func _draw_fallback() -> void:
-	var a := _visual.modulate.a
-	if a <= 0.01:
+## A soft twinkle over things still waiting to be found or used.
+func _draw_sparkle() -> void:
+	if _visual.modulate.a <= 0.01 or is_done() or data.get("kind", "") == "registro":
 		return
-	var kind: String = data.get("kind", "")
-	var done := is_done()
 	var glow := 0.5 + 0.5 * sin(_t * 3.0)
-	if kind == "pickup":
-		# A glowing card/shard on the ground.
-		var c := Color(UiTheme.CYAN, 0.25 + 0.25 * glow)
-		_visual.draw_circle(Vector2(0, -6), 16 + glow * 6, c)
-		_visual.draw_rect(Rect2(-7, -16, 14, 18), Color("e6dcc4"))
-		for i in 3:
-			_visual.draw_rect(Rect2(-4 + i * 3, -12 + i * 4, 2, 2), Color("2a2018"))
-		_visual.draw_rect(Rect2(-7, -16, 14, 18), UiTheme.CYAN, false, 1.5)
-	elif kind == "switch" and _visual.get_child_count() == 0:
-		var col := Color("6b7d8c") if not done else Color(UiTheme.CYAN, 0.8)
-		_visual.draw_rect(Rect2(-12, -10, 24, 10), Color("3a4652"))
-		_visual.draw_line(Vector2(0, -8), Vector2(10 if done else -10, -30), col, 4.0, true)
-		_visual.draw_circle(Vector2(10 if done else -10, -30), 5, col)
-	elif _visual.get_child_count() == 0 and kind == "chest":
-		_visual.draw_rect(Rect2(-16, -22, 32, 22), Color("4a3524"))
-		_visual.draw_rect(Rect2(-16, -22, 32, 22), Color("1a120c"), false, 2.0)
-		_visual.draw_rect(Rect2(-16, -14, 32, 3), Color("8a8f96"))
-		if not done:
-			_visual.draw_line(Vector2(-12, -14), Vector2(12, -14), Color(UiTheme.CYAN, 0.6 + 0.4 * glow), 2.0)
-	elif _visual.get_child_count() == 0 and kind == "registro":
-		_visual.draw_rect(Rect2(-10, -26, 20, 26), Color("4b5560"))
-		_visual.draw_rect(Rect2(-8, -34, 16, 10), Color(UiTheme.CYAN, 0.6 + 0.3 * glow))
-	# Sparkle on things still to be found/used.
-	if not done and kind != "registro":
-		var p := Vector2(sin(_t * 1.7) * 10, -30 - cos(_t * 2.3) * 6) * _art_scale * 0.7
-		var s := 3.0 + glow * 3.0
-		_visual.draw_line(p - Vector2(s, 0), p + Vector2(s, 0), Color(1, 1, 1, 0.9), 1.5)
-		_visual.draw_line(p - Vector2(0, s), p + Vector2(0, s), Color(1, 1, 1, 0.9), 1.5)
+	var h := float(data.get("height", 34)) * _art_scale
+	var p := Vector2(sin(_t * 1.3) * h * 0.25, -h * (0.9 + 0.1 * cos(_t * 1.9)))
+	var s := (3.0 + glow * 4.0) * minf(_art_scale, 1.6)
+	_visual.draw_circle(p, s * 2.2, Color(UiTheme.CYAN, 0.12 + 0.1 * glow))
+	_visual.draw_line(p - Vector2(s, 0), p + Vector2(s, 0), Color(1, 1, 1, 0.85), 1.5, true)
+	_visual.draw_line(p - Vector2(0, s * 1.4), p + Vector2(0, s * 1.4), Color(1, 1, 1, 0.85), 1.5, true)
 
 
 ## Height of the drawn thing in world pixels (for the covering check).

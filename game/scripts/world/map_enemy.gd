@@ -34,9 +34,10 @@ func setup(data: Dictionary, art_scale: float) -> void:
 	var light := PointLight2D.new()
 	light.texture = Ambience.radial_texture()
 	light.color = UiTheme.MAGENTA
-	light.energy = 0.7
-	light.texture_scale = 1.2
-	light.position = Vector2(0, -float(data.get("height", 46)) * art_scale * 0.5)
+	light.energy = 0.3
+	light.texture_scale = 1.0
+	light.position = Vector2(0, -float(data.get("height", 46)) * art_scale * 0.2)
+	_sprite.self_modulate = Npc.SPRITE_TINT
 	add_child(light)
 
 	var zone := Area2D.new()

@@ -4,7 +4,12 @@ extends CharacterBody2D
 ## character creation), keyboard movement (WASD / arrows) and click-to-move.
 
 const SPEED := 190.0
-const HEIGHT := 92.0          # sprite height in world pixels
+const HEIGHT := 92.0          # sprite height in world pixels at actor scale 1
+
+## Size of characters in this area (paintings drawn closer to the camera use a bigger one).
+var actor_scale := 1.0
+var height := HEIGHT
+var speed := SPEED
 const ARRIVE_DISTANCE := 6.0
 const RECOLOR_SHADER := preload("res://assets/shaders/character_recolor.gdshader")
 
@@ -35,15 +40,18 @@ static func ensure_input_actions() -> void:
 			InputMap.action_add_event(action, ev)
 
 
-func setup(appearance: Dictionary) -> void:
+func setup(appearance: Dictionary, size_scale := 1.0) -> void:
+	actor_scale = size_scale
+	height = HEIGHT * size_scale
+	speed = SPEED * (1.0 + (size_scale - 1.0) * 0.6)
 	ensure_input_actions()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
 	# Feet collider: a flat capsule, so the body slides along walls naturally.
 	var shape := CollisionShape2D.new()
 	var capsule := CapsuleShape2D.new()
-	capsule.radius = 11
-	capsule.height = 34
+	capsule.radius = 11 * actor_scale
+	capsule.height = 34 * actor_scale
 	shape.shape = capsule
 	shape.rotation = PI / 2
 	add_child(shape)
@@ -52,7 +60,7 @@ func setup(appearance: Dictionary) -> void:
 	var pts := PackedVector2Array()
 	for i in 20:
 		var a := TAU * i / 20.0
-		pts.append(Vector2(cos(a) * 24, sin(a) * 8))
+		pts.append(Vector2(cos(a) * 24, sin(a) * 8) * actor_scale)
 	shadow.polygon = pts
 	shadow.color = Color(0, 0, 0, 0.35)
 	add_child(shadow)
@@ -62,7 +70,7 @@ func setup(appearance: Dictionary) -> void:
 	_sprite.texture = load(weapon.get("sprite", ""))
 	_sprite.centered = true
 	_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)  # feet at the node origin
-	_sprite.scale = Vector2.ONE * (HEIGHT / _sprite.texture.get_height())
+	_sprite.scale = Vector2.ONE * (height / _sprite.texture.get_height())
 	var mat := ShaderMaterial.new()
 	mat.shader = RECOLOR_SHADER
 	mat.set_shader_parameter("cloak_color", CharacterData.color_of("cloak", appearance.get("cloak", "")))
@@ -85,7 +93,8 @@ func setup(appearance: Dictionary) -> void:
 	glow.color = CharacterData.color_of("light", appearance.get("light", ""))
 	glow.energy = 0.45
 	glow.texture_scale = 0.9
-	glow.position = Vector2(0, -HEIGHT * 0.55)
+	glow.position = Vector2(0, -height * 0.55)
+	glow.texture_scale *= actor_scale
 	add_child(glow)
 
 
@@ -106,11 +115,11 @@ func _physics_process(delta: float) -> void:
 			else:
 				dir = to_target.normalized()
 
-	velocity = dir * SPEED
+	velocity = dir * speed
 	var before := global_position
 	move_and_slide()
 	# Stop a click-to-move that is stuck against a wall.
-	if _target != Vector2.INF and global_position.distance_to(before) < SPEED * delta * 0.1:
+	if _target != Vector2.INF and global_position.distance_to(before) < speed * delta * 0.1:
 		_target = Vector2.INF
 	_animate(dir, delta)
 
