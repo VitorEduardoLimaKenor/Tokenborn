@@ -144,13 +144,19 @@ func _show(key: String) -> void:
 		SaveManager.set_flag(flag)
 	if _node.has("give_tokens"):
 		SaveManager.add_tokens(int(_node["give_tokens"]))
+	if _node.has("give_items"):
+		_note("◆ Recebeu", ItemData.give(_node["give_items"]))
 	var new_pages := CodexData.unlock_terms(str(_node.get("text", "")))
 	if not new_pages.is_empty():
 		_note_codex(new_pages)
 
 
-## "New in the Códex" note in the top-right corner.
 func _note_codex(titles: Array) -> void:
+	_note("◆ Novo no Códex", ", ".join(titles))
+
+
+## Note in the top-right corner ("New in the Códex", "Received ...").
+func _note(title: String, text: String) -> void:
 	if _codex_note:
 		_codex_note.queue_free()
 	_codex_note = PanelContainer.new()
@@ -158,8 +164,8 @@ func _note_codex(titles: Array) -> void:
 	_codex_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var v := VBoxContainer.new()
 	_codex_note.add_child(v)
-	v.add_child(UiTheme.label("◆ Novo no Códex", "AccentLabel", 16))
-	v.add_child(UiTheme.label(", ".join(titles), "", 18))
+	v.add_child(UiTheme.label(title, "AccentLabel", 16))
+	v.add_child(UiTheme.label(text, "", 18))
 	_codex_note.position = Vector2(1280 - 40, 24)
 	_root.add_child(_codex_note)
 	await get_tree().process_frame

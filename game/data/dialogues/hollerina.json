@@ -43,10 +43,16 @@
     },
     "a3": {
       "speaker": "hollerina",
-      "text": "Dizer o que cada exemplo é se chama *rotular dados*. Rótulo trocado vira erro lá na frente.",
+      "text": "Dizer o que cada exemplo é se chama *rotular dados*. Rótulo trocado vira erro lá na frente. Fique com estes cartões, vão te ajudar a pensar com ordem.",
       "end": true,
       "set_flags": [
         "talked_hollerina"
+      ],
+      "give_items": [
+        {
+          "id": "punched_cards",
+          "qty": 1
+        }
       ]
     },
     "again": {

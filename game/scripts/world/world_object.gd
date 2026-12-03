@@ -8,6 +8,10 @@ const LIGHT_COLOR := Color(0.25, 0.94, 0.88)
 
 var _sprite: Sprite2D
 var _faded := false
+var _hint: Label
+## {"items": [{"id", "qty"}], "tokens": n}: something to find by searching this object.
+var loot: Dictionary = {}
+var loot_flag := ""
 
 
 func setup(data: Dictionary, art_scale: float) -> void:
@@ -32,6 +36,18 @@ func setup(data: Dictionary, art_scale: float) -> void:
 	shape.position = Vector2(0, -base[1] / 2.0) * art_scale
 	body.add_child(shape)
 	add_child(body)
+
+	loot = data.get("loot", {})
+	loot_flag = "looted_%s" % data.get("id", "")
+	_hint = UiTheme.label("E · Vasculhar", "AccentLabel", 15)
+	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_hint.add_theme_constant_override("outline_size", 5)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.size = Vector2(200, 24)
+	_hint.position = Vector2(-100, -height - 30)
+	_hint.visible = false
+	_hint.z_index = 20
+	add_child(_hint)
 
 	# Optional glow (e.g. the cyan crystal of a lamp post): [x, y] offset from the feet.
 	if data.has("light"):
@@ -61,3 +77,26 @@ func set_covering_player(covering: bool) -> void:
 		return
 	_faded = covering
 	create_tween().tween_property(_sprite, "modulate:a", 0.5 if covering else 1.0, 0.15)
+
+
+func can_loot() -> bool:
+	return not loot.is_empty() and not SaveManager.has_flag(loot_flag)
+
+
+func set_interact_hint(on: bool) -> void:
+	_hint.visible = on
+
+
+## Takes what is inside (once per save). Returns a description of what was found.
+func take_loot() -> String:
+	if not can_loot():
+		return ""
+	SaveManager.set_flag(loot_flag)
+	var found: Array[String] = []
+	if not loot.get("items", []).is_empty():
+		found.append(ItemData.give(loot["items"]))
+	var tokens := int(loot.get("tokens", 0))
+	if tokens > 0:
+		SaveManager.add_tokens(tokens)
+		found.append("%d tokens" % tokens)
+	return ", ".join(found)

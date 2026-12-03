@@ -24,10 +24,16 @@
     },
     "a4": {
       "speaker": "pascoal",
-      "text": "A Arquimaga diz que com as IAs é igual: *lixo entra, lixo sai*. Dado ruim gera resposta ruim.",
+      "text": "A Arquimaga diz que com as IAs é igual: *lixo entra, lixo sai*. Dado ruim gera resposta ruim. Tome, leve dois pães para a viagem!",
       "end": true,
       "set_flags": [
         "talked_pascoal"
+      ],
+      "give_items": [
+        {
+          "id": "bread",
+          "qty": 2
+        }
       ]
     },
     "again": {

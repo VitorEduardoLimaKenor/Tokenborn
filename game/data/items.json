@@ -1,0 +1,207 @@
+{
+  "slots": [
+    {
+      "id": "core",
+      "name": "Núcleo"
+    },
+    {
+      "id": "layer",
+      "name": "Camada"
+    },
+    {
+      "id": "filter",
+      "name": "Filtro"
+    },
+    {
+      "id": "module",
+      "name": "Módulo"
+    }
+  ],
+  "rarities": [
+    {
+      "id": "common",
+      "name": "Comum",
+      "color": "#b8c4cc"
+    },
+    {
+      "id": "uncommon",
+      "name": "Incomum",
+      "color": "#5dd36a"
+    },
+    {
+      "id": "rare",
+      "name": "Raro",
+      "color": "#4aa8ff"
+    },
+    {
+      "id": "epic",
+      "name": "Épico",
+      "color": "#a98bff"
+    },
+    {
+      "id": "legendary",
+      "name": "Lendário",
+      "color": "#ffb547"
+    }
+  ],
+  "starting_kit": {
+    "equipment": {
+      "layer": "token_cloak"
+    },
+    "weapon_by_appearance": {
+      "blade": "light_blade",
+      "staff": "data_staff"
+    },
+    "inventory": {
+      "bread": 2
+    }
+  },
+  "items": [
+    {
+      "id": "light_blade",
+      "name": "Lâmina de Luz",
+      "type": "equipment",
+      "slot": "core",
+      "rarity": "common",
+      "icon": "res://assets/sprites/items/light_blade.png",
+      "bonus": {
+        "precision": 2
+      },
+      "description": "Uma lâmina feita da luz do seu próprio token.",
+      "real_life": "Uma IA precisa é aquela que acerta muito e erra pouco. Mas a precisão só vem de exemplos bons e corretos."
+    },
+    {
+      "id": "data_staff",
+      "name": "Cajado de Dados",
+      "type": "equipment",
+      "slot": "core",
+      "rarity": "common",
+      "icon": "res://assets/sprites/items/data_staff.png",
+      "bonus": {
+        "context": 2
+      },
+      "description": "O cristal do topo guarda dados como uma pequena memória.",
+      "real_life": "Quanto maior a janela de contexto, mais texto a IA consegue considerar de uma vez numa conversa."
+    },
+    {
+      "id": "token_cloak",
+      "name": "Manto de Token",
+      "type": "equipment",
+      "slot": "layer",
+      "rarity": "common",
+      "icon": "res://assets/sprites/items/token_cloak.png",
+      "bonus": {
+        "robustness": 1
+      },
+      "description": "O manto com que você despertou. Protege um pouco.",
+      "real_life": "Uma IA robusta continua funcionando bem mesmo quando recebe dados com ruído ou pequenos erros."
+    },
+    {
+      "id": "spam_filter",
+      "name": "Filtro Antispam",
+      "type": "equipment",
+      "slot": "filter",
+      "rarity": "uncommon",
+      "icon": "res://assets/sprites/items/spam_filter.png",
+      "bonus": {
+        "robustness": 2,
+        "generalization": 1
+      },
+      "description": "Presente do Sentinela Zusen. Bloqueia sinais falsos.",
+      "real_life": "Os filtros de spam do e-mail são IAs: aprenderam com milhões de mensagens marcadas como \"spam\" ou \"não é spam\"."
+    },
+    {
+      "id": "punched_cards",
+      "name": "Cartões Perfurados",
+      "type": "equipment",
+      "slot": "module",
+      "rarity": "uncommon",
+      "icon": "res://assets/sprites/items/punched_cards.png",
+      "bonus": {
+        "generalization": 2
+      },
+      "description": "Presente da Dona Hollerina. Cada furo guarda uma informação.",
+      "real_life": "Dados bem organizados e bem rotulados ajudam a IA a aprender a regra, em vez de só decorar exemplos."
+    },
+    {
+      "id": "pocket_calculator",
+      "name": "Pascalina de Bolso",
+      "type": "equipment",
+      "slot": "module",
+      "rarity": "rare",
+      "icon": "res://assets/sprites/items/pocket_calculator.png",
+      "bonus": {
+        "precision": 2,
+        "context": 1
+      },
+      "description": "Uma calculadora de engrenagens esquecida numa carroça.",
+      "real_life": "A Pascalina, de 1642, já somava e subtraía com engrenagens. Uma calculadora é um computador especializado em contas."
+    },
+    {
+      "id": "compass",
+      "name": "Compasso do Arquiteto",
+      "type": "equipment",
+      "slot": "module",
+      "rarity": "rare",
+      "icon": "res://assets/sprites/items/compass.png",
+      "bonus": {
+        "precision": 1,
+        "generalization": 2
+      },
+      "description": "Ferramenta de precisão de Von Neumar.",
+      "real_life": "Projetar um computador é planejar como a memória e o processador conversam entre si."
+    },
+    {
+      "id": "lantern",
+      "name": "Lampião da Primeira Voz",
+      "type": "equipment",
+      "slot": "filter",
+      "rarity": "epic",
+      "icon": "res://assets/sprites/items/lantern.png",
+      "bonus": {
+        "context": 3,
+        "robustness": 1
+      },
+      "description": "A chama ciano nunca se apaga.",
+      "real_life": "ELIZA, de 1966, foi um dos primeiros programas de conversa. Muita gente achava que ela entendia tudo, mas ela só seguia regras simples."
+    },
+    {
+      "id": "blueprint",
+      "name": "Plantas da Torre",
+      "type": "equipment",
+      "slot": "module",
+      "rarity": "epic",
+      "icon": "res://assets/sprites/items/blueprint.png",
+      "bonus": {
+        "generalization": 2,
+        "context": 2
+      },
+      "description": "Desenhos de uma torre que ainda não existe.",
+      "real_life": "Em 1945, von Neumann descreveu um computador que guarda o programa na mesma memória dos dados. Quase todos os computadores seguem essa ideia até hoje."
+    },
+    {
+      "id": "bread",
+      "name": "Pão de Pascoal",
+      "type": "consumable",
+      "rarity": "common",
+      "icon": "res://assets/sprites/items/bread.png",
+      "effect": {
+        "hp": 35
+      },
+      "description": "Recupera 35 de Vida.",
+      "real_life": "Farinha boa, pão bom. Dado bom, IA boa: lixo entra, lixo sai."
+    },
+    {
+      "id": "clean_data",
+      "name": "Pacote de Dados Limpos",
+      "type": "consumable",
+      "rarity": "uncommon",
+      "icon": "res://assets/sprites/items/clean_data.png",
+      "effect": {
+        "context": 15
+      },
+      "description": "Recupera 15 de Contexto.",
+      "real_life": "Dados revisados e corrigidos por pessoas são o alimento mais valioso de uma IA."
+    }
+  ]
+}

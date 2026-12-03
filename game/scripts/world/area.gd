@@ -25,7 +25,8 @@ var _debug: Node2D
 var _menu_layer: CanvasLayer
 var _menu: Dictionary = {}
 var _talk_target: Npc        # NPC clicked on: talk when the player gets there
-var _nearest: Npc            # NPC that would answer to E right now
+var _nearest: Node2D         # NPC or lootable object that would answer to E right now
+var _inventory: InventoryScreen
 var _dialogue: DialogueBox
 var _codex: CodexScreen
 
@@ -51,9 +52,10 @@ func _ready() -> void:
 	hud = Hud.new()
 	hud.menu_requested.connect(_open_menu)
 	hud.codex_requested.connect(open_codex)
+	hud.inventory_requested.connect(open_inventory)
 	add_child(hud)
 	hud.show_area_title(data.get("name", ""), data.get("subtitle", ""))
-	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · C abre o Códex · Esc abre o menu")
+	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · I inventário · C Códex · Esc menu")
 
 	if CodexData.unlock("place_" + area_id):
 		var note := Timer.new()  # child of the area: never fires after leaving it
@@ -294,13 +296,18 @@ func _save() -> void:
 # ---------- Talking ----------
 
 func _update_talk_hint() -> void:
-	var best: Npc = null
+	var best: Node2D = null
 	if not player.frozen:
 		var best_d := TALK_DISTANCE
 		for npc in npcs:
 			var d := npc.position.distance_to(player.position)
 			if npc.can_talk() and d <= best_d:
 				best = npc
+				best_d = d
+		for obj in objects:
+			var d := obj.position.distance_to(player.position)
+			if obj.can_loot() and d <= best_d:
+				best = obj
 				best_d = d
 	if best != _nearest:
 		if _nearest:
@@ -330,8 +337,33 @@ func start_dialogue(npc: Npc) -> void:
 		hud.refresh())
 
 
+func search(obj: WorldObject) -> void:
+	var found := obj.take_loot()
+	if found != "":
+		obj.set_interact_hint(false)
+		_nearest = null
+		hud.toast("◆ Encontrou: " + found)
+		hud.refresh()
+		_save()
+
+
+func open_inventory() -> void:
+	if _inventory or _codex or _dialogue:
+		return
+	_close_menu()
+	player.frozen = true
+	hud.visible = false
+	_inventory = InventoryScreen.new()
+	_inventory.closed.connect(func():
+		_inventory = null
+		player.frozen = false
+		hud.visible = true
+		hud.refresh())
+	add_child(_inventory)
+
+
 func open_codex() -> void:
-	if _codex or _dialogue:
+	if _codex or _dialogue or _inventory:
 		return
 	_close_menu()
 	player.frozen = true
@@ -353,7 +385,7 @@ func _npc_at(point: Vector2) -> Npc:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _dialogue or _codex:
+	if _dialogue or _codex or _inventory:
 		return  # those screens handle input
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not player.frozen:
@@ -367,7 +399,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				player.walk_to(get_global_mouse_position())
 	elif (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")) and _nearest and not player.frozen:
 		get_viewport().set_input_as_handled()
-		start_dialogue(_nearest)
+		if _nearest is Npc:
+			start_dialogue(_nearest)
+		elif _nearest is WorldObject:
+			search(_nearest)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_I and _menu.is_empty():
+		get_viewport().set_input_as_handled()
+		open_inventory()
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and _menu.is_empty():
 		get_viewport().set_input_as_handled()
 		open_codex()
@@ -412,6 +450,9 @@ func _open_menu() -> void:
 		_save()
 		status.text = "Jogo salvo no slot %d." % SaveManager.current_slot)
 	box.add_child(save)
+	var inventory := UiTheme.button("Inventário")
+	inventory.pressed.connect(open_inventory)
+	box.add_child(inventory)
 	var codex := UiTheme.button("Códex")
 	codex.pressed.connect(open_codex)
 	box.add_child(codex)

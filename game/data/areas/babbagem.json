@@ -1056,14 +1056,23 @@
    "id": "crates",
    "sprite": "res://assets/sprites/objects/crates.png",
    "feet": [
-    688,
-    252
+    662,
+    292
    ],
    "height": 42,
    "base": [
     46,
     16
-   ]
+   ],
+   "loot": {
+    "items": [
+     {
+      "id": "clean_data",
+      "qty": 1
+     }
+    ],
+    "tokens": 5
+   }
   },
   {
    "id": "cart",
@@ -1076,7 +1085,15 @@
    "base": [
     70,
     16
-   ]
+   ],
+   "loot": {
+    "items": [
+     {
+      "id": "pocket_calculator",
+      "qty": 1
+     }
+    ]
+   }
   },
   {
    "id": "barrels",

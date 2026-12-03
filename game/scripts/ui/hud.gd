@@ -5,6 +5,7 @@ extends CanvasLayer
 
 signal menu_requested
 signal codex_requested
+signal inventory_requested
 
 const HP_COLOR := Color("c0392b")
 const CONTEXT_COLOR := Color("2f86d6")
@@ -16,6 +17,7 @@ var _context_text: Label
 var _root: Control
 var _tokens: Label
 var _codex_button: Button
+var _inventory_button: Button
 
 
 func _ready() -> void:
@@ -75,6 +77,16 @@ func _ready() -> void:
 	_codex_button.pressed.connect(func(): codex_requested.emit())
 	root.add_child(_codex_button)
 
+	_inventory_button = UiTheme.button("Inventário", "", 170)
+	_inventory_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_inventory_button.offset_left = -498
+	_inventory_button.offset_right = -328
+	_inventory_button.offset_top = 16
+	_inventory_button.offset_bottom = 68
+	_inventory_button.focus_mode = Control.FOCUS_NONE
+	_inventory_button.pressed.connect(func(): inventory_requested.emit())
+	root.add_child(_inventory_button)
+
 	refresh()
 
 
@@ -109,7 +121,7 @@ func _bar(fill_color: Color) -> Dictionary:
 
 func refresh() -> void:
 	var player: Dictionary = SaveManager.data.get("player", {})
-	var stats := CharacterData.derived_stats(player.get("attributes", {}))
+	var stats := ItemData.stats_for(player)
 	var hp := int(player.get("hp", stats.max_hp))
 	var context := int(player.get("context", stats.max_context))
 	_hp_bar.max_value = stats.max_hp

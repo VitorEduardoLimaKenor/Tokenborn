@@ -69,6 +69,7 @@ func load_game(slot: int) -> bool:
 	if loaded.is_empty():
 		return false
 	data = loaded
+	ItemData.ensure_kit(data["player"])  # saves made before items existed
 	current_slot = slot
 	_session_start_ms = Time.get_ticks_msec()
 	return true

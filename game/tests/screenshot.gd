@@ -38,6 +38,18 @@ func _ready() -> void:
 		screen.player.position = Vector2(float(xy[0]), float(xy[1])) * screen._scale
 		for i in 15:
 			await get_tree().process_frame
+	# --give=bread,compass gives items; --inventory opens the inventory; --select=item shows it.
+	if args.has("give"):
+		for id in str(args["give"]).split(","):
+			ItemData.add(SaveManager.data["player"], id)
+	if args.has("inventory") and screen.has_method("open_inventory"):
+		screen.open_inventory()
+		for i in 10:
+			await get_tree().process_frame
+		if args.has("select"):
+			screen._inventory._select_item(args["select"])
+		for i in 5:
+			await get_tree().process_frame
 	# --unlock=token,vies opens those Códex pages; --codex shows the Códex.
 	if args.has("unlock"):
 		for id in str(args["unlock"]).split(","):

@@ -24,10 +24,16 @@
     },
     "a4": {
       "speaker": "zusen",
-      "text": "Criaturas feitas de mensagens falsas. Prometem prêmios, pedem senhas. Nunca acredite em mensagem que pede pressa e segredo.",
+      "text": "Criaturas feitas de mensagens falsas. Prometem prêmios, pedem senhas. Nunca acredite em mensagem que pede pressa e segredo. Leve este Filtro Antispam, vai precisar dele.",
       "end": true,
       "set_flags": [
         "talked_zusen"
+      ],
+      "give_items": [
+        {
+          "id": "spam_filter",
+          "qty": 1
+        }
       ]
     },
     "again": {

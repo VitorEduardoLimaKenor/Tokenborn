@@ -80,14 +80,16 @@ static func derived_stats(attributes: Dictionary) -> Dictionary:
 
 
 static func new_player(player_name: String, appearance: Dictionary, attributes: Dictionary) -> Dictionary:
-	var stats := derived_stats(attributes)
-	return {
+	var player := {
 		"name": player_name,
 		"appearance": appearance.duplicate(),
 		"attributes": attributes.duplicate(),
 		"level": 1,
 		"xp": 0,
 		"tokens": 0,
-		"hp": stats["max_hp"],
-		"context": stats["max_context"],
 	}
+	ItemData.ensure_kit(player)  # starting weapon, cloak and bread
+	var stats := ItemData.stats_for(player)
+	player["hp"] = stats["max_hp"]
+	player["context"] = stats["max_context"]
+	return player

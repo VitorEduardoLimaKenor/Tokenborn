@@ -19,6 +19,7 @@ func _ready() -> void:
 	_test_formatting()
 	_test_dialogue_files()
 	_test_codex()
+	_test_items()
 	await _test_dialogue_flow()
 	await _test_player_stays_inside_babbagem()
 
@@ -223,3 +224,59 @@ func _test_codex() -> void:
 	SaveManager.save_game()
 	SaveManager.load_game(1)
 	check(CodexData.is_read("token") and not CodexData.is_read("dados"), "progresso do Códex fica salvo")
+
+
+func _test_items() -> void:
+	var slot_ids := ItemData.slots().map(func(x): return x["id"])
+	var attrs := ItemData.ATTRIBUTES
+	for it in ItemData.items():
+		check(ResourceLoader.exists(it.get("icon", "")), "ícone de %s existe" % it["id"])
+		check(not ItemData.rarity(it.get("rarity", "")).has("id") == false, "raridade de %s é válida" % it["id"])
+		if it["type"] == "equipment":
+			check(it.get("slot") in slot_ids, "%s tem espaço válido" % it["id"])
+			for key in it.get("bonus", {}):
+				check(key in attrs, "bônus '%s' de %s é um atributo" % [key, it["id"]])
+		check(it.get("real_life", "") != "", "%s tem lição 'Na vida real'" % it["id"])
+	# Items given in dialogues and found in objects exist.
+	var dir := DirAccess.open(DialogueData.DIALOGUES_DIR)
+	for file in dir.get_files():
+		if file.ends_with(".json"):
+			for node in DialogueData.load_dialogue(file.get_basename()).get("nodes", {}).values():
+				for g in node.get("give_items", []):
+					check(not ItemData.item(g["id"]).is_empty(), "item %s dado em %s existe" % [g["id"], file])
+	for obj in DialogueData._read_json("res://data/areas/babbagem.json").get("objects", []):
+		for g in obj.get("loot", {}).get("items", []):
+			check(not ItemData.item(g["id"]).is_empty(), "item %s em %s existe" % [g["id"], obj["id"]])
+
+	# Starting kit follows the chosen weapon.
+	var attrs0 := CharacterData.base_attributes()
+	var staff := CharacterData.new_player("A", {"cloak": "night", "light": "cyan", "weapon": "staff"}, attrs0)
+	check(ItemData.equipped(staff, "core") == "data_staff" and ItemData.equipped(staff, "layer") == "token_cloak", "kit inicial com cajado e manto")
+	check(ItemData.count(staff, "bread") == 2, "kit inicial com 2 pães")
+	check(ItemData.bonus_of(staff, "context") == 2, "cajado dá +2 Contexto")
+	check(int(staff["context"]) == ItemData.stats_for(staff).max_context, "começa com Contexto cheio, contando o equipamento")
+
+	# Equip swaps; unequip returns to the bag; bonuses follow.
+	var p := CharacterData.new_player("B", {"cloak": "night", "light": "cyan", "weapon": "blade"}, attrs0)
+	ItemData.add(p, "pocket_calculator")
+	ItemData.add(p, "punched_cards")
+	check(ItemData.equip(p, "punched_cards") and ItemData.equipped(p, "module") == "punched_cards", "equipar coloca no espaço")
+	check(ItemData.equip(p, "pocket_calculator") and ItemData.count(p, "punched_cards") == 1, "trocar devolve o anterior ao inventário")
+	check(ItemData.bonus_of(p, "precision") == 4, "lâmina +2 e Pascalina +2 de Precisão")
+	check(ItemData.unequip(p, "module") and ItemData.count(p, "pocket_calculator") == 1, "desequipar devolve ao inventário")
+	check(not ItemData.equip(p, "bread"), "pão não é equipamento")
+
+	# Consumables.
+	check(not ItemData.use(p, "bread"), "com Vida cheia o pão não é gasto")
+	p["hp"] = 10
+	check(ItemData.use(p, "bread") and int(p["hp"]) == 45 and ItemData.count(p, "bread") == 1, "pão recupera 35 de Vida")
+
+	# Old saves get the kit; looting gives items once.
+	SaveManager.new_game(1, _sample_player("Ada"))
+	SaveManager.data["player"].erase("inventory")
+	SaveManager.data["player"].erase("equipment")
+	SaveManager.save_game()
+	SaveManager.load_game(1)
+	check(ItemData.equipped(SaveManager.data["player"], "layer") == "token_cloak", "save antigo recebe o kit")
+	var text := ItemData.give([{"id": "bread", "qty": 2}])
+	check(text == "Pão de Pascoal ×2" and ItemData.count(SaveManager.data["player"], "bread") == 4, "presentes vão para o inventário")

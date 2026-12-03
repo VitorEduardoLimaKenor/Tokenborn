@@ -73,10 +73,18 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - **Nível** sobe com Dados (XP) e dá pontos de atributo (Precisão, Generalização, Robustez, Contexto).
 - **Árvore de habilidades** em 3 ramos (nomes a definir): ataque, suporte/cura e controle.
 
-### 4. Equipamentos e inventário
-- Espaços: **Núcleo** (arma), **Camada** (armadura), **Filtro** (escudo/acessório), **Módulo** (amuleto).
-- Raridades: Comum, Incomum, Raro, Épico e Lendário.
-- Cada item tem uma **descrição educativa** curta (ex.: *Dataset Curado*: "Dados revisados por humanos").
+### 4. Equipamentos e inventário (implementado)
+- Espaços: **Núcleo** (arma), **Camada** (armadura), **Filtro** (proteção), **Módulo** (acessório).
+- Raridades com cor: Comum, Incomum, Raro, Épico e Lendário.
+- Equipamentos somam bônus nos atributos (e mudam Vida, Contexto e Acerto); consumíveis recuperam Vida/Contexto.
+- Cada item tem descrição e **"Na vida real"** (ex.: *Filtro Antispam*: filtros de spam são IAs treinadas com
+  mensagens marcadas como spam ou não).
+- Kit inicial: arma escolhida na criação (Lâmina de Luz ou Cajado de Dados), Manto de Token e 2 Pães de Pascoal.
+- Itens chegam por **presentes nos diálogos** (`give_items`) e por **objetos para vasculhar** no mapa
+  ("E · Vasculhar", `loot` no JSON da área, uma vez por save).
+- Tela do inventário: tecla **I**, botão **Inventário** ou menu de pausa. Lumen no centro com os 4 espaços,
+  atributos com bônus, grade de itens e detalhes com Equipar / Usar / Desequipar.
+- Conteúdo em `game/data/items.json`; ícones recortados das pinturas por `tools/make_item_icons.py`.
 
 ### 5. Forja (criação e melhoria)
 - Com a Almirante Hopperheim: melhorar e "depurar" equipamentos usando materiais.
