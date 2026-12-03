@@ -92,7 +92,7 @@ func save_game() -> bool:
 
 func delete_slot(slot: int) -> void:
 	if has_save(slot):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(slot_path(slot)))
+		DirAccess.remove_absolute(slot_path(slot))
 	if slot == current_slot:
 		current_slot = 0
 		data = {}

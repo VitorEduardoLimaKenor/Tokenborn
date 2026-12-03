@@ -39,7 +39,8 @@
     "again": {
       "speaker": "pascoal",
       "text": "Farinha boa, pão bom. Dado bom, IA boa! Volte sempre.",
-      "end": true
+      "end": true,
+      "repeat": true
     }
   },
   "id": "pascoal"

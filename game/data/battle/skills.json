@@ -55,7 +55,8 @@
     "icon": "res://assets/sprites/items/clean_data.png",
     "codex": "gigo",
     "desc": "Golpe que limpa: dano extra em inimigos de dados sujos e remove Dados Envenenados.",
-    "card": "res://assets/ui/cards/card_clean.png"
+    "card": "res://assets/ui/cards/card_clean.png",
+    "cuts_heads": true
   },
   "consult_archive": {
     "name": "Consultar o Acervo",
@@ -130,5 +131,40 @@
       6,
       9
     ]
+  },
+  "hydra_bite": {
+    "name": "Mordida de Spam",
+    "category": "enemy",
+    "power": [
+      5,
+      7
+    ],
+    "per_head": true
+  },
+  "spam_flood": {
+    "name": "Enxurrada de Boatos",
+    "category": "enemy",
+    "power": [
+      4,
+      6
+    ],
+    "apply": {
+      "status": "hallucination",
+      "turns": 2,
+      "chance": 0.6
+    }
+  },
+  "noise_breath": {
+    "name": "Bafo de Ruído",
+    "category": "enemy",
+    "power": [
+      4,
+      6
+    ],
+    "apply": {
+      "status": "poisoned",
+      "turns": 3,
+      "chance": 0.6
+    }
   }
 }

@@ -2,6 +2,15 @@
   "start": "a1",
   "start_if": [
     {
+      "all": [
+        "elisa_quest_started"
+      ],
+      "none": [
+        "elisa_asked_boolinho"
+      ],
+      "node": "elisa1"
+    },
+    {
       "flag": "talked_boolinho",
       "node": "again"
     }
@@ -47,7 +56,27 @@
     "again": {
       "speaker": "boolinho",
       "text": "Sim! Não! Sim! ...Tá bom, vou brincar ali.",
-      "end": true
+      "end": true,
+      "repeat": true
+    },
+    "elisa1": {
+      "speaker": "player",
+      "text": "Boolinho, o que você acha da Vovó Elisa?",
+      "next": "elisa2"
+    },
+    "elisa2": {
+      "speaker": "boolinho",
+      "text": "Ela é a melhor! Eu conto que estou triste e ela pergunta: \"Por que você está triste?\". Ela me entende de verdade!",
+      "next": "elisa3"
+    },
+    "elisa3": {
+      "speaker": "boolinho",
+      "text": "Sim! Ela entende tudo! ...Acho que sim.",
+      "end": true,
+      "set_flags": [
+        "elisa_asked_boolinho",
+        "talked_boolinho"
+      ]
     }
   },
   "id": "boolinho"

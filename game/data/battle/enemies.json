@@ -105,5 +105,52 @@
       "base": "res://assets/sprites/enemies/spamling.png",
       "style": "static"
     }
+  },
+  "spamhydra": {
+    "name": "Spamhydra",
+    "hp": 170,
+    "dodge": 5,
+    "accuracy": 88,
+    "xp": 120,
+    "tokens": [
+      25,
+      35
+    ],
+    "tags": [
+      "dirty_data"
+    ],
+    "sprite": "res://assets/sprites/enemies/spamhydra.png",
+    "height": 330,
+    "codex": "enemy_spamhydra",
+    "boss": true,
+    "heads": {
+      "start": 3,
+      "max": 7,
+      "regrow_heal": 15
+    },
+    "hydra_parts": {
+      "body": "res://assets/sprites/enemies/spamling.png",
+      "head": "res://assets/sprites/enemies/spamhydra_head.png"
+    },
+    "skills": [
+      {
+        "id": "hydra_bite",
+        "weight": 5
+      },
+      {
+        "id": "spam_flood",
+        "weight": 2
+      },
+      {
+        "id": "noise_breath",
+        "weight": 2
+      }
+    ],
+    "drops": [
+      {
+        "id": "blueprint",
+        "chance": 1.0
+      }
+    ]
   }
 }

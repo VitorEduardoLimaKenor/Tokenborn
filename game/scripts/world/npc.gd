@@ -25,6 +25,7 @@ var _t := 0.0
 var _faded := false
 var _hint: Label
 var _default_flip := false
+var _news: Label
 
 
 ## `data` is the NPC entry of the area JSON; `layers_dir` holds the cut-outs (npcs/<id>.png).
@@ -96,6 +97,17 @@ func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 	_hint.z_index = 20
 	add_child(_hint)
 
+	# "!" when there is something new to hear (quest, first talk...).
+	_news = UiTheme.label("!", "TitleLabel", 40)
+	_news.add_theme_color_override("font_color", Color("ffcf5a"))
+	_news.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_news.size = Vector2(60, 50)
+	_news.position = Vector2(-30, _name_tag.position.y - 30)
+	_news.z_index = 20
+	_news.visible = false
+	add_child(_news)
+	refresh_news()
+
 	_default_flip = _sprite.flip_h
 	_phase = randf() * TAU
 
@@ -118,6 +130,8 @@ func _process(delta: float) -> void:
 	var breath := sin(_t * 1.7 + _phase)
 	_pivot.scale = Vector2(1.0 - breath * 0.006, 1.0 + breath * 0.014)
 	_pivot.skew = sin(_t * 0.9 + _phase) * 0.015
+	if _news.visible:
+		_news.position.y = -body_size().y - 64 + sin(_t * 3.0) * 4.0
 
 
 func set_player_distance(distance: float) -> void:
@@ -142,12 +156,20 @@ func body_size() -> Vector2:
 	return Vector2(_sprite.texture.get_width() * _sprite.scale.x, -_sprite.position.y)
 
 
+func refresh_news() -> void:
+	_news.visible = can_talk() and DialogueData.has_news(dialogue_id, SaveManager.has_flag)
+
+
 func can_talk() -> bool:
 	return dialogue_id != ""
 
 
 func set_interact_hint(on: bool) -> void:
 	_hint.visible = on
+	if on:
+		_news.visible = false
+	else:
+		refresh_news()
 
 
 ## Turn toward a point while talking (the art faces left); `null` restores the pose.

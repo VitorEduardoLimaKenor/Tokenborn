@@ -37,3 +37,5 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Códex com 26 páginas (conceitos, personagens, lugares), desbloqueadas por termos dos diálogos, conversas e áreas | Fixar o conteúdo educativo e ensinar história da computação | ✅ Aprovada |
 | 2026-12-03 | Inventário com 4 espaços (Núcleo, Camada, Filtro, Módulo), 5 raridades, consumíveis; ícones recortados das pinturas | Manter o estilo pintado sem depender de nova geração de imagens | ✅ Aprovada |
 | 2026-12-03 | Batalha lateral por turnos: Ataques/Habilidades/Itens, Contexto como "mana", efeitos educativos (Viés, Alucinação, Dados Envenenados) com explicação na primeira vez | Mesmo tipo de batalha da referência, com conteúdo didático | ✅ Aprovada |
+| 2026-12-03 | Protótipo do Ato 1: missão "A Primeira Voz" (efeito ELIZA), chefe Spamhydra (cabeças que só a Limpeza de Dados queima) e tela de fim de ato com resumo | Fechar um ciclo jogável para a entrega | ✅ Aprovada |
+| 2026-12-03 | Versão Web publicada no GitHub Pages (branch gh-pages), sem threads (não exige cabeçalhos especiais) | Link direto para o professor, sem instalar nada | ✅ Aprovada |

@@ -1,0 +1,44 @@
+{
+  "quests": [
+    {
+      "id": "main_act1",
+      "name": "O Último Token",
+      "type": "main",
+      "start_flag": "",
+      "steps": [
+        {
+          "text": "Fale com a Arquimaga Adelace, perto do farol da praça",
+          "done_flag": "met_adelace"
+        },
+        {
+          "text": "Derrote o Spamling que bloqueia a saída sudoeste",
+          "done_flag": "defeated_gate_spamling"
+        },
+        {
+          "text": "Siga rumo ao Rio Booleano e enfrente a Spamhydra na Grota GIGO",
+          "done_flag": "defeated_spamhydra"
+        }
+      ]
+    },
+    {
+      "id": "side_elisa",
+      "name": "A Primeira Voz",
+      "type": "side",
+      "start_flag": "elisa_quest_started",
+      "steps": [
+        {
+          "text": "Pergunte ao Boolinho o que ele acha da Vovó Elisa",
+          "done_flag": "elisa_asked_boolinho"
+        },
+        {
+          "text": "Pergunte à Hedra Lamar o que ela descobriu sobre a Vovó Elisa",
+          "done_flag": "elisa_asked_hedra"
+        },
+        {
+          "text": "Volte à Vovó Elisa e conte o que descobriu",
+          "done_flag": "elisa_quest_done"
+        }
+      ]
+    }
+  ]
+}

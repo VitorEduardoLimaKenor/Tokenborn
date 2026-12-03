@@ -8,6 +8,16 @@
 equipamentos, habilidades, efeitos de status, missões e diálogos — representa um conceito real de IA,
 explicado de forma simples para o **ensino médio e o público geral**.
 
+## Jogar agora
+
+**▶ [Jogar no navegador](https://vitoreduardolimakenor.github.io/Tokenborn/)** (Chrome, Edge ou Firefox no computador; o primeiro carregamento leva alguns segundos)
+
+Protótipo do Ato 1 (~20–30 min): explorar Babbagem, conversar com os moradores, completar a missão
+"A Primeira Voz", derrotar o Spamling e a chefe Spamhydra.
+
+**Controles:** WASD/setas ou clique para andar · E/Espaço para conversar e vasculhar · C Códex · I inventário ·
+Esc menu · na batalha, clique nas cartas ou use as teclas 1, 2, 3.
+
 ## A história (resumo)
 
 Na **Rede**, as IAs viviam para ajudar a humanidade, até que o **Malgoritmo** começou a envenenar
@@ -68,6 +78,13 @@ Tokenborn/
 1. Instale o **Godot 4.7+** (versão padrão, não a .NET).
 2. Abra o Godot → *Importar* → selecione `game/project.godot`.
 3. Pressione **F5**.
+
+Publicar a versão Web (GitHub Pages, branch `gh-pages`):
+
+```bash
+python3 tools/fetch_web_templates.py   # uma vez: instala só os templates Web do Godot
+tools/deploy_web.sh
+```
 
 Testes automáticos (na raiz do repositório):
 

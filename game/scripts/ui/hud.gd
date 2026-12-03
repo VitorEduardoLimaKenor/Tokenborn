@@ -18,6 +18,7 @@ var _root: Control
 var _tokens: Label
 var _codex_button: Button
 var _inventory_button: Button
+var _quest_box: VBoxContainer
 
 
 func _ready() -> void:
@@ -55,6 +56,16 @@ func _ready() -> void:
 	box.add_child(ctx.root)
 	_tokens = UiTheme.label("", "AccentLabel", 16)
 	box.add_child(_tokens)
+
+	# Quest tracker under the status panel.
+	var quests := PanelContainer.new()
+	quests.position = Vector2(16, 186)
+	quests.custom_minimum_size = Vector2(330, 0)
+	quests.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(quests)
+	_quest_box = VBoxContainer.new()
+	_quest_box.add_theme_constant_override("separation", 2)
+	quests.add_child(_quest_box)
 
 	# Top-right: menu.
 	var menu := UiTheme.button("Menu", "", 140)
@@ -131,9 +142,31 @@ func refresh() -> void:
 	_context_bar.value = context
 	_context_text.text = "Contexto %d / %d" % [context, stats.max_context]
 	_tokens.text = "◆ %d tokens" % int(player.get("tokens", 0))
+	_refresh_quests()
 	var unread := CodexData.unread_count()
 	_codex_button.text = "Códex (%d)" % unread if unread > 0 else "Códex"
 	_codex_button.theme_type_variation = "PrimaryButton" if unread > 0 else ""
+
+
+func _refresh_quests() -> void:
+	for child in _quest_box.get_children():
+		child.queue_free()
+	_quest_box.add_child(UiTheme.label("Missões", "HeadingLabel", 18))
+	var shown := 0
+	for q in QuestData.quests():
+		var i := QuestData.step_index(q)
+		if i < 0:
+			continue
+		var done: bool = i >= q["steps"].size()
+		if done and q["type"] != "main":
+			continue
+		var title := UiTheme.label(("◆ " if q["type"] == "main" else "◇ ") + q["name"], "AccentLabel", 15)
+		_quest_box.add_child(title)
+		var step := UiTheme.wrapped_label("Concluída!" if done else q["steps"][i]["text"], "MutedLabel", 14)
+		step.custom_minimum_size = Vector2(300, 0)
+		_quest_box.add_child(step)
+		shown += 1
+	_quest_box.get_parent().visible = shown > 0
 
 
 ## Big area name that fades in and out, like entering a new region.

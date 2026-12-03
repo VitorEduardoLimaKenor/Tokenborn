@@ -39,7 +39,8 @@
     "again": {
       "speaker": "zusen",
       "text": "Mensagem com pressa e prêmio fácil? Desconfie. Boa patrulha.",
-      "end": true
+      "end": true,
+      "repeat": true
     }
   },
   "id": "zusen"

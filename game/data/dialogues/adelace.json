@@ -2,6 +2,29 @@
   "start": "intro",
   "start_if": [
     {
+      "all": [
+        "defeated_spamhydra"
+      ],
+      "none": [
+        "heard_after_boss"
+      ],
+      "node": "after_boss"
+    },
+    {
+      "all": [
+        "defeated_gate_spamling"
+      ],
+      "none": [
+        "heard_after_gate",
+        "defeated_spamhydra"
+      ],
+      "node": "after_gate"
+    },
+    {
+      "flag": "defeated_spamhydra",
+      "node": "again_end"
+    },
+    {
       "flag": "met_adelace",
       "node": "again"
     }
@@ -38,11 +61,13 @@
       "choices": [
         {
           "text": "Ela reconhece o gato normalmente.",
-          "next": "q1_wrong"
+          "next": "q1_wrong",
+          "correct": false
         },
         {
           "text": "Ela pode achar que não é um gato.",
-          "next": "q1_right"
+          "next": "q1_right",
+          "correct": true
         }
       ]
     },
@@ -79,7 +104,55 @@
     "again": {
       "speaker": "adelace",
       "text": "Lembre-se, {nome}: dados ruins geram IAs ruins. Fale com os moradores e depois siga para o Rio Booleano.",
-      "end": true
+      "end": true,
+      "repeat": true
+    },
+    "after_gate": {
+      "speaker": "adelace",
+      "text": "Você venceu o Spamling! O caminho para o Rio Booleano está livre, mas a fonte do problema está mais adiante.",
+      "next": "g2"
+    },
+    "g2": {
+      "speaker": "adelace",
+      "text": "Na *Grota GIGO* vive a *Spamhydra*. Ela se alimenta de dados sujos: cada cabeça cortada sem limpeza faz nascer outra.",
+      "next": "g3"
+    },
+    "g3": {
+      "speaker": "adelace",
+      "text": "Treinar mais com dados ruins não resolve. Primeiro limpe: use a *Limpeza de Dados*. Lembre-se, *lixo entra, lixo sai*.",
+      "next": "g4"
+    },
+    "g4": {
+      "speaker": "player",
+      "text": "Entendi. Primeiro limpar, depois lutar.",
+      "end": true,
+      "set_flags": [
+        "heard_after_gate"
+      ]
+    },
+    "after_boss": {
+      "speaker": "adelace",
+      "text": "Você conseguiu, {nome}! Sem a Spamhydra, o rio perto de Babbagem voltou a correr limpo.",
+      "next": "b2"
+    },
+    "b2": {
+      "speaker": "adelace",
+      "text": "Mas o *Malgoritmo* não vai parar. Dizem que ele mandou um general para a Floresta dos Rótulos, alguém que decora tudo e não aprende nada.",
+      "next": "b3"
+    },
+    "b3": {
+      "speaker": "adelace",
+      "text": "Descanse. Quando estiver pronta, ou pronto, a Ordem de Dartmoor vai precisar de você outra vez.",
+      "end": true,
+      "set_flags": [
+        "heard_after_boss"
+      ]
+    },
+    "again_end": {
+      "speaker": "adelace",
+      "text": "O Vale dos Dados Brutos está mais limpo graças a você. A Floresta dos Rótulos espera.",
+      "end": true,
+      "repeat": true
     }
   },
   "id": "adelace"

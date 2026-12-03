@@ -28,6 +28,7 @@ var _talk_target: Npc        # NPC clicked on: talk when the player gets there
 var _nearest: Node2D         # NPC or lootable object that would answer to E right now
 var _inventory: InventoryScreen
 var _dialogue: DialogueBox
+var _exits_armed := false
 var _codex: CodexScreen
 
 
@@ -221,9 +222,11 @@ func _build_exits() -> void:
 		shape.polygon = _to_world(exit["zone"])
 		zone.add_child(shape)
 		zone.body_entered.connect(func(body: Node2D):
-			if body == player:
+			if body == player and _exits_armed:
 				_use_exit(exit))
 		add_child(zone)
+	# Ignore exits for a moment after arriving (the player may appear inside one).
+	get_tree().create_timer(0.6).timeout.connect(func(): _exits_armed = true)
 
 
 func _build_encounters() -> void:
@@ -257,7 +260,17 @@ func _start_battle(encounter: Dictionary) -> void:
 
 func _use_exit(exit: Dictionary) -> void:
 	var target: String = exit.get("target", "")
+	var needed: String = exit.get("requires_flag", "")
+	if needed != "" and not SaveManager.has_flag(needed):
+		hud.toast(exit.get("blocked_text", "O caminho está bloqueado."))
+		return
 	if target != "" and Router.SCENES.has(target):
+		player.frozen = true
+		# Come back a few steps inside the area, not on the exit.
+		var dir := Vector2(exit["direction"][0], exit["direction"][1]).normalized()
+		var back := Vector2(exit["arrow"][0], exit["arrow"][1]) * _scale - dir * 110.0
+		if is_walkable(back):
+			player.position = back
 		_save()
 		Router.go(target)
 	else:
@@ -356,6 +369,7 @@ func start_dialogue(npc: Npc) -> void:
 		_nearest.set_interact_hint(false)
 		_nearest = null
 	hud.visible = false
+	var before := QuestData.snapshot()
 	_dialogue = DialogueBox.new()
 	add_child(_dialogue)
 	_dialogue.start(npc.dialogue_id, npc.character_id)
@@ -364,7 +378,16 @@ func start_dialogue(npc: Npc) -> void:
 		player.frozen = false
 		_dialogue = null
 		hud.visible = true
-		hud.refresh())
+		hud.refresh()
+		for n in npcs:
+			n.refresh_news()
+		_notify_quests(before))
+
+
+func _notify_quests(before: Dictionary) -> void:
+	var notes := QuestData.changes(before, QuestData.snapshot())
+	if not notes.is_empty():
+		hud.toast("◆ " + "  ·  ".join(notes))
 
 
 func search(obj: WorldObject) -> void:

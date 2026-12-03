@@ -2,6 +2,15 @@
   "start": "a1",
   "start_if": [
     {
+      "all": [
+        "elisa_quest_started"
+      ],
+      "none": [
+        "elisa_asked_hedra"
+      ],
+      "node": "elisa1"
+    },
+    {
       "flag": "talked_hedra",
       "node": "again"
     }
@@ -23,11 +32,13 @@
       "choices": [
         {
           "text": "Repasso para todo mundo, por precaução.",
-          "next": "wrong"
+          "next": "wrong",
+          "correct": false
         },
         {
           "text": "Confiro de onde ela veio.",
-          "next": "right"
+          "next": "right",
+          "correct": true
         }
       ]
     },
@@ -52,7 +63,27 @@
     "again": {
       "speaker": "hedra",
       "text": "Nenhum sinal novo confirmado. Na dúvida, não repasse!",
-      "end": true
+      "end": true,
+      "repeat": true
+    },
+    "elisa1": {
+      "speaker": "player",
+      "text": "Hedra, você sabe como a Vovó Elisa conversa com as pessoas?",
+      "next": "elisa2"
+    },
+    "elisa2": {
+      "speaker": "hedra",
+      "text": "Já analisei os sinais dela. Ela procura palavras-chave e devolve a sua frase como pergunta: troca \"eu\" por \"você\" e pronto.",
+      "next": "elisa3"
+    },
+    "elisa3": {
+      "speaker": "hedra",
+      "text": "Parece esperta, mas segue *regras simples*. Não guarda nada do que você contou ontem.",
+      "end": true,
+      "set_flags": [
+        "elisa_asked_hedra",
+        "talked_hedra"
+      ]
     }
   },
   "id": "hedra"

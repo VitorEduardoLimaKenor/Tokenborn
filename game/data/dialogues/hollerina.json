@@ -23,11 +23,13 @@
       "choices": [
         {
           "text": "Nada, a máquina descobre sozinha.",
-          "next": "wrong"
+          "next": "wrong",
+          "correct": false
         },
         {
           "text": "A máquina aprende errado.",
-          "next": "right"
+          "next": "right",
+          "correct": true
         }
       ]
     },
@@ -58,7 +60,8 @@
     "again": {
       "speaker": "hollerina",
       "text": "Cartão certo na pilha certa! Esse é o segredo.",
-      "end": true
+      "end": true,
+      "repeat": true
     }
   },
   "id": "hollerina"

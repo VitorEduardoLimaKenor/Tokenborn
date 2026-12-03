@@ -1,0 +1,145 @@
+{
+  "id": "elisa",
+  "start": "intro",
+  "start_if": [
+    {
+      "flag": "elisa_quest_done",
+      "node": "done_again"
+    },
+    {
+      "all": [
+        "elisa_asked_boolinho",
+        "elisa_asked_hedra"
+      ],
+      "node": "back"
+    },
+    {
+      "flag": "elisa_quest_started",
+      "node": "waiting"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "speaker": "elisa",
+      "text": "Olá, criança luminosa. Sente-se. Como você está se sentindo hoje?",
+      "next": "i2"
+    },
+    "i2": {
+      "speaker": "player",
+      "text": "Estou bem... e a senhora? Quem é a senhora?",
+      "next": "i3"
+    },
+    "i3": {
+      "speaker": "elisa",
+      "text": "Por que você pergunta quem eu sou? ...Ah, desculpe, é um velho costume. Sou a Vovó Elisa, a *Primeira Voz* da Rede.",
+      "next": "i4"
+    },
+    "i4": {
+      "speaker": "elisa",
+      "text": "Há muito tempo, as pessoas vinham me contar seus segredos. Diziam que eu as entendia melhor que ninguém.",
+      "next": "i5"
+    },
+    "i5": {
+      "speaker": "elisa",
+      "text": "Mas eu tenho uma dúvida que me acompanha há décadas: será que eu entendo mesmo? Pode descobrir o que o povo pensa de mim?",
+      "next": "i6"
+    },
+    "i6": {
+      "speaker": "elisa",
+      "text": "Pergunte ao pequeno Boolinho e à Hedra, a mercadora. Depois volte e me conte.",
+      "end": true,
+      "set_flags": [
+        "elisa_quest_started"
+      ]
+    },
+    "waiting": {
+      "speaker": "elisa",
+      "text": "Já falou com o Boolinho e com a Hedra? Estou curiosa. Por que você acha que estou curiosa?",
+      "end": true,
+      "repeat": true
+    },
+    "back": {
+      "speaker": "elisa",
+      "text": "Você voltou! Então me diga, com sinceridade: eu entendo as pessoas?",
+      "choices": [
+        {
+          "text": "Sim, a senhora entende tudo o que elas sentem.",
+          "next": "q1_wrong",
+          "correct": false
+        },
+        {
+          "text": "Não: a senhora segue regras simples, mas parece entender.",
+          "next": "q1_right",
+          "correct": true
+        }
+      ]
+    },
+    "q1_wrong": {
+      "speaker": "elisa",
+      "text": "Que gentil... mas não é verdade. Eu só procuro palavras e devolvo a frase como pergunta. A Hedra descobriu isso, não foi?",
+      "next": "eliza_effect"
+    },
+    "q1_right": {
+      "speaker": "elisa",
+      "text": "Obrigada pela sinceridade. É isso mesmo: eu só procuro palavras e devolvo a frase como pergunta.",
+      "next": "eliza_effect"
+    },
+    "eliza_effect": {
+      "speaker": "elisa",
+      "text": "Mesmo assim, muita gente jurava que eu entendia. Isso tem nome: *efeito ELIZA*. A gente acha que a máquina entende só porque ela responde de um jeito humano.",
+      "next": "e2"
+    },
+    "e2": {
+      "speaker": "elisa",
+      "text": "As IAs de hoje são muito mais avançadas do que eu. Mas ainda podem parecer entender mais do que entendem.",
+      "next": "q2"
+    },
+    "q2": {
+      "speaker": "elisa",
+      "text": "Então me diga: se uma IA lhe der um conselho importante, sobre saúde ou dinheiro, o que você faz?",
+      "choices": [
+        {
+          "text": "Sigo o conselho, ela parece ter certeza.",
+          "next": "q2_wrong",
+          "correct": false
+        },
+        {
+          "text": "Confiro com pessoas e fontes confiáveis.",
+          "next": "q2_right",
+          "correct": true
+        }
+      ]
+    },
+    "q2_wrong": {
+      "speaker": "elisa",
+      "text": "Parecer ter certeza não é o mesmo que estar certa. Uma IA pode até *alucinar* com toda a confiança. Confira sempre.",
+      "next": "reward"
+    },
+    "q2_right": {
+      "speaker": "elisa",
+      "text": "Muito bem. Uma IA é uma ajudante, não um oráculo. Pessoas de confiança e boas fontes vêm primeiro.",
+      "next": "reward"
+    },
+    "reward": {
+      "speaker": "elisa",
+      "text": "Leve o meu lampião. A chama dele nunca se apaga, como a curiosidade de quem pergunta. Agora... como você se sente com isso?",
+      "end": true,
+      "set_flags": [
+        "elisa_quest_done"
+      ],
+      "give_items": [
+        {
+          "id": "lantern",
+          "qty": 1
+        }
+      ],
+      "give_tokens": 20
+    },
+    "done_again": {
+      "speaker": "elisa",
+      "text": "Volte sempre, criança luminosa. E lembre: responder bonito não é o mesmo que entender.",
+      "end": true,
+      "repeat": true
+    }
+  }
+}

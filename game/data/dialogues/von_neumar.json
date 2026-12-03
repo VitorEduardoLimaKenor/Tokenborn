@@ -33,7 +33,8 @@
     "again": {
       "speaker": "von_neumar",
       "text": "A loja abre em breve. Guarde seus tokens!",
-      "end": true
+      "end": true,
+      "repeat": true
     }
   },
   "id": "von_neumar"

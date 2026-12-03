@@ -955,6 +955,19 @@
    "facing": "right",
    "character": "von_neumar",
    "dialogue": "von_neumar"
+  },
+  {
+   "id": "elisa",
+   "name": "Vovó Elisa",
+   "sprite": "res://assets/sprites/npcs/elisa.png",
+   "feet": [
+    452,
+    418
+   ],
+   "height": 56,
+   "facing": "right",
+   "character": "elisa",
+   "dialogue": "elisa"
   }
  ],
  "lights": [
@@ -1022,7 +1035,7 @@
   {
    "id": "southwest",
    "label": "Rumo ao Rio Booleano",
-   "target": "",
+   "target": "grota_gigo",
    "direction": [
     -0.3,
     1
@@ -1048,7 +1061,9 @@
      80,
      575
     ]
-   ]
+   ],
+   "requires_flag": "defeated_gate_spamling",
+   "blocked_text": "Um Spamling bloqueia o caminho para o Rio Booleano!"
   }
  ],
  "objects": [

@@ -16,5 +16,11 @@
     "short": "−6 Vida por turno",
     "codex": "envenenamento",
     "explain": "Ruído entrou nos seus dados de treino. *Dados envenenados* fazem você perder Vida a cada turno. Use *Limpeza de Dados* para remover."
+  },
+  "hydra_regrow": {
+    "name": "Cabeça nova",
+    "short": "Cortar sem limpar fez nascer outra cabeça",
+    "codex": "gigo",
+    "explain": "Você cortou uma cabeça da Spamhydra sem limpar os dados, e nasceram mais! Treinar mais com *dados sujos* não resolve: a IA só aprende melhor os erros. Use *Limpeza de Dados* para queimar as cabeças."
   }
 }

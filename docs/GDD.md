@@ -98,10 +98,25 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 ### 5. Forja (criação e melhoria)
 - Com a Almirante Hopperheim: melhorar e "depurar" equipamentos usando materiais.
 
-### 6. Missões
-- **Principal:** conduz os atos.
-- **Secundárias:** cada uma reforça um conceito, com escolhas de diálogo que têm resposta certa ou errada
-  (errar não pune forte: gera uma explicação e uma recompensa menor).
+### 6. Missões (implementado)
+- Definidas em `game/data/quests.json` e movidas pelos mesmos marcadores (flags) dos diálogos e batalhas:
+  a missão começa com `start_flag` e cada passo termina com seu `done_flag`.
+- Painel "Missões" no mapa (principal ◆ e secundárias ◇), avisos de missão nova/concluída e **"!"** sobre quem
+  tem algo novo a dizer (nós de diálogo comuns marcados com `repeat` não contam).
+- Escolhas educativas têm `correct`; a primeira resposta de cada pergunta é registrada (acertos aparecem no fim do ato).
+- **Principal "O Último Token":** falar com a Adelace → derrotar o Spamling da saída sudoeste → enfrentar a
+  Spamhydra na Grota GIGO.
+- **Secundária "A Primeira Voz" (Vovó Elisa):** perguntar ao Boolinho e à Hedra o que pensam dela e voltar.
+  Ensina o **efeito ELIZA** (achar que a máquina entende porque responde como gente) e a conferir conselhos de
+  IA com pessoas e fontes confiáveis. Recompensa: Lampião da Primeira Voz e 20 tokens.
+
+### 6.1 Chefe e fim do Ato 1 (implementado)
+- Saída sudoeste (depois do Spamling) → tela de viagem no mapa-múndi até a **Grota GIGO**.
+- **Spamhydra:** começa com 3 cabeças. Atacar sem limpar faz nascer outra cabeça (até 7) e cura a chefe;
+  cada cabeça é uma mordida a mais. **Limpeza de Dados** queima cabeças. Lição: treinar mais com dados sujos
+  não resolve, é preciso limpar os dados (lixo entra, lixo sai). Simulação (`tests/balance_sim.tscn`): quem limpa
+  vence ~100%; quem só ataca vence 15–45%.
+- Vitória → tela **Fim do Ato 1**: história, conceitos aprendidos, nível, tempo, Códex, acertos e missões.
 
 ### 7. Códex (implementado)
 - Enciclopédia em `game/data/codex.json`, em 3 categorias: **Conceitos de IA**, **Personagens** e **Lugares**.

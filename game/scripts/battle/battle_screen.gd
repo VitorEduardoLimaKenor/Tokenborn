@@ -5,7 +5,8 @@ extends Control
 ##
 ## Areas start a battle by filling `pending` and going to the "battle" scene:
 ##   BattleScreen.pending = {"enemies": ["spamling"], "return_area": "babbagem",
-##                           "flag": "defeated_gate_spamling", "background": "res://..."}
+##                           "flag": "defeated_gate_spamling", "background": "res://...",
+##                           "win_scene": "act1_end" (optional), "tint": "c7d1e6" (optional)}
 
 const DEFAULT_BG := "res://assets/backgrounds/battle/babbagem.jpg"
 const STATIC_SHADER := preload("res://assets/shaders/enemy_static.gdshader")
@@ -85,7 +86,7 @@ func _build_scene() -> void:
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.size = Vector2(1280, BG_HEIGHT)
-	bg.modulate = Color(0.78, 0.82, 0.9)
+	bg.modulate = Color(cfg.get("tint", "c7d1e6"))
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 
@@ -110,6 +111,8 @@ func _build_scene() -> void:
 		node.gui_input.connect(_on_enemy_input.bind(i))
 		add_child(node)
 		_enemy_nodes.append(node)
+		if battle.enemies[i].has("heads"):
+			_set_heads(i, battle.enemies[i]["heads"], false)
 		var tw := node.create_tween().set_loops()
 		tw.tween_property(node, "position:y", node.position.y - 6, 1.1 + i * 0.2).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(node, "position:y", node.position.y, 1.1 + i * 0.2).set_trans(Tween.TRANS_SINE)
@@ -135,6 +138,8 @@ func _shadow(feet: Vector2, radius: float) -> Control:
 
 ## Enemy art, or a provisional look made from another enemy while the art is missing.
 func _enemy_visual(info: Dictionary, height: float) -> Control:
+	if info.has("heads"):
+		return _hydra_visual(info, height)
 	var path: String = info.get("sprite", "")
 	var placeholder: Dictionary = info.get("placeholder", {})
 	var style := ""
@@ -160,6 +165,75 @@ func _enemy_visual(info: Dictionary, height: float) -> Control:
 		main.material = mat
 	holder.add_child(main)
 	return holder
+
+
+## The Spamhydra: a big body with one head per "head" of the enemy, rebuilt when they change.
+func _hydra_visual(info: Dictionary, height: float) -> Control:
+	var tex: Texture2D = load(info["hydra_parts"]["body"])
+	var w := height * 1.05
+	var holder := Control.new()
+	holder.size = Vector2(w, height)
+	var body := _texture_rect(tex, Vector2(w, height * 0.72))
+	body.position = Vector2(0, height * 0.28)
+	body.modulate = Color(0.78, 0.72, 0.8)
+	holder.add_child(body)
+	# Necks are drawn behind the body and heads, from the shoulders to each head.
+	var necks := Control.new()
+	necks.name = "Necks"
+	necks.size = holder.size
+	necks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	necks.draw.connect(func():
+		var base := Vector2(holder.size.x * 0.5, holder.size.y * 0.45)
+		for p in necks.get_meta("points", []):
+			necks.draw_line(base, p, Color(0.17, 0.12, 0.16), 26.0, true)
+			necks.draw_line(base, p, Color(1.0, 0.24, 0.55, 0.55), 8.0, true))
+	holder.add_child(necks)
+	holder.move_child(necks, 0)
+	var heads := Control.new()
+	heads.name = "Heads"
+	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(heads)
+	var head_path: String = info["hydra_parts"].get("head", "")
+	holder.set_meta("head_texture", load(head_path) if ResourceLoader.exists(head_path) else _head_texture(tex))
+	return holder
+
+
+func _head_texture(tex: Texture2D) -> AtlasTexture:
+	var head := AtlasTexture.new()
+	head.atlas = tex
+	head.region = Rect2(tex.get_width() * 0.22, 0, tex.get_width() * 0.56, tex.get_height() * 0.42)
+	return head
+
+
+func _set_heads(index: int, count: int, animate := true) -> void:
+	var holder := _enemy_nodes[index]
+	var heads: Control = holder.get_node("Heads")
+	var head_tex: Texture2D = holder.get_meta("head_texture")
+	var old := heads.get_child_count()
+	for child in heads.get_children():
+		child.queue_free()
+	var w := holder.size.x
+	var hs := Vector2(w * 0.36, w * 0.36 * head_tex.get_height() / head_tex.get_width())
+	var points: Array[Vector2] = []
+	for k in count:
+		var t := 0.5 if count == 1 else float(k) / (count - 1)
+		var angle := deg_to_rad(lerpf(-160.0, -20.0, t))
+		var center := Vector2(w * 0.5, holder.size.y * 0.42) + Vector2(cos(angle), sin(angle)) * Vector2(w * 0.46, holder.size.y * 0.3)
+		var head := _texture_rect(head_tex, hs)
+		head.pivot_offset = hs / 2.0
+		head.position = center - hs / 2.0
+		head.rotation = (t - 0.5) * 0.5
+		heads.add_child(head)
+		points.append(center + Vector2(0, hs.y * 0.3))
+		if animate and k >= old:
+			head.scale = Vector2.ZERO
+			head.create_tween().tween_property(head, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK)
+	var necks: Control = holder.get_node("Necks")
+	necks.set_meta("points", points)
+	necks.queue_redraw()
+	var label: Label = holder.get_meta("heads_label") if holder.has_meta("heads_label") else null
+	if label:
+		label.text = "Cabeças: %d" % count
 
 
 func _texture_rect(tex: Texture2D, size: Vector2) -> TextureRect:
@@ -264,6 +338,11 @@ func _build_hud() -> void:
 		ev.add_child(b.root)
 		_enemy_bars.append(b.bar)
 		b.bar.set_meta("text", b.text)
+		if e.has("heads"):
+			var hl := UiTheme.label("Cabeças: %d" % e["heads"], "", 15)
+			hl.add_theme_color_override("font_color", Color("ff9cc4"))
+			ev.add_child(hl)
+			_enemy_nodes[_enemy_bars.size() - 1].set_meta("heads_label", hl)
 
 	_turn_label = UiTheme.label("", "HeadingLabel", 22)
 	_turn_label.position = Vector2(0, 18)
@@ -508,11 +587,20 @@ func _play(events: Array[Dictionary]) -> void:
 				_log.text = e.get("text", "Errou!")
 				await _wait(0.45)
 			"heal":
-				_float_number(PLAYER_FEET + Vector2(0, -PLAYER_HEIGHT * 0.7), "+%d" % e["amount"], Color("6be38a"))
+				var heal_pos: Vector2 = PLAYER_FEET + Vector2(0, -PLAYER_HEIGHT * 0.7)
+				if str(e["target"]) != "player":
+					var hnode := _enemy_nodes[e["target"]]
+					heal_pos = hnode.get_meta("home") + Vector2(hnode.size.x / 2.0, 30)
+				_float_number(heal_pos, "+%d" % e["amount"], Color("6be38a"))
 				_refresh_bars()
 				await _wait(0.4)
-			"status":
+			"heads":
 				_log.text = e["text"]
+				_set_heads(e["target"], e["heads"])
+				await _wait(0.5)
+			"status":
+				if e.get("text", "") != "":
+					_log.text = e["text"]
 				_refresh_bars()
 				await _wait(0.3)
 				await _explain_status(e["status"])
@@ -633,7 +721,10 @@ func _finish() -> void:
 	for line in lines:
 		box.add_child(UiTheme.wrapped_label(line, "", 18))
 	var cont := UiTheme.button("Continuar", "PrimaryButton")
-	cont.pressed.connect(func(): Router.go(str(cfg.get("return_area", "babbagem"))))
+	var next_scene := str(cfg.get("win_scene", "")) if battle.won() else ""
+	if next_scene == "":
+		next_scene = str(cfg.get("return_area", "babbagem"))
+	cont.pressed.connect(func(): Router.go(next_scene))
 	box.add_child(cont)
 	cont.grab_focus()
 

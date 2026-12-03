@@ -11,6 +11,8 @@ const DIM := Color(0.42, 0.44, 0.5)
 const LIT := Color(1, 1, 1)
 
 var _dialogue: Dictionary = {}
+var _dialogue_id := ""
+var _node_key := ""
 var _node: Dictionary = {}
 var _character_id := ""
 var _player_name := ""
@@ -29,6 +31,7 @@ var _codex_note: PanelContainer
 ## Opens the conversation `dialogue_id` with the character `character_id`.
 func start(dialogue_id: String, character_id: String) -> void:
 	_dialogue = DialogueData.load_dialogue(dialogue_id)
+	_dialogue_id = dialogue_id
 	_character_id = character_id
 	var player: Dictionary = SaveManager.data.get("player", {})
 	_player_name = str(player.get("name", "Lumen"))
@@ -121,6 +124,7 @@ func _build(appearance: Dictionary) -> void:
 
 
 func _show(key: String) -> void:
+	_node_key = key
 	_node = _dialogue.get("nodes", {}).get(key, {})
 	if _node.is_empty():
 		_close()
@@ -199,9 +203,15 @@ func _finish_typing() -> void:
 		var b := UiTheme.button("%d.  %s" % [i + 1, choices[i]["text"]], "ChipButton")
 		b.custom_minimum_size = Vector2(0, 40)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.pressed.connect(_show.bind(choices[i]["next"]))
+		b.pressed.connect(_choose.bind(choices[i]))
 		_choices.add_child(b)
 	_choices.get_child(0).grab_focus()
+
+
+func _choose(choice: Dictionary) -> void:
+	if choice.has("correct"):
+		QuestData.record_answer("%s/%s" % [_dialogue_id, _node_key], bool(choice["correct"]))
+	_show(choice["next"])
 
 
 func _advance() -> void:

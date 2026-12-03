@@ -63,7 +63,8 @@
         "lixo entra, lixo sai",
         "lixo entra",
         "lixo sai",
-        "limpeza de dados"
+        "limpeza de dados",
+        "grota gigo"
       ]
     },
     {
@@ -122,6 +123,18 @@
       ]
     },
     {
+      "id": "efeito_eliza",
+      "category": "concepts",
+      "title": "Efeito ELIZA",
+      "terms": [
+        "efeito eliza",
+        "regras simples",
+        "primeira voz"
+      ],
+      "body": "O *efeito ELIZA* é a tendência de achar que uma máquina entende o que dizemos só porque ela responde de um jeito parecido com o de uma pessoa.",
+      "real_life": "ELIZA (1966) só trocava palavras e devolvia perguntas, mas muitas pessoas confiavam segredos a ela. Hoje, IAs muito mais avançadas também podem parecer entender mais do que entendem: por isso, confira conselhos importantes com pessoas e fontes confiáveis."
+    },
+    {
       "id": "malgoritmo",
       "category": "concepts",
       "title": "O Malgoritmo",
@@ -150,7 +163,8 @@
       "real_life": "IAs de conversa já inventaram livros, leis e citações que nunca existiram. Por isso é importante conferir o que elas dizem.",
       "terms": [
         "alucinação",
-        "alucinações"
+        "alucinações",
+        "alucinar"
       ]
     },
     {
@@ -305,7 +319,10 @@
       "title": "Spamling",
       "sprite": "res://assets/sprites/enemies/spamling.png",
       "body": "Criatura feita de mensagens falsas. Seu ataque *Mensagem Falsa* faz quem acredita começar a *alucinar*.",
-      "real_life": "Spam é mensagem em massa, não pedida. Muitas tentam enganar com prêmios falsos ou pedidos urgentes. Filtros de spam são IAs que aprenderam a reconhecê-las."
+      "real_life": "Spam é mensagem em massa, não pedida. Muitas tentam enganar com prêmios falsos ou pedidos urgentes. Filtros de spam são IAs que aprenderam a reconhecê-las.",
+      "terms": [
+        "spamling"
+      ]
     },
     {
       "id": "enemy_duplicata",
@@ -322,6 +339,25 @@
       "sprite": "res://assets/sprites/enemies/ruido.png",
       "body": "Um espectro de estática que se esquiva com facilidade. Seu *Toque de Estática* deixa *dados envenenados*.",
       "real_life": "Ruído são dados bagunçados ou errados: fotos borradas, rótulos trocados, textos cheios de erros. Um pouco de ruído é normal; demais atrapalha o aprendizado."
+    },
+    {
+      "id": "place_grota_gigo",
+      "category": "places",
+      "title": "Grota GIGO",
+      "body": "Uma grota escura na beira do Rio Booleano, onde os dados sujos se acumulam. Ali vive a Spamhydra.",
+      "real_life": "",
+      "inspired_by": "A expressão \"Garbage In, Garbage Out\" (lixo entra, lixo sai), usada na computação desde os anos 1950: se a entrada é ruim, a saída também será."
+    },
+    {
+      "id": "enemy_spamhydra",
+      "category": "enemies",
+      "title": "Spamhydra",
+      "sprite": "res://assets/sprites/enemies/spamhydra.png",
+      "body": "Chefe do Vale dos Dados Brutos. Feita de spam e dados sujos: cada cabeça cortada sem limpeza faz nascer outra, e cada cabeça é um ataque a mais. Só a *Limpeza de Dados* queima as cabeças de vez.",
+      "real_life": "Treinar uma IA por mais tempo com dados ruins não resolve o problema: ela só aprende melhor os erros. Antes de treinar, é preciso limpar os dados: remover duplicatas, spam e rótulos errados.",
+      "terms": [
+        "spamhydra"
+      ]
     }
   ]
 }

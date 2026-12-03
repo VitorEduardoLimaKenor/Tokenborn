@@ -21,6 +21,8 @@ func _ready() -> void:
 	_test_codex()
 	_test_items()
 	_test_battle_rules()
+	_test_quests()
+	_test_hydra()
 	await _test_dialogue_flow()
 	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
@@ -391,3 +393,56 @@ func _test_battle_screen() -> void:
 		check(int(SaveManager.read_slot(1)["player"]["xp"]) > 0 or int(SaveManager.read_slot(1)["player"]["level"]) > 1, "vitória dá experiência e salva")
 	screen.queue_free()
 	await get_tree().process_frame
+
+
+func _test_quests() -> void:
+	SaveManager.new_game(1, _sample_player("Ada"))
+	var main := QuestData.quest("main_act1")
+	var side := QuestData.quest("side_elisa")
+	check(QuestData.step_index(main) == 0, "missão principal começa no passo 1 (falar com Adelace)")
+	check(QuestData.step_index(side) == -1, "missão da Elisa não começa sozinha")
+	var before := QuestData.snapshot()
+	SaveManager.set_flag("met_adelace")
+	SaveManager.set_flag("elisa_quest_started")
+	var notes := QuestData.changes(before, QuestData.snapshot())
+	check(notes.size() == 2 and notes.any(func(n): return n.begins_with("Nova missão")), "avisos de missão nova e de passo novo")
+	# Dialogue conditions: Boolinho has the quest line only while it is pending.
+	var boolinho := DialogueData.load_dialogue("boolinho")
+	check(DialogueData.start_node(boolinho, SaveManager.has_flag) == "elisa1", "Boolinho fala da Elisa durante a missão")
+	check(DialogueData.has_news("boolinho", SaveManager.has_flag), "Boolinho mostra ! durante a missão")
+	SaveManager.set_flag("elisa_asked_boolinho")
+	SaveManager.set_flag("talked_boolinho")
+	check(DialogueData.start_node(boolinho, SaveManager.has_flag) == "again", "depois Boolinho volta à fala normal")
+	check(not DialogueData.has_news("boolinho", SaveManager.has_flag), "sem novidade, sem !")
+	SaveManager.set_flag("elisa_asked_hedra")
+	check(DialogueData.start_node(DialogueData.load_dialogue("elisa"), SaveManager.has_flag) == "back", "Elisa espera as respostas")
+	SaveManager.set_flag("elisa_quest_done")
+	check(QuestData.is_complete(side), "missão da Elisa termina")
+	# Quiz: only the first answer counts.
+	QuestData.record_answer("elisa/back", false)
+	QuestData.record_answer("elisa/back", true)
+	QuestData.record_answer("elisa/q2", true)
+	check(QuestData.quiz_score() == Vector2i(1, 2), "acertos contam só a primeira resposta")
+	# Adelace after the gate.
+	SaveManager.set_flag("defeated_gate_spamling")
+	check(DialogueData.start_node(DialogueData.load_dialogue("adelace"), SaveManager.has_flag) == "after_gate", "Adelace avisa sobre a Spamhydra")
+
+
+func _test_hydra() -> void:
+	var p := CharacterData.new_player("Ada", {"cloak": "night", "light": "cyan", "weapon": "blade"}, CharacterData.base_attributes())
+	var b := Battle.new()
+	b.setup(p, ["spamhydra"], ["spamhydra"])
+	b.player["hit"] = 200
+	b.player["ctx"] = 100
+	check(b.enemies[0]["heads"] == 3, "Spamhydra começa com 3 cabeças")
+	b.enemies[0]["hp"] = 100
+	b.attack(0)
+	check(b.enemies[0]["heads"] == 4, "atacar sem limpar faz nascer uma cabeça")
+	b.use_skill("data_cleaning", 0)
+	check(b.enemies[0]["heads"] == 3, "Limpeza de Dados queima uma cabeça")
+	b.enemies[0]["heads"] = 1
+	b.use_skill("data_cleaning", 0)
+	check(b.enemies[0]["heads"] == 1, "sempre sobra pelo menos uma cabeça")
+	b.enemies[0]["heads"] = 7
+	b.attack(0)
+	check(b.enemies[0]["heads"] == 7, "no máximo 7 cabeças")

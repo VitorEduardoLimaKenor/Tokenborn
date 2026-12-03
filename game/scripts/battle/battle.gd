@@ -61,8 +61,13 @@ func setup(save_player: Dictionary, kinds: Array, seen_kinds: Array = []) -> voi
 	enemies.clear()
 	for kind in kinds:
 		var info := enemy_info(kind)
-		enemies.append({"kind": kind, "name": info.get("name", kind), "hp": int(info["hp"]), "max_hp": int(info["hp"]),
-			"dodge": int(info.get("dodge", 0)), "accuracy": int(info.get("accuracy", 85)), "statuses": {}})
+		var e := {"kind": kind, "name": info.get("name", kind), "hp": int(info["hp"]), "max_hp": int(info["hp"]),
+			"dodge": int(info.get("dodge", 0)), "accuracy": int(info.get("accuracy", 85)), "statuses": {}}
+		if info.has("heads"):  # Spamhydra: cutting without cleaning grows heads
+			e["heads"] = int(info["heads"]["start"])
+			e["max_heads"] = int(info["heads"]["max"])
+			e["regrow_heal"] = int(info["heads"].get("regrow_heal", 0))
+		enemies.append(e)
 		if not kind in seen_kinds and not kind in novel_kinds:
 			novel_kinds.append(kind)
 
@@ -180,6 +185,21 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 	events.append({"type": "damage", "target": target, "amount": dmg, "text": " · ".join(notes)})
 	if enemy["hp"] == 0:
 		events.append({"type": "defeated", "target": target, "text": "%s foi derrotado!" % enemy["name"]})
+	elif enemy.has("heads"):
+		if s.get("cuts_heads", false):
+			if enemy["heads"] > 1:
+				enemy["heads"] -= 1
+				events.append({"type": "heads", "target": target, "heads": enemy["heads"],
+					"text": "A Limpeza de Dados queimou uma cabeça!"})
+		elif enemy["heads"] < enemy["max_heads"]:
+			enemy["heads"] += 1
+			var healed := mini(int(enemy.get("regrow_heal", 0)), enemy["max_hp"] - enemy["hp"])
+			enemy["hp"] += healed
+			events.append({"type": "heads", "target": target, "heads": enemy["heads"],
+				"text": "Nasceu outra cabeça! Agora são %d." % enemy["heads"]})
+			if healed > 0:
+				events.append({"type": "heal", "target": target, "amount": healed})
+			events.append({"type": "status", "target": target, "status": "hydra_regrow", "text": ""})
 	return events
 
 
@@ -211,7 +231,8 @@ func _enemy_act(i: int) -> Array[Dictionary]:
 	var enemy: Dictionary = enemies[i]
 	var s := skill(_pick_skill(enemy["kind"]))
 	var events: Array[Dictionary] = [{"type": "log", "source": i, "text": "%s usou %s." % [enemy["name"], s.get("name", "?")]}]
-	for h in int(s.get("hits", 1)):
+	var hits := int(s.get("hits", 1)) * (int(enemy.get("heads", 1)) if s.get("per_head", false) else 1)
+	for h in hits:
 		if rng.randi_range(1, 100) > int(enemy["accuracy"]):
 			events.append({"type": "miss", "target": "player", "source": i, "text": "%s errou." % enemy["name"]})
 			continue
