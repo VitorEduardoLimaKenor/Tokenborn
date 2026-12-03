@@ -25,6 +25,12 @@
 2. **Exploração:** uma pintura grande por área, com colisões invisíveis; personagens são imagens separadas.
 3. **Personagens e inimigos:** gerados um a um, com fundo transparente, no estilo acima.
 
+## Interface
+- Molduras de **metal escuro escovado** com cantos chanfrados, linha gravada e rebites em losango.
+- A linha gravada **acende em ciano** no hover/seleção; ações perigosas (Apagar) acendem em **magenta**.
+- Texturas 9-slice em `game/assets/ui/`, geradas por `tools/generate_ui_frames.py` (rode de novo para ajustar cores).
+- Títulos e botões em **Cinzel**; textos em **Atkinson Hyperlegible** (alta legibilidade).
+
 ## Tamanhos
 | Elemento | Tamanho |
 |---|---|

@@ -33,17 +33,17 @@ func _ready() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.offset_left = 36
 	root.offset_right = -36
-	root.offset_top = 20
-	root.offset_bottom = -20
-	root.add_theme_constant_override("separation", 12)
+	root.offset_top = 12
+	root.offset_bottom = -12
+	root.add_theme_constant_override("separation", 8)
 	add_child(root)
 
-	root.add_child(UiTheme.label("Crie sua IA", "TitleLabel", 36))
+	root.add_child(UiTheme.label("Crie sua IA", "TitleLabel", 32))
 	root.add_child(UiTheme.label("Você é uma IA que acabou de nascer de um único token. Escolha sua aparência e como vai aprender.", "MutedLabel"))
 
 	var columns := HBoxContainer.new()
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_theme_constant_override("separation", 20)
+	columns.add_theme_constant_override("separation", 14)
 	root.add_child(columns)
 	columns.add_child(_build_appearance_panel())
 	columns.add_child(_build_preview())
@@ -61,9 +61,9 @@ func _ready() -> void:
 
 func _build_appearance_panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(390, 0)
+	panel.custom_minimum_size = Vector2(360, 0)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 5)
 	panel.add_child(box)
 	box.add_child(UiTheme.label("Aparência", "HeadingLabel"))
 
@@ -100,23 +100,23 @@ func _build_appearance_panel() -> PanelContainer:
 
 
 func _swatch(color: Color) -> Button:
+	# A colored gem set in a steel ring; the ring glows cyan when chosen.
 	var b := Button.new()
 	b.toggle_mode = true
-	b.custom_minimum_size = Vector2(44, 44)
+	b.custom_minimum_size = Vector2(46, 46)
 	for state in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = color if state != "focus" else Color(0, 0, 0, 0)
-		sb.set_corner_radius_all(22)
+		sb.set_corner_radius_all(23)
+		sb.set_border_width_all(4)
+		sb.border_color = Color("4d5d6a")
 		match state:
-			"normal":
-				sb.border_color = Color(1, 1, 1, 0.25)
-				sb.set_border_width_all(1)
 			"hover":
-				sb.border_color = UiTheme.INK
-				sb.set_border_width_all(2)
-			_:
+				sb.border_color = Color("8fa3b3")
+			"pressed", "hover_pressed", "focus":
 				sb.border_color = UiTheme.CYAN
-				sb.set_border_width_all(3)
+				sb.shadow_color = Color(UiTheme.CYAN, 0.45)
+				sb.shadow_size = 6
 		b.add_theme_stylebox_override(state, sb)
 	return b
 
@@ -154,13 +154,13 @@ func _build_preview() -> VBoxContainer:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 6)
 	_avatar = LumenAvatar.new()
-	_avatar.custom_minimum_size = Vector2(0, 400)
+	_avatar.custom_minimum_size = Vector2(0, 360)
 	_avatar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(_avatar)
 	_name_preview = UiTheme.label("", "TitleLabel", 30)
 	_name_preview.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_name_preview)
-	var random := UiTheme.button("Aparência aleatória", "", 0)
+	var random := UiTheme.button("Aleatória", "", 200)
 	random.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	random.pressed.connect(func():
 		_appearance = CharacterData.random_appearance()
@@ -173,9 +173,9 @@ func _build_preview() -> VBoxContainer:
 
 func _build_attributes_panel() -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(450, 0)
+	panel.custom_minimum_size = Vector2(420, 0)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 5)
 	panel.add_child(box)
 
 	var head := HBoxContainer.new()

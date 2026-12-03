@@ -7,10 +7,7 @@ const CYAN_DIM := Color("1f7f78")
 const MAGENTA := Color("ff3d8b")
 const INK := Color("e9eef2")
 const MUTED := Color("a7b5c2")
-const PANEL_BG := Color(0.035, 0.06, 0.085, 0.9)
 const PANEL_EDGE := Color("2b4152")
-const BUTTON_BG := Color("101a24")
-const BUTTON_HOVER := Color("16283a")
 
 var title_font: Font
 var body_font: Font
@@ -34,17 +31,32 @@ func _weighted(base: Font, weight: int) -> Font:
 	return font
 
 
-func _box(bg: Color, border: Color, border_width := 1, radius := 4, margin := 12.0) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = bg
-	sb.border_color = border
-	sb.set_border_width_all(border_width)
-	sb.set_corner_radius_all(radius)
-	sb.content_margin_left = margin
-	sb.content_margin_right = margin
-	sb.content_margin_top = margin * 0.6
-	sb.content_margin_bottom = margin * 0.6
+## 9-slice metal frame from assets/ui (see tools/generate_ui_frames.py).
+func _frame(file: String, edge: float, pad_x: float, pad_y: float, alpha := 1.0) -> StyleBoxTexture:
+	var sb := StyleBoxTexture.new()
+	sb.texture = load("res://assets/ui/%s.png" % file)
+	sb.texture_margin_left = edge
+	sb.texture_margin_right = edge
+	sb.texture_margin_top = edge
+	sb.texture_margin_bottom = edge
+	sb.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	sb.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	sb.content_margin_left = pad_x
+	sb.content_margin_right = pad_x
+	sb.content_margin_top = pad_y
+	sb.content_margin_bottom = pad_y
+	sb.modulate_color = Color(1, 1, 1, alpha)
 	return sb
+
+
+func _set_button_frames(t: Theme, type: String, normal: String, hover: String, pressed: String,
+		edge := 16.0, pad_x := 22.0, pad_y := 8.0) -> void:
+	t.set_stylebox("normal", type, _frame(normal, edge, pad_x, pad_y))
+	t.set_stylebox("hover", type, _frame(hover, edge, pad_x, pad_y))
+	t.set_stylebox("hover_pressed", type, _frame(pressed, edge, pad_x, pad_y))
+	t.set_stylebox("pressed", type, _frame(pressed, edge, pad_x, pad_y))
+	t.set_stylebox("focus", type, _frame(hover, edge, pad_x, pad_y))
+	t.set_stylebox("disabled", type, _frame("button_disabled", edge, pad_x, pad_y, 0.85))
 
 
 func _build_theme() -> Theme:
@@ -54,74 +66,67 @@ func _build_theme() -> Theme:
 
 	t.set_color("font_color", "Label", INK)
 
-	# Buttons: dark metal with a cyan edge on hover/focus.
+	# Buttons: dark brushed metal; the engraved line lights up cyan on hover/focus.
 	t.set_font("font", "Button", title_font)
 	t.set_font_size("font_size", "Button", 22)
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", CYAN)
 	t.set_color("font_focus_color", "Button", CYAN)
 	t.set_color("font_pressed_color", "Button", CYAN)
-	t.set_color("font_disabled_color", "Button", Color(MUTED, 0.5))
-	t.set_stylebox("normal", "Button", _box(BUTTON_BG, PANEL_EDGE, 1, 4, 18))
-	t.set_stylebox("hover", "Button", _box(BUTTON_HOVER, CYAN, 1, 4, 18))
-	t.set_stylebox("pressed", "Button", _box(BUTTON_HOVER, CYAN, 2, 4, 18))
-	t.set_stylebox("focus", "Button", _box(Color(0, 0, 0, 0), CYAN, 2, 4, 18))
-	t.set_stylebox("disabled", "Button", _box(Color(BUTTON_BG, 0.6), Color(PANEL_EDGE, 0.5), 1, 4, 18))
+	t.set_color("font_hover_pressed_color", "Button", CYAN)
+	t.set_color("font_disabled_color", "Button", Color(MUTED, 0.45))
+	t.set_color("font_outline_color", "Button", Color(0, 0, 0, 0.6))
+	t.set_constant("outline_size", "Button", 4)
+	_set_button_frames(t, "Button", "button", "button_hover", "button_pressed")
 
-	# Primary action (cyan fill) and dangerous action (magenta edge).
+	# Primary action: teal-tinted metal with a glowing line. Danger: magenta line on hover.
 	t.set_type_variation("PrimaryButton", "Button")
-	t.set_color("font_color", "PrimaryButton", Color("061114"))
-	t.set_color("font_hover_color", "PrimaryButton", Color("061114"))
-	t.set_color("font_focus_color", "PrimaryButton", Color("061114"))
-	t.set_color("font_pressed_color", "PrimaryButton", Color("061114"))
-	t.set_stylebox("normal", "PrimaryButton", _box(CYAN_DIM.lerp(CYAN, 0.75), CYAN, 1, 4, 18))
-	t.set_stylebox("hover", "PrimaryButton", _box(CYAN, Color.WHITE, 1, 4, 18))
-	t.set_stylebox("pressed", "PrimaryButton", _box(CYAN_DIM.lerp(CYAN, 0.5), Color.WHITE, 2, 4, 18))
+	t.set_color("font_color", "PrimaryButton", Color("dffcf8"))
+	t.set_color("font_hover_color", "PrimaryButton", Color.WHITE)
+	t.set_color("font_focus_color", "PrimaryButton", Color.WHITE)
+	_set_button_frames(t, "PrimaryButton", "button_primary", "button_primary_hover", "button_pressed")
 
 	t.set_type_variation("DangerButton", "Button")
 	t.set_color("font_hover_color", "DangerButton", MAGENTA)
 	t.set_color("font_focus_color", "DangerButton", MAGENTA)
 	t.set_color("font_pressed_color", "DangerButton", MAGENTA)
-	t.set_stylebox("hover", "DangerButton", _box(BUTTON_HOVER, MAGENTA, 1, 4, 18))
-	t.set_stylebox("pressed", "DangerButton", _box(BUTTON_HOVER, MAGENTA, 2, 4, 18))
-	t.set_stylebox("focus", "DangerButton", _box(Color(0, 0, 0, 0), MAGENTA, 2, 4, 18))
+	_set_button_frames(t, "DangerButton", "button", "button_danger_hover", "button_danger_hover")
 
 	# Small square buttons (attribute +/-).
 	t.set_type_variation("SmallButton", "Button")
 	t.set_font("font", "SmallButton", body_bold)
 	t.set_font_size("font_size", "SmallButton", 22)
-	t.set_stylebox("normal", "SmallButton", _box(BUTTON_BG, PANEL_EDGE, 1, 4, 10))
-	t.set_stylebox("hover", "SmallButton", _box(BUTTON_HOVER, CYAN, 1, 4, 10))
-	t.set_stylebox("pressed", "SmallButton", _box(BUTTON_HOVER, CYAN, 2, 4, 10))
-	t.set_stylebox("disabled", "SmallButton", _box(Color(BUTTON_BG, 0.5), Color(PANEL_EDGE, 0.4), 1, 4, 10))
+	_set_button_frames(t, "SmallButton", "chip", "chip_selected", "chip_selected", 10.0, 8.0, 4.0)
 
-	# Choice chips (appearance options): highlighted while selected.
+	# Choice chips (appearance options): engraved line glows while selected.
 	t.set_type_variation("ChipButton", "Button")
 	t.set_font("font", "ChipButton", body_font)
 	t.set_font_size("font_size", "ChipButton", 17)
-	t.set_stylebox("normal", "ChipButton", _box(BUTTON_BG, PANEL_EDGE, 1, 14, 12))
-	t.set_stylebox("hover", "ChipButton", _box(BUTTON_HOVER, CYAN, 1, 14, 12))
-	t.set_stylebox("pressed", "ChipButton", _box(Color("12343a"), CYAN, 2, 14, 12))
+	t.set_constant("outline_size", "ChipButton", 0)
+	_set_button_frames(t, "ChipButton", "chip", "chip_selected", "chip_selected", 10.0, 14.0, 6.0)
 
 	# Panels.
-	t.set_stylebox("panel", "PanelContainer", _box(PANEL_BG, PANEL_EDGE, 1, 6, 22))
+	t.set_stylebox("panel", "PanelContainer", _frame("panel", 30.0, 26.0, 22.0, 0.95))
 	t.set_type_variation("GlowPanel", "PanelContainer")
-	var glow := _box(PANEL_BG, CYAN, 1, 6, 22)
-	glow.shadow_color = Color(CYAN, 0.18)
-	glow.shadow_size = 14
-	t.set_stylebox("panel", "GlowPanel", glow)
+	t.set_stylebox("panel", "GlowPanel", _frame("panel_glow", 30.0, 26.0, 22.0, 0.97))
 
-	# Text input.
-	t.set_stylebox("normal", "LineEdit", _box(Color("0a131b"), PANEL_EDGE, 1, 4, 12))
-	t.set_stylebox("focus", "LineEdit", _box(Color(0, 0, 0, 0), CYAN, 2, 4, 12))
+	# Text input: inset plate.
+	t.set_stylebox("normal", "LineEdit", _frame("field", 12.0, 16.0, 8.0))
+	t.set_stylebox("focus", "LineEdit", _frame("field_focus", 12.0, 16.0, 8.0))
 	t.set_color("font_color", "LineEdit", INK)
 	t.set_color("caret_color", "LineEdit", CYAN)
 	t.set_font_size("font_size", "LineEdit", 22)
+
+	# Checkbox / slider accents.
+	t.set_color("font_color", "CheckButton", INK)
+	t.set_color("font_hover_color", "CheckButton", CYAN)
 
 	# Label variations.
 	t.set_type_variation("TitleLabel", "Label")
 	t.set_font("font", "TitleLabel", title_font)
 	t.set_font_size("font_size", "TitleLabel", 40)
+	t.set_color("font_outline_color", "TitleLabel", Color(0, 0, 0, 0.7))
+	t.set_constant("outline_size", "TitleLabel", 6)
 	t.set_type_variation("HeadingLabel", "Label")
 	t.set_font("font", "HeadingLabel", title_font)
 	t.set_font_size("font_size", "HeadingLabel", 24)
