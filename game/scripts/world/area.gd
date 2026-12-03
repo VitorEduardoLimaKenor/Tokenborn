@@ -1,9 +1,10 @@
 class_name Area
 extends Node2D
-## An explorable area built from data/areas/<area_id>.json: painted background,
-## walkable boundary, obstacles, the player, camera, HUD and pause menu.
+## An explorable area built from data/areas/<area_id>.json and the layers made by
+## tools/build_area_layers.py: painted ground, props cut from the painting (y-sorted, so the
+## player can walk behind them), NPC sprites, collisions, lights, the player, HUD and pause menu.
 ## Coordinates in the JSON are pixels of the painting; `scale` enlarges the painting in the world.
-## F3 shows the collision shapes (to adjust the JSON).
+## F3 shows collisions (pink), the walkable edge (cyan) and the props' depth lines (yellow).
 
 const AUTOSAVE_SECONDS := 60.0
 
@@ -12,8 +13,11 @@ const AUTOSAVE_SECONDS := 60.0
 var data: Dictionary = {}
 var player: Player
 var hud: Hud
+var npcs: Array[Npc] = []
 
 var _scale := 1.0
+var _layers_dir := ""
+var _entities: Node2D
 var _debug: Node2D
 var _menu_layer: CanvasLayer
 var _menu: Dictionary = {}
@@ -22,9 +26,19 @@ var _menu: Dictionary = {}
 func _ready() -> void:
 	data = _load_data()
 	_scale = float(data.get("scale", 1.0))
-	_build_background()
+	_layers_dir = data.get("layers_dir", "")
+	_build_ground()
+	_entities = Node2D.new()
+	_entities.y_sort_enabled = true  # props, NPCs and the player sorted by their feet
+	add_child(_entities)
+	_build_props()
+	_build_npcs()
 	_build_collisions()
 	_spawn_player()
+	var ambience := Ambience.new()
+	add_child(ambience)
+	ambience.setup(data.get("lights", []), _scale, world_size())
+
 	hud = Hud.new()
 	hud.menu_requested.connect(_open_menu)
 	add_child(hud)
@@ -57,9 +71,16 @@ func _to_world(points: Array) -> PackedVector2Array:
 	return result
 
 
-func _build_background() -> void:
+static func _top_left(points: Array) -> Vector2:
+	var tl := Vector2(INF, INF)
+	for p in points:
+		tl = Vector2(minf(tl.x, floorf(p[0])), minf(tl.y, floorf(p[1])))
+	return tl
+
+
+func _build_ground() -> void:
 	var bg := Sprite2D.new()
-	bg.texture = load(data.get("background", ""))
+	bg.texture = load(_layers_dir + "/ground.png")
 	bg.centered = false
 	bg.scale = Vector2.ONE * _scale
 	bg.z_index = -10
@@ -67,14 +88,46 @@ func _build_background() -> void:
 
 
 func world_size() -> Vector2:
-	var tex: Texture2D = load(data.get("background", ""))
+	var tex: Texture2D = load(_layers_dir + "/ground.png")
 	return tex.get_size() * _scale
+
+
+## Each prop is the same painted pixels cut out and drawn again on top, placed in the
+## y-sort at its "sort_y" (where it touches the ground): above it, the player is hidden behind it.
+func _build_props() -> void:
+	var front := Node2D.new()
+	front.z_index = 5  # "front" props always cover the player
+	add_child(front)
+	for prop in data.get("props", []):
+		var tl := _top_left(prop["polygon"])
+		var anchor := Node2D.new()
+		var sprite := Sprite2D.new()
+		sprite.texture = load("%s/props/%s.png" % [_layers_dir, prop["id"]])
+		sprite.centered = false
+		sprite.scale = Vector2.ONE * _scale
+		if prop.get("front", false):
+			anchor.position = tl * _scale
+			front.add_child(anchor)
+		else:
+			var sort_y := float(prop.get("sort_y", tl.y))
+			anchor.position = Vector2(tl.x, sort_y) * _scale
+			sprite.position = Vector2(0, tl.y - sort_y) * _scale
+			_entities.add_child(anchor)
+		anchor.add_child(sprite)
+
+
+func _build_npcs() -> void:
+	for entry in data.get("npcs", []):
+		var npc := Npc.new()
+		npc.setup(entry, _layers_dir, _scale)
+		_entities.add_child(npc)
+		npcs.append(npc)
 
 
 func _build_collisions() -> void:
 	_debug = Node2D.new()
 	_debug.visible = false
-	_debug.z_index = 50
+	_debug.z_index = 60
 	_debug.draw.connect(_draw_debug)
 	add_child(_debug)
 
@@ -103,21 +156,34 @@ func _draw_debug() -> void:
 		boundary.append(boundary[0])
 		_debug.draw_polyline(boundary, Color(0.2, 1, 0.9, 0.9), 3.0)
 	for obstacle in data.get("obstacles", []):
-		var poly := _to_world(obstacle)
-		_debug.draw_colored_polygon(poly, Color(1, 0.2, 0.5, 0.35))
-	for npc in data.get("npcs", []):
-		var p := Vector2(npc["pos"][0], npc["pos"][1]) * _scale
-		_debug.draw_string(UiTheme.body_font, p + Vector2(-30, -60), npc.get("name", ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
+		_debug.draw_colored_polygon(_to_world(obstacle), Color(1, 0.2, 0.5, 0.35))
+	for prop in data.get("props", []):
+		var poly := _to_world(prop["polygon"])
+		poly.append(poly[0])
+		_debug.draw_polyline(poly, Color(1, 0.85, 0.1, 0.9), 2.0)
+		if not prop.get("front", false):
+			var y := float(prop["sort_y"]) * _scale
+			_debug.draw_line(Vector2(poly[0].x - 30, y), Vector2(poly[0].x + 160, y), Color(1, 0.85, 0.1), 1.5)
+	if player:
+		_debug.draw_circle(player.position, 4, Color.WHITE)
+
+
+func is_walkable(world_point: Vector2) -> bool:
+	return Geometry2D.is_point_in_polygon(world_point, _to_world(data.get("walkable", [])))
 
 
 func _spawn_player() -> void:
 	player = Player.new()
 	player.setup(SaveManager.data.get("player", {}).get("appearance", {}))
+	var spawn: Array = data.get("spawn", [0, 0])
+	player.position = Vector2(spawn[0], spawn[1]) * _scale
 	var loc: Dictionary = SaveManager.data.get("location", {})
 	var saved: Variant = loc.get("position")
-	var start: Array = saved if saved is Array and loc.get("area") == area_id else data.get("spawn", [0, 0])
-	player.position = Vector2(start[0], start[1]) * _scale
-	add_child(player)
+	if saved is Array and loc.get("area") == area_id:
+		var p := Vector2(saved[0], saved[1]) * _scale
+		if is_walkable(p):  # the map may have changed since that save
+			player.position = p
+	_entities.add_child(player)
 
 	var cam := Camera2D.new()
 	var size := world_size()
@@ -129,6 +195,13 @@ func _spawn_player() -> void:
 	cam.position_smoothing_speed = 6.0
 	player.add_child(cam)
 	cam.make_current()
+
+
+func _process(_delta: float) -> void:
+	for npc in npcs:
+		npc.set_player_distance(npc.position.distance_to(player.position))
+	if _debug.visible:
+		_debug.queue_redraw()
 
 
 func _save() -> void:

@@ -32,6 +32,12 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(screen)
 	for i in 30:
 		await get_tree().process_frame
+	# --at=x,y puts the player at that point of the painting.
+	if args.has("at") and screen.get("player") != null:
+		var xy := str(args["at"]).split(",")
+		screen.player.position = Vector2(float(xy[0]), float(xy[1])) * screen._scale
+		for i in 15:
+			await get_tree().process_frame
 	# --debug shows an area's collision shapes (same as F3 in the game).
 	if args.has("debug") and screen.get("_debug") != null:
 		screen._debug.visible = true

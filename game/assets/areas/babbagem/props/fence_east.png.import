@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0y0x6cx3gwyk"
-path="res://.godot/imported/babbagem.png-f67b4f1ef93a38f9b54a679d99acb8e2.ctex"
+uid="uid://blwvk4bknxfbq"
+path="res://.godot/imported/fence_east.png-ada975d9e04e1ccc41438a9d1bba142f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/areas/babbagem.png"
-dest_files=["res://.godot/imported/babbagem.png-f67b4f1ef93a38f9b54a679d99acb8e2.ctex"]
+source_file="res://assets/areas/babbagem/props/fence_east.png"
+dest_files=["res://.godot/imported/fence_east.png-ada975d9e04e1ccc41438a9d1bba142f.ctex"]
 
 [params]
 

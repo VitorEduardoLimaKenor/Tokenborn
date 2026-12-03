@@ -29,3 +29,4 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Interface com molduras de metal escuro (texturas 9-slice geradas por script) | Combinar com a arte pintada | ✅ Aprovada |
 | 2026-12-03 | Personagem pintado: 2 bases (lâmina, cajado) + cor do manto e da luz por shader; sai a opção de máscara | Manter o estilo da capa com personalização viável no prazo | ✅ Aprovada |
 | 2026-12-03 | Babbagem provisória = pintura de exploração aprovada (sem a interface do conceito), escala 1,6, colisões por dados | Usa a arte aprovada já no prazo; troca por um mapa maior quando houver geração de imagens | ✅ Aprovada |
+| 2026-12-03 | Profundidade na exploração: objetos e moradores recortados da pintura em camadas ordenadas pela linha do chão (y-sort) | Lumen passa atrás de barracas, fonte e tochas; moradores viram personagens separados | ✅ Aprovada |

@@ -42,10 +42,17 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Inimigos de missão visíveis no mapa; encontros aleatórios em áreas perigosas (ex.: Brejo do Ruído Branco).
 - Pontos de interesse: vilas (abrigos), baús, registros de história, NPCs com missões (marcados com "!").
 - **Viagem rápida entre abrigos**, para evitar caminhadas longas.
-- **Implementado (Babbagem):** cada área é descrita em `game/data/areas/<id>.json`: pintura de fundo, escala,
-  ponto de início, contorno andável, obstáculos e pontos dos NPCs, tudo em pixels da pintura. No jogo, **F3**
-  mostra as colisões para ajustar o arquivo. Esc abre o menu de pausa (Continuar, Salvar, Sair para o título).
-  A posição é salva a cada 60 s e ao sair.
+- **Implementado (Babbagem):** cada área é descrita em `game/data/areas/<id>.json`, com coordenadas em pixels
+  da pintura original (`art_src/areas/<id>.png`):
+  - `walkable` (chão andável), `obstacles` (colisões), `spawn` (início);
+  - `props`: objetos recortados da pintura (barracas, fonte, tochas, cercas). Cada um tem `sort_y`, a linha onde
+    toca o chão: com o jogador acima dessa linha, o objeto fica na frente dele (profundidade). `front: true` = sempre na frente;
+  - `npcs`: moradores recortados da pintura (o chão por baixo é repintado), com respiração e nome ao chegar perto;
+  - `lights`: tochas (luz tremulando e brasas) e o farol de dados (luz pulsando e bits subindo).
+  - Depois de mudar `props` ou `npcs`, rode `python3 tools/build_area_layers.py <id>`.
+  - No jogo, **F3** mostra colisões (rosa), o chão andável (ciano) e as linhas de profundidade (amarelo).
+  - Ambiente: tom noturno, névoa passando, luz em volta de Lumen na cor escolhida.
+  - Esc abre o menu de pausa (Continuar, Salvar, Sair para o título). A posição é salva a cada 60 s e ao sair.
 
 ### 1.1 Mapa do mundo
 - Mapa em estilo **pergaminho**, com um continente pequeno dividido em 5 regiões separadas por paredões de rocha.

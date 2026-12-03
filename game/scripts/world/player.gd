@@ -82,8 +82,8 @@ func setup(appearance: Dictionary) -> void:
 	grad.height = 256
 	glow.texture = grad
 	glow.color = CharacterData.color_of("light", appearance.get("light", ""))
-	glow.energy = 0.55
-	glow.texture_scale = 1.1
+	glow.energy = 0.45
+	glow.texture_scale = 0.9
 	glow.position = Vector2(0, -HEIGHT * 0.55)
 	add_child(glow)
 
