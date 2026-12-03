@@ -1052,7 +1052,7 @@
     ]
    ],
    "requires_flag": "defeated_gate_spamling",
-   "blocked_text": "Um Spamling bloqueia o caminho para o Rio Booleano!",
+   "blocked_text": "Algo se mexe nas sombras perto da saída...",
    "target_entry": "from_babbagem"
   }
  ],
@@ -1174,8 +1174,9 @@
     522
    ],
    "height": 46,
-   "trigger_radius": 48,
-   "warning": "Um Spamling bloqueia o caminho para o Rio Booleano!"
+   "trigger_radius": 120,
+   "warning": "Um Spamling salta das sombras e bloqueia o caminho!",
+   "hidden": true
   }
  ],
  "world_pos": [
