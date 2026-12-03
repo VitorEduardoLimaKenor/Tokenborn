@@ -42,8 +42,6 @@ SPRITES = {
     "lost_card.png": ("assets/sprites/objects/lost_card.png", 200),
     "icon_bread.png": ("assets/sprites/items/bread.png", 128),
     "icon_clean_data.png": ("assets/sprites/items/clean_data.png", 128),
-    "spamhydra.png": ("assets/sprites/enemies/spamhydra.png", 760),
-    "spamhydra_head.png": ("assets/sprites/enemies/spamhydra_head.png", 420),
     "duplicata.png": ("assets/sprites/enemies/duplicata.png", 640),
     "ruido.png": ("assets/sprites/enemies/ruido.png", 640),
     "lacuna.png": ("assets/sprites/enemies/lacuna.png", 640),
@@ -52,9 +50,34 @@ SPRITES = {
 }
 
 
+# Variants of one creature that swap in place (e.g. the Spamhydra with 1..5 heads): cut with
+# ONE shared crop box and scale, so the body stays in the same spot when the art changes.
+GROUPS = {
+    "spamhydra_heads": ([f"spamhydra_{i}.png" for i in range(1, 6)], "assets/sprites/enemies/spamhydra_{n}.png", 760),
+}
+
+
+def import_group(key: str) -> None:
+    names, out, height = GROUPS[key]
+    imgs = [remove_background(Image.open(SRC / n), tolerance=40) for n in names]
+    boxes = [im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox() for im in imgs]
+    box = (min(b[0] for b in boxes) - 6, min(b[1] for b in boxes) - 6,
+           max(b[2] for b in boxes) + 6, max(b[3] for b in boxes) + 6)
+    for n, im in zip(names, imgs):
+        img = im.crop(box)
+        if img.height > height:
+            img = img.resize((round(img.width * height / img.height), height), Image.LANCZOS)
+        dest = ROOT / "game" / out.format(n=Path(n).stem.split("_")[-1])
+        img.save(dest)
+        print("ok", dest.relative_to(ROOT), img.size)
+
+
 def main() -> None:
-    names = sys.argv[1:] or list(SPRITES)
+    names = sys.argv[1:] or list(SPRITES) + list(GROUPS)
     for name in names:
+        if name in GROUPS:
+            import_group(name)
+            continue
         src = SRC / name
         if not src.exists():
             print("faltando", name)

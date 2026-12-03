@@ -77,6 +77,12 @@ func _ready() -> void:
 	if screen is BattleScreen:
 		for st in str(args.get("status", "")).split(",", false):
 			screen.battle.player["statuses"][st] = 2
+		# --heads=1 sets the Spamhydra's heads (shows that art).
+		if args.has("heads"):
+			for i in screen.battle.enemies.size():
+				if screen.battle.enemies[i].has("heads"):
+					screen.battle.enemies[i]["heads"] = int(args["heads"])
+					screen._set_heads(i, int(args["heads"]), false)
 		screen._refresh_bars()
 		if args.has("tab"):
 			screen._show_tab(args["tab"])

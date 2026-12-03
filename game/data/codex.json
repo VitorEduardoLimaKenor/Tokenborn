@@ -427,7 +427,7 @@
       "id": "enemy_spamhydra",
       "category": "enemies",
       "title": "Spamhydra",
-      "sprite": "res://assets/sprites/enemies/spamhydra.png",
+      "sprite": "res://assets/sprites/enemies/spamhydra_5.png",
       "body": "Chefe do Vale dos Dados Brutos. Feita de spam e dados sujos: cada cabeça cortada sem limpeza faz nascer outra, e cada cabeça é um ataque a mais. Só a *Limpeza de Dados* queima as cabeças de vez.",
       "real_life": "Treinar uma IA por mais tempo com dados ruins não resolve o problema: ela só aprende melhor os erros. Antes de treinar, é preciso limpar os dados: remover duplicatas, spam e rótulos errados.",
       "terms": [

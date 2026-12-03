@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ytf7ef4elfxr"
-path="res://.godot/imported/spamhydra_head.png-87e3a4226a7df702344a2c429b13ebbf.ctex"
+uid="uid://b40t6ophjcal8"
+path="res://.godot/imported/spamhydra_1.png-9befc11bd107734cfa36b8b31978f4fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/spamhydra_head.png"
-dest_files=["res://.godot/imported/spamhydra_head.png-87e3a4226a7df702344a2c429b13ebbf.ctex"]
+source_file="res://assets/sprites/enemies/spamhydra_1.png"
+dest_files=["res://.godot/imported/spamhydra_1.png-9befc11bd107734cfa36b8b31978f4fb.ctex"]
 
 [params]
 

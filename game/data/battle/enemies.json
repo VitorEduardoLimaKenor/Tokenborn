@@ -119,7 +119,7 @@
     "tags": [
       "dirty_data"
     ],
-    "sprite": "res://assets/sprites/enemies/spamhydra.png",
+    "sprite": "res://assets/sprites/enemies/spamhydra_3.png",
     "height": 420,
     "codex": "enemy_spamhydra",
     "boss": true,
