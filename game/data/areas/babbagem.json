@@ -919,6 +919,28 @@
    "sprite": "res://assets/sprites/npcs/pascoal.png",
    "height": 62,
    "facing": "left"
+  },
+  {
+   "id": "adelace",
+   "name": "Arquimaga Adelace",
+   "sprite": "res://assets/sprites/npcs/adelace.png",
+   "feet": [
+    800,
+    165
+   ],
+   "height": 64,
+   "facing": "left"
+  },
+  {
+   "id": "von_neumar",
+   "name": "Von Neumar",
+   "sprite": "res://assets/sprites/npcs/von_neumar.png",
+   "feet": [
+    735,
+    262
+   ],
+   "height": 60,
+   "facing": "right"
   }
  ],
  "lights": [
@@ -1017,6 +1039,19 @@
  ],
  "objects": [
   {
+   "id": "crates",
+   "sprite": "res://assets/sprites/objects/crates.png",
+   "feet": [
+    688,
+    252
+   ],
+   "height": 42,
+   "base": [
+    46,
+    16
+   ]
+  },
+  {
    "id": "cart",
    "sprite": "res://assets/sprites/objects/cart.png",
    "feet": [
@@ -1027,19 +1062,6 @@
    "base": [
     70,
     16
-   ]
-  },
-  {
-   "id": "crates",
-   "sprite": "res://assets/sprites/objects/crates.png",
-   "feet": [
-    690,
-    240
-   ],
-   "height": 44,
-   "base": [
-    40,
-    14
    ]
   },
   {

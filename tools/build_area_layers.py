@@ -91,6 +91,8 @@ def main():
 
     ground = painting
     for i, npc in enumerate(data.get("npcs", [])):
+        if "polygon" not in npc:  # NPC added with its own art, nothing painted to remove
+            continue
         cut(painting, npc["polygon"]).save(out_dir / "npcs" / f"{npc['id']}.png")
         ground = paint_out(ground, npc["polygon"], seed=i)
         print("npc", npc["id"])

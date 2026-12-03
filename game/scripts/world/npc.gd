@@ -6,6 +6,8 @@ extends Node2D
 ## The node's origin is at the feet, so y-sorting puts it in front of / behind the player.
 
 const NAME_DISTANCE := 130.0
+## Separate paintings are a bit brighter than the area painting; this blends them in.
+const SPRITE_TINT := Color(0.86, 0.88, 0.93)
 
 var npc_id := ""
 var display_name := ""
@@ -40,6 +42,7 @@ func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 		_sprite.centered = true
 		_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)
 		_sprite.flip_h = data.get("facing", "left") == "right"  # the art faces left
+		_sprite.self_modulate = SPRITE_TINT
 		_add_shadow(art_scale)
 	else:
 		var top_left := Vector2(INF, INF)

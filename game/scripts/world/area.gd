@@ -217,11 +217,11 @@ func _use_exit(exit: Dictionary) -> void:
 
 
 ## True when something standing at `feet` (drawn `size` big) is in front of the player
-## (its feet lower on screen) and overlaps the player's body.
+## (its feet lower on screen) and its body covers the player's feet.
 func _covers_player(feet: Vector2, size: Vector2) -> bool:
 	var dx := absf(player.position.x - feet.x)
 	var dy := feet.y - player.position.y
-	return dy > 0.0 and dy < size.y + Player.HEIGHT * 0.5 and dx < size.x * 0.5 + 22.0
+	return dy > 0.0 and dy < size.y * 0.85 and dx < size.x * 0.5 + 14.0
 
 
 func is_walkable(world_point: Vector2) -> bool:

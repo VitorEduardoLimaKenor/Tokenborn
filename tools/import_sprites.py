@@ -15,6 +15,10 @@ from remove_flat_background import remove_background, trim  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "art_src" / "generated"
 
+# Sprites with background trapped inside the figure (cleared with a small tolerance;
+# don't use it on light hair or paper, it eats them).
+POCKETS = {"adelace.png"}
+
 # source file -> (output path inside game/, target height in pixels)
 SPRITES = {
     "pascoal.png": ("assets/sprites/npcs/pascoal.png", 640),
@@ -41,7 +45,7 @@ def main() -> None:
             print("faltando", name)
             continue
         out, height = SPRITES[name]
-        img = trim(remove_background(Image.open(src), tolerance=40), margin=6)
+        img = trim(remove_background(Image.open(src), tolerance=40, pocket_tolerance=10 if name in POCKETS else 0), margin=6)
         if img.height > height:
             img = img.resize((round(img.width * height / img.height), height), Image.LANCZOS)
         dest = ROOT / "game" / out

@@ -29,6 +29,14 @@
    e luz em **ciano**. O shader `game/assets/shaders/character_recolor.gdshader` troca a cor do manto e da luz
    no jogo, mantendo as pinceladas.
 
+## Personagens e objetos do mapa
+- Cada morador tem uma **pintura própria de corpo inteiro** (virada para a esquerda, fundo transparente),
+  usada no mapa e nos diálogos. Objetos (carroça, caixotes, barris...) também são imagens próprias.
+- Fluxo: gerar em `art_src/generated/<nome>.png` sobre fundo cinza liso → `python3 tools/import_sprites.py`
+  (remove o fundo e salva em `game/assets/sprites/`) → posicionar em `game/data/areas/<area>.json`
+  (`npcs` / `objects`: pés, altura, direção, base de colisão).
+- Prompts usados ficam em `art_src/generated/LEIAME.md`.
+
 ## Interface
 - Molduras de **metal escuro escovado** com cantos chanfrados, linha gravada e rebites em losango.
 - A linha gravada **acende em ciano** no hover/seleção; ações perigosas (Apagar) acendem em **magenta**.

@@ -20,6 +20,7 @@ func setup(data: Dictionary, art_scale: float) -> void:
 	_sprite.scale = Vector2.ONE * (height / _sprite.texture.get_height())
 	_sprite.offset = Vector2(0, -_sprite.texture.get_height() / 2.0)
 	_sprite.flip_h = data.get("flip", false)
+	_sprite.self_modulate = Npc.SPRITE_TINT
 	add_child(_sprite)
 
 	var base: Array = data.get("base", [30, 12])

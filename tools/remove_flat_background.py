@@ -13,7 +13,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 MAGIC = (255, 0, 254)
 
 
-def remove_background(img: Image.Image, tolerance: int) -> Image.Image:
+def remove_background(img: Image.Image, tolerance: int, pocket_tolerance: int = 0) -> Image.Image:
+    """pocket_tolerance > 0 also clears background trapped inside the figure (between an arm
+    and the body, for instance): flat areas within that distance of the border color."""
     rgb = img.convert("RGB")
     w, h = rgb.size
     filled = rgb.copy()
@@ -24,6 +26,15 @@ def remove_background(img: Image.Image, tolerance: int) -> Image.Image:
     for seed in seeds:
         if filled.getpixel(seed) != MAGIC:
             ImageDraw.floodfill(filled, seed, MAGIC, thresh=tolerance)
+
+    if pocket_tolerance:
+        bg = rgb.getpixel((2, 2))
+        px = filled.load()
+        for y in range(0, h, 4):
+            for x in range(0, w, 4):
+                p = px[x, y]
+                if p != MAGIC and max(abs(p[i] - bg[i]) for i in range(3)) <= pocket_tolerance:
+                    ImageDraw.floodfill(filled, (x, y), MAGIC, thresh=pocket_tolerance)
 
     # Mask: 255 where the subject is.
     magic_layer = Image.new("RGB", (w, h), MAGIC)
