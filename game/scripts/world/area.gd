@@ -35,6 +35,7 @@ func _ready() -> void:
 	_build_npcs()
 	_build_collisions()
 	_spawn_player()
+	_build_exits()
 	var ambience := Ambience.new()
 	add_child(ambience)
 	ambience.setup(data.get("lights", []), _scale, world_size())
@@ -161,11 +162,43 @@ func _draw_debug() -> void:
 		var poly := _to_world(prop["polygon"])
 		poly.append(poly[0])
 		_debug.draw_polyline(poly, Color(1, 0.85, 0.1, 0.9), 2.0)
-		if not prop.get("front", false):
+		if not prop.get("front", false) and prop.has("sort_y"):
 			var y := float(prop["sort_y"]) * _scale
 			_debug.draw_line(Vector2(poly[0].x - 30, y), Vector2(poly[0].x + 160, y), Color(1, 0.85, 0.1), 1.5)
+	for exit in data.get("exits", []):
+		_debug.draw_colored_polygon(_to_world(exit["zone"]), Color(0.3, 1, 0.4, 0.3))
 	if player:
 		_debug.draw_circle(player.position, 4, Color.WHITE)
+
+
+## Exits: a glowing arrow at the edge of the map; walking into the zone goes to the target
+## area, or shows a "coming soon" note while that area does not exist yet.
+func _build_exits() -> void:
+	for exit in data.get("exits", []):
+		var arrow := ExitArrow.new()
+		arrow.position = Vector2(exit["arrow"][0], exit["arrow"][1]) * _scale
+		arrow.direction = Vector2(exit["direction"][0], exit["direction"][1]).normalized()
+		arrow.label = exit.get("label", "")
+		arrow.z_index = 45
+		add_child(arrow)
+
+		var zone := Area2D.new()
+		var shape := CollisionPolygon2D.new()
+		shape.polygon = _to_world(exit["zone"])
+		zone.add_child(shape)
+		zone.body_entered.connect(func(body: Node2D):
+			if body == player:
+				_use_exit(exit))
+		add_child(zone)
+
+
+func _use_exit(exit: Dictionary) -> void:
+	var target: String = exit.get("target", "")
+	if target != "" and Router.SCENES.has(target):
+		_save()
+		Router.go(target)
+	else:
+		hud.toast("%s · caminho em construção" % exit.get("label", "Saída"))
 
 
 func is_walkable(world_point: Vector2) -> bool:
@@ -200,6 +233,11 @@ func _spawn_player() -> void:
 func _process(_delta: float) -> void:
 	for npc in npcs:
 		npc.set_player_distance(npc.position.distance_to(player.position))
+		# Behind the NPC (feet higher on screen) and overlapping its painted body?
+		var size := npc.body_size()
+		var dx := absf(player.position.x - npc.position.x)
+		var dy := npc.position.y - player.position.y
+		npc.set_covering_player(dy > 0.0 and dy < size.y + Player.HEIGHT * 0.5 and dx < size.x * 0.5 + 22.0)
 	if _debug.visible:
 		_debug.queue_redraw()
 

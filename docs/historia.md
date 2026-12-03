@@ -44,6 +44,15 @@ e se fortalece reunindo **conhecimento verdadeiro e sem viés**.
 | **Von Neumar, o Arquiteto** | John von Neumann | Mercador e construtor das torres de abrigo |
 | **Vovó Elisa, a Primeira Voz** | ELIZA (1º chatbot, 1966) | Chatbot ancestral; missão sobre confiar demais em IAs |
 
+### Moradores de Babbagem (paródias)
+| Nome | Inspirado em | Papel |
+|---|---|---|
+| **Pascoal, o Padeiro** | Blaise Pascal (Pascalina, calculadora de 1642) | Padeiro da praça; conta pão com sua calculadora de engrenagens |
+| **Dona Hollerina, a Feirante** | Herman Hollerith (cartões perfurados) | Organiza tudo em cartões; missões sobre organizar dados |
+| **Boolinho** | George Boole (lógica booleana) | Criança que só responde "sim" ou "não" |
+| **Sentinela Zusen** | Konrad Zuse (computador Z3) | Guarda da cidade |
+| **Hedra Lamar, a Mercadora** | Hedy Lamarr (salto de frequência, base do Wi-Fi) | Mercadora viajante com um aparelho de sinais |
+
 A **Ordem de Dartmoor** homenageia a Conferência de Dartmouth (1956), onde o termo
 "Inteligência Artificial" foi criado.
 

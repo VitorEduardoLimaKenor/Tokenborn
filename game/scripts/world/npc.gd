@@ -14,6 +14,7 @@ var _sprite: Sprite2D
 var _name_tag: Label
 var _phase := 0.0
 var _t := 0.0
+var _faded := false
 
 
 ## `data` is the NPC entry of the area JSON; `layers_dir` holds npcs/<id>.png.
@@ -40,11 +41,11 @@ func setup(data: Dictionary, layers_dir: String, art_scale: float) -> void:
 
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
-	var capsule := CapsuleShape2D.new()
-	capsule.radius = 9.0 * art_scale
-	capsule.height = 26.0 * art_scale
-	shape.shape = capsule
-	shape.rotation = PI / 2
+	# Blocks the feet and a strip behind them, so the player can't tuck in right behind.
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(26.0, 22.0) * art_scale
+	shape.shape = rect
+	shape.position = Vector2(0, -7.0) * art_scale
 	body.add_child(shape)
 	add_child(body)
 
@@ -76,3 +77,18 @@ func _process(delta: float) -> void:
 func set_player_distance(distance: float) -> void:
 	var target := 1.0 if distance < NAME_DISTANCE else 0.0
 	_name_tag.modulate.a = move_toward(_name_tag.modulate.a, target, 0.08)
+
+
+## Called by the area: when the player is behind this NPC and covered by it, the NPC
+## turns see-through so the player never disappears.
+func set_covering_player(covering: bool) -> void:
+	if covering == _faded:
+		return
+	_faded = covering
+	var tw := create_tween()
+	tw.tween_property(_pivot, "modulate:a", 0.4 if covering else 1.0, 0.15)
+
+
+## Painted size of the NPC in world pixels (width, height above the feet).
+func body_size() -> Vector2:
+	return _sprite.texture.get_size() * _sprite.scale

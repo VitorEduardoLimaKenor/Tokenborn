@@ -37,15 +37,15 @@
   ],
   [
    962,
-   58
+   72
   ],
   [
    975,
-   0
+   62
   ],
   [
-   1080,
-   0
+   1082,
+   62
   ],
   [
    1090,
@@ -101,15 +101,35 @@
   ],
   [
    330,
-   532
+   528
   ],
   [
    300,
-   535
+   545
   ],
   [
-   215,
+   290,
+   575
+  ],
+  [
+   80,
+   575
+  ],
+  [
+   76,
+   540
+  ],
+  [
+   82,
+   472
+  ],
+  [
+   150,
    462
+  ],
+  [
+   205,
+   452
   ],
   [
    343,
@@ -713,7 +733,7 @@
  "npcs": [
   {
    "id": "vendor_north",
-   "name": "Feirante",
+   "name": "Dona Hollerina",
    "feet": [
     899,
     108
@@ -747,7 +767,7 @@
   },
   {
    "id": "child_north",
-   "name": "Criança",
+   "name": "Boolinho",
    "feet": [
     932,
     104
@@ -781,7 +801,7 @@
   },
   {
    "id": "guard_east",
-   "name": "Guarda",
+   "name": "Sentinela Zusen",
    "feet": [
     1038,
     222
@@ -815,7 +835,7 @@
   },
   {
    "id": "merchant_east",
-   "name": "Mercadora",
+   "name": "Hedra Lamar",
    "feet": [
     995,
     386
@@ -849,7 +869,7 @@
   },
   {
    "id": "baker_south",
-   "name": "Padeiro",
+   "name": "Pascoal",
    "feet": [
     820,
     426
@@ -909,6 +929,70 @@
    "pos": [
     860,
     200
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "id": "north",
+   "label": "Estrada do Norte",
+   "target": "",
+   "direction": [
+    0,
+    -1
+   ],
+   "arrow": [
+    1026,
+    84
+   ],
+   "zone": [
+    [
+     970,
+     62
+    ],
+    [
+     1084,
+     62
+    ],
+    [
+     1086,
+     90
+    ],
+    [
+     966,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "southwest",
+   "label": "Rumo ao Rio Booleano",
+   "target": "",
+   "direction": [
+    -0.3,
+    1
+   ],
+   "arrow": [
+    180,
+    540
+   ],
+   "zone": [
+    [
+     84,
+     552
+    ],
+    [
+     292,
+     552
+    ],
+    [
+     290,
+     575
+    ],
+    [
+     80,
+     575
+    ]
    ]
   }
  ]

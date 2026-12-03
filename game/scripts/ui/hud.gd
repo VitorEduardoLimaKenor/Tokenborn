@@ -138,3 +138,23 @@ func show_hint(text: String, seconds := 7.0) -> void:
 	tw.tween_interval(seconds)
 	tw.tween_property(hint, "modulate:a", 0.0, 1.0)
 	tw.tween_callback(hint.queue_free)
+
+
+## Short message near the bottom of the screen (one at a time).
+func toast(text: String) -> void:
+	var old := _root.get_node_or_null("Toast")
+	if old:
+		old.queue_free()
+	var panel := PanelContainer.new()
+	panel.name = "Toast"
+	panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_bottom = -60
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(UiTheme.label(text, "", 18))
+	_root.add_child(panel)
+	var tw := panel.create_tween()
+	tw.tween_interval(2.5)
+	tw.tween_property(panel, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(panel.queue_free)
