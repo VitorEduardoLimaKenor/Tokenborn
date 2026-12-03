@@ -27,7 +27,7 @@ const CHEST := "res://assets/sprites/objects/chest.png"
 const CHEST_OPEN := "res://assets/sprites/objects/chest_open.png"
 const CHEST_STANDIN := "res://assets/sprites/objects/crates.png"      # until the chest art exists
 const RECORD := "res://assets/sprites/objects/registro.png"
-const RECORD_STANDIN := "res://assets/sprites/items/blueprint.png"
+const LOST_ITEM := "res://assets/sprites/objects/lost_card.png"
 
 
 func setup(entry: Dictionary, area_id: String, art_scale: float) -> void:
@@ -83,12 +83,9 @@ func _texture_path() -> String:
 				return CHEST_OPEN
 			return CHEST if ResourceLoader.exists(CHEST) else CHEST_STANDIN
 		"registro":
-			return RECORD if ResourceLoader.exists(RECORD) else RECORD_STANDIN
+			return RECORD if ResourceLoader.exists(RECORD) else ""
 		"pickup":
-			var items: Array = data.get("loot", {}).get("items", [])
-			if not items.is_empty():
-				return ItemData.item(items[0]["id"]).get("icon", "")
-			return "res://assets/sprites/items/punched_cards.png"
+			return LOST_ITEM if ResourceLoader.exists(LOST_ITEM) else ""
 	return ""
 
 
@@ -158,17 +155,28 @@ func _process(delta: float) -> void:
 	_visual.queue_redraw()
 
 
-## A soft twinkle over things still waiting to be found or used.
+## A soft glow of data where something can be found (and the only visual while a record or
+## item has no art yet), plus a twinkle over things still waiting to be used.
 func _draw_sparkle() -> void:
-	if _visual.modulate.a <= 0.01 or is_done() or data.get("kind", "") == "registro":
+	if _visual.modulate.a <= 0.01:
 		return
 	var glow := 0.5 + 0.5 * sin(_t * 3.0)
 	var h := float(data.get("height", 34)) * _art_scale
-	var p := Vector2(sin(_t * 1.3) * h * 0.25, -h * (0.9 + 0.1 * cos(_t * 1.9)))
+	var no_art := _sprite.texture == null
+	if no_art and not (is_done() and data.get("kind", "") == "pickup"):
+		var c := Vector2(0, -h * 0.35)
+		for i in 4:
+			_visual.draw_circle(c, h * (0.45 - i * 0.1), Color(UiTheme.CYAN, 0.06 + 0.04 * glow))
+		for i in 5:
+			var a := _t * 0.8 + i * TAU / 5.0
+			var p := c + Vector2(cos(a) * h * 0.25, sin(a) * h * 0.1 - fmod(_t * 12.0 + i * 9.0, h * 0.5))
+			_visual.draw_circle(p, 1.8, Color(0.75, 1.0, 0.98, 0.8))
+	if is_done() or data.get("kind", "") == "registro":
+		return
+	var p2 := Vector2(sin(_t * 1.3) * h * 0.25, -h * (0.9 + 0.1 * cos(_t * 1.9)))
 	var s := (3.0 + glow * 4.0) * minf(_art_scale, 1.6)
-	_visual.draw_circle(p, s * 2.2, Color(UiTheme.CYAN, 0.12 + 0.1 * glow))
-	_visual.draw_line(p - Vector2(s, 0), p + Vector2(s, 0), Color(1, 1, 1, 0.85), 1.5, true)
-	_visual.draw_line(p - Vector2(0, s * 1.4), p + Vector2(0, s * 1.4), Color(1, 1, 1, 0.85), 1.5, true)
+	_visual.draw_line(p2 - Vector2(s, 0), p2 + Vector2(s, 0), Color(1, 1, 1, 0.85), 1.5, true)
+	_visual.draw_line(p2 - Vector2(0, s * 1.4), p2 + Vector2(0, s * 1.4), Color(1, 1, 1, 0.85), 1.5, true)
 
 
 ## Height of the drawn thing in world pixels (for the covering check).

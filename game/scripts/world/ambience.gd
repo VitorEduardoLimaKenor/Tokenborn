@@ -9,6 +9,7 @@ const FOG_SHADER := preload("res://assets/shaders/fog.gdshader")
 
 var _torches: Array[PointLight2D] = []
 var _beacons: Array[PointLight2D] = []
+var _streams: Array[PointLight2D] = []
 var _noise := FastNoiseLite.new()
 var _t := 0.0
 
@@ -25,6 +26,9 @@ func setup(lights: Array, art_scale: float, world_size: Vector2) -> void:
 				_add_torch(pos)
 			"beacon":
 				_add_beacon(pos)
+			"stream":
+				var d := Vector2(light["dir"][0], light["dir"][1]).normalized()
+				_add_stream(pos, d, float(light.get("length", 160)) * art_scale)
 
 	_add_fog(world_size)
 
@@ -105,6 +109,39 @@ func _add_beacon(pos: Vector2) -> void:
 	add_child(bits)
 
 
+## Data flowing along the river: faint cyan light and bits drifting with the current.
+func _add_stream(pos: Vector2, dir: Vector2, length: float) -> void:
+	var light := PointLight2D.new()
+	light.texture = radial_texture()
+	light.color = UiTheme.CYAN
+	light.energy = 0.35
+	light.texture_scale = length / 160.0
+	light.position = pos
+	add_child(light)
+	_streams.append(light)
+	var bits := CPUParticles2D.new()
+	bits.position = pos
+	bits.amount = 18
+	bits.lifetime = 2.6
+	bits.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	bits.emission_rect_extents = Vector2(length * 0.45, 14)
+	bits.rotation = dir.angle()
+	bits.direction = Vector2.RIGHT
+	bits.spread = 6.0
+	bits.gravity = Vector2.ZERO
+	bits.initial_velocity_min = 25.0
+	bits.initial_velocity_max = 55.0
+	bits.scale_amount_min = 1.5
+	bits.scale_amount_max = 3.0
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.6, 1.0, 0.95, 0.0))
+	ramp.add_point(0.3, Color(0.6, 1.0, 0.95, 0.9))
+	ramp.set_color(ramp.get_point_count() - 1, Color(0.6, 1.0, 0.95, 0.0))
+	bits.color_ramp = ramp
+	bits.z_index = -5  # on the water, under characters
+	add_child(bits)
+
+
 func _add_fog(world_size: Vector2) -> void:
 	var noise := FastNoiseLite.new()
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -136,3 +173,5 @@ func _process(delta: float) -> void:
 		_torches[i].energy = 0.85 + n * 0.3
 	for light in _beacons:
 		light.energy = 0.7 + sin(_t * 2.2) * 0.18
+	for i in _streams.size():
+		_streams[i].energy = 0.3 + sin(_t * 1.4 + i) * 0.08

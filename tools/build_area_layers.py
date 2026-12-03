@@ -15,7 +15,7 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -76,6 +76,49 @@ def paint_out(img, poly, seed):
     return Image.composite(filled, img, soft)
 
 
+def push_pull_fill(img, mask):
+    """Fills the white part of `mask` by spreading the surrounding colors smoothly."""
+    known = ImageOps.invert(mask)
+    levels = []
+    premult = ImageChops.multiply(img, known.convert("RGB"))
+    weight = known
+    while min(premult.size) > 4:
+        levels.append((premult, weight))
+        size = (max(1, premult.width // 2), max(1, premult.height // 2))
+        premult = premult.resize(size, Image.BOX)
+        weight = weight.resize(size, Image.BOX)
+    p, w = premult.load(), weight.load()
+    color = Image.new("RGB", premult.size)
+    c = color.load()
+    for y in range(premult.height):
+        for x in range(premult.width):
+            k = 255.0 / max(w[x, y], 1)
+            c[x, y] = tuple(min(255, int(v * k)) for v in p[x, y])
+    for premult, weight in reversed(levels):
+        up = color.resize(premult.size, Image.BILINEAR)
+        color = ImageChops.add(premult, ImageChops.multiply(up, ImageOps.invert(weight).convert("RGB")))
+    return color
+
+
+def fill_with_texture(img, polys, texture_box):
+    """Removes painted things: smooth fill from the surroundings + the fine texture
+    (brush strokes, grass) of a clean patch of ground (`texture_box`), tiled."""
+    mask = Image.new("L", img.size, 0)
+    d = ImageDraw.Draw(mask)
+    for poly in polys:
+        d.polygon([tuple(p) for p in poly], fill=255)
+    mask = mask.filter(ImageFilter.MaxFilter(7))
+    smooth = push_pull_fill(img, mask)
+    # Soft "brush" noise: blotches of a few pixels, a bit lighter/darker, no pattern.
+    rnd = random.Random(7)
+    noise = Image.new("L", (img.width // 6 + 1, img.height // 6 + 1))
+    noise.putdata([128 + int(rnd.gauss(0, 6)) for _ in range(noise.width * noise.height)])
+    noise = noise.resize(img.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(2.5))
+    textured = ImageChops.add(smooth, Image.merge("RGB", (noise, noise, noise)), offset=-128)
+    soft = mask.filter(ImageFilter.GaussianBlur(4))
+    return Image.composite(textured, img, soft)
+
+
 def main():
     area_id = sys.argv[1] if len(sys.argv) > 1 else "babbagem"
     data = json.loads((ROOT / "game" / "data" / "areas" / f"{area_id}.json").read_text(encoding="utf-8"))
@@ -90,6 +133,10 @@ def main():
         print("prop", prop["id"])
 
     ground = painting
+    # "paint_out": things painted into the picture that should not be there (e.g. papers
+    # drawn too big for the characters): filled with the surrounding ground.
+    if data.get("paint_out"):
+        ground = fill_with_texture(ground, data["paint_out"], data.get("paint_out_texture", [40, 460, 190, 540]))
     for i, npc in enumerate(data.get("npcs", [])):
         if "polygon" not in npc:  # NPC added with its own art, nothing painted to remove
             continue
