@@ -23,7 +23,11 @@
 ## Como a arte entra no jogo
 1. **Tela inicial e fundos de batalha:** pintura inteira como fundo; a interface é desenhada pelo Godot por cima.
 2. **Exploração:** uma pintura grande por área, com colisões invisíveis; personagens são imagens separadas.
-3. **Personagens e inimigos:** gerados um a um, com fundo transparente, no estilo acima.
+3. **Personagens e inimigos:** gerados um a um no estilo acima, sobre fundo liso; o fundo é removido com
+   `tools/remove_flat_background.py`.
+4. **Personalização do personagem:** 2 pinturas base (Lâmina de Luz e Cajado de Dados) com manto em **cinza neutro**
+   e luz em **ciano**. O shader `game/assets/shaders/character_recolor.gdshader` troca a cor do manto e da luz
+   no jogo, mantendo as pinceladas.
 
 ## Interface
 - Molduras de **metal escuro escovado** com cantos chanfrados, linha gravada e rebites em losango.

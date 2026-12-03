@@ -26,3 +26,5 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Resolução base 1280×720, filtro linear | Adequado à arte pintada | ✅ Aprovada |
 | 2026-12-03 | Fluxo inicial: tela inicial → 2 slots de save → criação de personagem (nome, aparência, 8 pontos em atributos) | Pedido do autor | ✅ Aprovada |
 | 2026-12-03 | Personagem desenhado por código (provisório) até termos arte pintada em camadas | Sem cota de geração de imagens agora; mantém as opções de personalização | ✅ Aprovada |
+| 2026-12-03 | Interface com molduras de metal escuro (texturas 9-slice geradas por script) | Combinar com a arte pintada | ✅ Aprovada |
+| 2026-12-03 | Personagem pintado: 2 bases (lâmina, cajado) + cor do manto e da luz por shader; sai a opção de máscara | Manter o estilo da capa com personalização viável no prazo | ✅ Aprovada |

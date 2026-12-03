@@ -39,7 +39,7 @@ func _sample_player(player_name := "Ada") -> Dictionary:
 	var attrs := CharacterData.base_attributes()
 	attrs["precision"] += 4
 	attrs["context"] += 4
-	return CharacterData.new_player(player_name, {"cloak": "night", "light": "green", "mask": "eyes", "weapon": "staff"}, attrs)
+	return CharacterData.new_player(player_name, {"cloak": "night", "light": "green", "weapon": "staff"}, attrs)
 
 
 func _test_character_data() -> void:
@@ -47,7 +47,7 @@ func _test_character_data() -> void:
 	check(rules.get("list", []).size() == 4, "deve haver 4 atributos")
 	var base := CharacterData.base_attributes()
 	check(base.size() == 4 and base["precision"] == 3, "atributos começam em 3")
-	for category in ["cloak", "light", "mask", "weapon"]:
+	for category in ["cloak", "light", "weapon"]:
 		check(not CharacterData.options(category).is_empty(), "categoria %s tem opções" % category)
 	for opt in CharacterData.options("light"):
 		check(opt["id"] != "magenta", "magenta é reservado para a corrupção")
@@ -55,6 +55,8 @@ func _test_character_data() -> void:
 	check(stats["max_hp"] == 110, "vida = 60 + robustez*10")
 	check(stats["max_context"] == 45, "contexto = 10 + contexto*5")
 	check(CharacterData.option("cloak", "nao-existe")["id"] == "graphite", "opção inválida volta para a primeira")
+	for opt in CharacterData.options("weapon"):
+		check(ResourceLoader.exists(opt["sprite"]), "sprite da arma %s existe" % opt["id"])
 
 
 func _test_new_game_and_reload() -> void:
@@ -63,7 +65,7 @@ func _test_new_game_and_reload() -> void:
 	check(SaveManager.has_save(1), "arquivo do slot 1 existe")
 	var loaded := SaveManager.read_slot(1)
 	check(loaded["player"]["name"] == "Ada", "nome é lido do save")
-	check(loaded["player"]["appearance"]["mask"] == "eyes", "aparência é lida do save")
+	check(loaded["player"]["appearance"]["weapon"] == "staff", "aparência é lida do save")
 	check(int(loaded["player"]["attributes"]["precision"]) == 7, "atributos são lidos do save")
 	check(loaded["location"]["area"] == "babbagem", "jogo começa em Babbagem")
 	check(SaveManager.load_game(1) and SaveManager.current_slot == 1, "carregar define o slot atual")

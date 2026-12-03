@@ -2,7 +2,7 @@ extends Control
 ## Character creation: name, appearance and the starting attribute points.
 
 const COLOR_CATEGORIES := ["cloak", "light"]
-const TEXT_CATEGORIES := ["mask", "weapon"]
+const TEXT_CATEGORIES := ["weapon"]
 
 var _appearance: Dictionary = {}
 var _attributes: Dictionary = {}

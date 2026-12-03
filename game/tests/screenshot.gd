@@ -2,7 +2,8 @@ extends Node
 ## Saves a screenshot of one screen, for reviewing the UI without clicking through it.
 ## Needs a display (use xvfb-run on a server). From the repository root:
 ##   godot --path game res://tests/screenshot.tscn -- --scene=slots --out=/tmp/slots.png [--with-save]
-## --with-save creates a sample game in slot 1 (in a test location, never the player's saves).
+## --with-save creates a sample game in slot 1 (in a test location, never the player's saves);
+## --look=cloak:moss,light:amber,weapon:staff sets its appearance.
 
 func _ready() -> void:
 	var args := {}
@@ -17,7 +18,12 @@ func _ready() -> void:
 		var attrs := CharacterData.base_attributes()
 		attrs["robustness"] += 5
 		attrs["generalization"] += 3
-		SaveManager.new_game(1, CharacterData.new_player("Lumen", {"cloak": "graphite", "light": "cyan", "mask": "visor", "weapon": "blade"}, attrs))
+		var look := {"cloak": "graphite", "light": "cyan", "weapon": "blade"}
+		# --look=cloak:moss,light:amber,weapon:staff
+		for pair in str(args.get("look", "")).split(",", false):
+			var kv := pair.split(":")
+			look[kv[0]] = kv[1]
+		SaveManager.new_game(1, CharacterData.new_player("Lumen", look, attrs))
 		SaveManager.data["play_time"] = 1520.0
 		SaveManager.save_game()
 

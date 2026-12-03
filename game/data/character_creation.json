@@ -5,37 +5,77 @@
     "cloak": {
       "label": "Manto",
       "options": [
-        {"id": "graphite", "name": "Grafite", "color": "#2b3038"},
-        {"id": "night", "name": "Azul-noite", "color": "#1d2b45"},
-        {"id": "moss", "name": "Musgo", "color": "#2f3f2d"},
-        {"id": "leather", "name": "Couro", "color": "#4a3728"},
-        {"id": "mist", "name": "Névoa", "color": "#59616b"}
+        {
+          "id": "graphite",
+          "name": "Grafite",
+          "color": "#2b3038"
+        },
+        {
+          "id": "night",
+          "name": "Azul-noite",
+          "color": "#1d2b45"
+        },
+        {
+          "id": "moss",
+          "name": "Musgo",
+          "color": "#2f3f2d"
+        },
+        {
+          "id": "leather",
+          "name": "Couro",
+          "color": "#4a3728"
+        },
+        {
+          "id": "petrol",
+          "name": "Petróleo",
+          "color": "#1f4a4f"
+        }
       ]
     },
     "light": {
       "label": "Cor da luz",
       "hint": "O magenta não aparece aqui: no mundo da Rede, é a cor da corrupção.",
       "options": [
-        {"id": "cyan", "name": "Ciano", "color": "#3ff0e0"},
-        {"id": "blue", "name": "Azul elétrico", "color": "#4aa8ff"},
-        {"id": "green", "name": "Verde-dado", "color": "#5dffa0"},
-        {"id": "white", "name": "Branco", "color": "#e8f4ff"},
-        {"id": "amber", "name": "Âmbar", "color": "#ffc857"}
-      ]
-    },
-    "mask": {
-      "label": "Máscara",
-      "options": [
-        {"id": "visor", "name": "Visor"},
-        {"id": "eyes", "name": "Olhos"},
-        {"id": "circuit", "name": "Circuito"}
+        {
+          "id": "cyan",
+          "name": "Ciano",
+          "color": "#3ff0e0"
+        },
+        {
+          "id": "blue",
+          "name": "Azul elétrico",
+          "color": "#4aa8ff"
+        },
+        {
+          "id": "green",
+          "name": "Verde-dado",
+          "color": "#5dffa0"
+        },
+        {
+          "id": "white",
+          "name": "Branco",
+          "color": "#e8f4ff"
+        },
+        {
+          "id": "amber",
+          "name": "Âmbar",
+          "color": "#ffc857"
+        }
       ]
     },
     "weapon": {
       "label": "Arma",
       "options": [
-        {"id": "blade", "name": "Lâmina de Luz"},
-        {"id": "staff", "name": "Cajado de Dados"}
+        {
+          "id": "blade",
+          "name": "Lâmina de Luz",
+          "sprite": "res://assets/sprites/characters/lumen_blade.png"
+        },
+        {
+          "id": "staff",
+          "name": "Cajado de Dados",
+          "sprite": "res://assets/sprites/characters/lumen_staff.png"
+        }
       ]
     }
   },
