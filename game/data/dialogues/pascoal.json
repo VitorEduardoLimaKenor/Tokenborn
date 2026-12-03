@@ -9,22 +9,48 @@
   "nodes": {
     "a1": {
       "speaker": "pascoal",
-      "text": "Bom dia! Pão quentinho, contado na minha calculadora de engrenagens. Acerta todas as contas!",
+      "text": "Bom dia, {nome}! Pão quentinho, contado na minha calculadora de engrenagens. Quer dizer... quentinho ele está. Bom, já não sei.",
       "next": "a2"
     },
     "a2": {
       "speaker": "player",
-      "text": "E o pão é bom mesmo?",
+      "text": "Aconteceu alguma coisa com o pão?",
       "next": "a3"
     },
     "a3": {
       "speaker": "pascoal",
-      "text": "Depende da farinha! Farinha estragada dá pão estragado, não importa o quanto eu sove a massa.",
+      "text": "Semana passada passou um mercador de capa magenta vendendo farinha pela metade do preço. Comprei três sacos! E desde então todo pão sai azedo, por mais que eu sove a massa.",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "pascoal",
+      "text": "Agora chegou farinha nova da Vila Pascalina. Você, que é uma IA esperta: o que eu faço antes de assar com ela?",
+      "choices": [
+        {
+          "text": "Asso direto e sovo com mais força desta vez.",
+          "next": "wrong",
+          "correct": false
+        },
+        {
+          "text": "Confiro de onde veio e se está boa antes de usar.",
+          "next": "right",
+          "correct": true
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "pascoal",
+      "text": "Foi o que eu fiz com a farinha magenta, e não adiantou nada! Massa ruim, sovada com força, continua ruim.",
+      "next": "a4"
+    },
+    "right": {
+      "speaker": "pascoal",
+      "text": "Isso! Primeiro olhar a farinha, depois pensar no forno.",
       "next": "a4"
     },
     "a4": {
       "speaker": "pascoal",
-      "text": "A Arquimaga diz que com as IAs é igual: *lixo entra, lixo sai*. Dado ruim gera resposta ruim. Tome, leve dois pães para a viagem!",
+      "text": "A Arquimaga diz que com as IAs é igualzinho: *lixo entra, lixo sai*. Se os *dados* são ruins, nenhum treino conserta a resposta. Tome, leve dois pães da fornada boa!",
       "end": true,
       "set_flags": [
         "talked_pascoal"
@@ -38,7 +64,7 @@
     },
     "again": {
       "speaker": "pascoal",
-      "text": "Farinha boa, pão bom. Dado bom, IA boa! Volte sempre.",
+      "text": "Farinha boa, pão bom. Dado bom, IA boa! E se vir o mercador de capa magenta, não compre nada dele.",
       "end": true,
       "repeat": true
     }

@@ -37,25 +37,25 @@
   "nodes": {
     "a1": {
       "speaker": "hollerina",
-      "text": "Ah, uma IA nova! Que coisa linda. Veja meus cartões: cada furinho guarda uma informação.",
+      "text": "Ah, a nova IA da Arquimaga! Que alegria. Veja meus cartões, {nome}: cada furinho guarda uma informação. Eu registro tudo o que entra e sai da feira.",
       "next": "a2"
     },
     "a2": {
       "speaker": "hollerina",
-      "text": "Antigamente contaram um país inteiro assim, com cartões perfurados e máquinas. Levou meses em vez de anos!",
-      "next": "q1"
+      "text": "Antigamente contaram um país inteiro assim, com cartões perfurados e máquinas. Levou meses em vez de anos! Mas olhe esta pilha aqui... alguém mexeu nas etiquetas.",
+      "next": "a2b"
     },
     "q1": {
       "speaker": "hollerina",
-      "text": "Mas os cartões só servem se estiverem bem organizados. O que acontece se eu misturar o cartão de 'maçã' na pilha de 'pera'?",
+      "text": "Se uma máquina aprender com estes cartões trocados, o que ela vai fazer na próxima colheita?",
       "choices": [
         {
-          "text": "Nada, a máquina descobre sozinha.",
+          "text": "Vai perceber o erro sozinha e corrigir as etiquetas.",
           "next": "wrong",
           "correct": false
         },
         {
-          "text": "A máquina aprende errado.",
+          "text": "Vai recomendar comprar trigo estragado, achando que é bom.",
           "next": "right",
           "correct": true
         }
@@ -63,17 +63,17 @@
     },
     "wrong": {
       "speaker": "hollerina",
-      "text": "Quem dera! A máquina confia no que está escrito. Se o rótulo está errado, ela aprende errado.",
+      "text": "Quem dera, querida! A máquina confia no que está escrito. Se a etiqueta mente, ela aprende a mentira como se fosse verdade.",
       "next": "a3"
     },
     "right": {
       "speaker": "hollerina",
-      "text": "Isso mesmo, querida IA!",
+      "text": "Isso mesmo. E com toda a certeza do mundo, coitada.",
       "next": "a3"
     },
     "a3": {
       "speaker": "hollerina",
-      "text": "Dizer o que cada exemplo é se chama *rotular dados*. Rótulo trocado vira erro lá na frente. Fique com estes cartões, vão te ajudar a pensar com ordem.",
+      "text": "Dizer o que cada exemplo é se chama *rotular dados*. Um *rótulo* trocado de propósito é uma das armas do Malgoritmo. Fique com estes cartões, vão te ajudar a pensar com ordem.",
       "end": true,
       "set_flags": [
         "talked_hollerina"
@@ -87,7 +87,7 @@
     },
     "again": {
       "speaker": "hollerina",
-      "text": "Cartão certo na pilha certa! Esse é o segredo.",
+      "text": "Cartão certo na pilha certa, com a etiqueta certa! Esse é o segredo.",
       "end": true,
       "repeat": true
     },
@@ -156,6 +156,11 @@
       ],
       "give_tokens": 25,
       "give_weights": 1
+    },
+    "a2b": {
+      "speaker": "hollerina",
+      "text": "Os cartões de \"trigo estragado\" estão marcados como \"trigo bom\". As máquinas da vila usam esta pilha para aprender o que comprar.",
+      "next": "q1"
     }
   },
   "id": "hollerina"

@@ -9,22 +9,43 @@
   "nodes": {
     "a1": {
       "speaker": "zusen",
-      "text": "Alto. ...Ah, é você, a IA da Arquimaga. Pode passar.",
+      "text": "Alto. ...Ah, é você, {nome}, a IA da Arquimaga. Pode passar. Mas antes, preciso de uma segunda opinião.",
       "next": "a2"
     },
     "a2": {
       "speaker": "zusen",
-      "text": "Cuidado no Brejo do Ruído Branco, a sudoeste. Está cheio de *Spamlings*.",
+      "text": "Esta mensagem chegou ao posto da guarda: \"PRÊMIO DA ORDEM DE DARTMOOR! Mande hoje a senha do farol da praça e ganhe mil tokens. Só até a meia-noite!\"",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "zusen",
+      "text": "Parece oficial. O que você faria?",
+      "choices": [
+        {
+          "text": "Mandaria a senha rápido, antes que o prazo acabe.",
+          "next": "wrong",
+          "correct": false
+        },
+        {
+          "text": "Não mandaria nada: pressa, prêmio fácil e senha são sinais de golpe.",
+          "next": "right",
+          "correct": true
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "zusen",
+      "text": "E o Malgoritmo teria a chave do nosso farol. A pressa é justamente a armadilha: ela não te deixa pensar.",
+      "next": "a3"
+    },
+    "right": {
+      "speaker": "zusen",
+      "text": "Pensou como uma sentinela. A Ordem nunca pediria uma senha por mensagem.",
       "next": "a3"
     },
     "a3": {
-      "speaker": "player",
-      "text": "Spamlings?",
-      "next": "a4"
-    },
-    "a4": {
       "speaker": "zusen",
-      "text": "Criaturas feitas de mensagens falsas. Prometem prêmios, pedem senhas. Nunca acredite em mensagem que pede pressa e segredo. Leve este Filtro Antispam, vai precisar dele.",
+      "text": "Essas mensagens vêm dos *Spamlings*, criaturas feitas de *spam*. No Brejo e na saída sudoeste há cada vez mais deles. Leve este Filtro Antispam: na luta, ele bloqueia boa parte dos golpes.",
       "end": true,
       "set_flags": [
         "talked_zusen"
@@ -38,7 +59,7 @@
     },
     "again": {
       "speaker": "zusen",
-      "text": "Mensagem com pressa e prêmio fácil? Desconfie. Boa patrulha.",
+      "text": "Mensagem com pressa, prêmio fácil e pedido de senha? Desconfie. Boa patrulha.",
       "end": true,
       "repeat": true
     }

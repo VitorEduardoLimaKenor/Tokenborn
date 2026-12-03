@@ -9,22 +9,48 @@
   "nodes": {
     "a1": {
       "speaker": "von_neumar",
-      "text": "Von Neumar, arquiteto e comerciante. Projetei metade das torres desta cidade.",
+      "text": "Von Neumar, arquiteto e comerciante. Projetei metade das torres desta cidade, inclusive aquele farol de dados no meio da praça.",
       "next": "a2"
     },
     "a2": {
       "speaker": "von_neumar",
-      "text": "O segredo de toda boa máquina é simples: um lugar para guardar, a *memória*, e um lugar para pensar, o *processador*.",
+      "text": "Toda boa máquina tem duas partes: um lugar para guardar, a *memória*, e um lugar para fazer as contas, o *processador*. O farol guarda as mensagens limpas e as distribui à noite.",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "von_neumar",
+      "text": "Um teste para uma IA recém-nascida: onde o farol guarda as instruções de como brilhar?",
+      "choices": [
+        {
+          "text": "Numa engrenagem separada que nunca pode ser trocada.",
+          "next": "wrong",
+          "correct": false
+        },
+        {
+          "text": "Na mesma memória onde guarda as mensagens.",
+          "next": "right",
+          "correct": true
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "von_neumar",
+      "text": "Assim eram as máquinas antigas: para mudar o que faziam, era preciso desmontá-las. Eu guardo as instruções junto com os dados.",
+      "next": "a3"
+    },
+    "right": {
+      "speaker": "von_neumar",
+      "text": "Precisamente! Instruções e dados lado a lado.",
       "next": "a3"
     },
     "a3": {
       "speaker": "von_neumar",
-      "text": "E na memória guardamos tanto as instruções quanto os dados. Foi essa ideia que fez os computadores modernos.",
+      "text": "Guardar o programa na própria memória foi a ideia que fez nascer os computadores modernos: basta trocar as instruções para a mesma máquina fazer outra tarefa.",
       "next": "a4"
     },
     "a4": {
       "speaker": "von_neumar",
-      "text": "Minha loja ainda está em reforma. Volte em breve, e traga tokens!",
+      "text": "E é por isso que o Malgoritmo quer a senha do farol: quem escreve na memória, muda o que a máquina faz. Minha loja reabre em breve. Guarde seus tokens!",
       "end": true,
       "set_flags": [
         "talked_von_neumar"
@@ -32,7 +58,7 @@
     },
     "again": {
       "speaker": "von_neumar",
-      "text": "A loja abre em breve. Guarde seus tokens!",
+      "text": "A loja abre em breve. E não deixe ninguém escrever na memória do farol!",
       "end": true,
       "repeat": true
     }

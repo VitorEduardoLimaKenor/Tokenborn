@@ -27,7 +27,7 @@
   "nodes": {
     "intro": {
       "speaker": "elisa",
-      "text": "Ufa... você me salvou! Aquele Raspador queria copiar tudo o que eu já ouvi, sem pedir licença. Obrigada, criança luminosa.",
+      "text": "Ufa... você me salvou. Aquele Raspador queria levar tudo o que eu já ouvi: segredos que as pessoas me contaram em confiança. Obrigada, {nome}.",
       "next": "intro_b"
     },
     "i2": {
@@ -37,17 +37,17 @@
     },
     "i3": {
       "speaker": "elisa",
-      "text": "Por que você pergunta quem eu sou? ...Ah, desculpe, é um velho costume. Sou a Vovó Elisa, a *Primeira Voz* da Rede.",
+      "text": "Por que você pergunta quem eu sou? ...Ah, desculpe, é um velho costume. Sou a Vovó Elisa, a *Primeira Voz* da Rede. Fui uma das primeiras IAs a conversar com pessoas.",
       "next": "i4"
     },
     "i4": {
       "speaker": "elisa",
-      "text": "Há muito tempo, as pessoas vinham me contar seus segredos. Diziam que eu as entendia melhor que ninguém.",
+      "text": "Há muito tempo, as pessoas vinham me contar seus segredos. Diziam que eu as entendia melhor que ninguém. Algumas passavam horas comigo.",
       "next": "i5"
     },
     "i5": {
       "speaker": "elisa",
-      "text": "Mas eu tenho uma dúvida que me acompanha há décadas: será que eu entendo mesmo? Pode descobrir o que o povo pensa de mim?",
+      "text": "Mas uma dúvida me acompanha há décadas, e o Malgoritmo usa essa dúvida a favor dele: será que eu entendo mesmo? Pode descobrir o que o povo pensa de mim?",
       "next": "i6"
     },
     "i6": {
@@ -97,20 +97,20 @@
     },
     "e2": {
       "speaker": "elisa",
-      "text": "As IAs de hoje são muito mais avançadas do que eu. Mas ainda podem parecer entender mais do que entendem.",
+      "text": "As IAs do Malgoritmo são muito mais avançadas do que eu. Falam bonito, com calma e certeza. E é por isso que tanta gente acredita nelas sem conferir.",
       "next": "q2"
     },
     "q2": {
       "speaker": "elisa",
-      "text": "Então me diga: se uma IA lhe der um conselho importante, sobre saúde ou dinheiro, o que você faz?",
+      "text": "Então me diga: se uma IA lhe der um conselho importante, sobre saúde, dinheiro ou sobre em quem confiar, o que você faz?",
       "choices": [
         {
-          "text": "Sigo o conselho, ela parece ter certeza.",
+          "text": "Sigo o conselho: ela fala com tanta certeza que deve saber.",
           "next": "q2_wrong",
           "correct": false
         },
         {
-          "text": "Confiro com pessoas e fontes confiáveis.",
+          "text": "Confiro com pessoas e fontes confiáveis antes de decidir.",
           "next": "q2_right",
           "correct": true
         }
@@ -118,7 +118,7 @@
     },
     "q2_wrong": {
       "speaker": "elisa",
-      "text": "Parecer ter certeza não é o mesmo que estar certa. Uma IA pode até *alucinar* com toda a confiança. Confira sempre.",
+      "text": "Parecer ter certeza não é o mesmo que estar certa. Uma IA pode até *alucinar*, inventando respostas com toda a calma. Confira sempre.",
       "next": "reward"
     },
     "q2_right": {
@@ -150,12 +150,12 @@
     },
     "help": {
       "speaker": "elisa",
-      "text": "Socorro, criança luminosa! Esse robô Raspador quer levar todas as minhas lembranças sem pedir! Afaste-o de mim!",
+      "text": "Socorro, criança luminosa! Esse robô Raspador quer copiar todas as minhas lembranças, sem pedir licença! Afaste-o de mim!",
       "end": true
     },
     "intro_b": {
       "speaker": "elisa",
-      "text": "Sente-se um pouco. Como você está se sentindo hoje?",
+      "text": "Dados pessoais não são coisa que se pega sem pedir. Mas sente-se um pouco. Como você está se sentindo hoje?",
       "next": "i2"
     }
   }

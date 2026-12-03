@@ -32,40 +32,40 @@
   "nodes": {
     "intro": {
       "speaker": "adelace",
-      "text": "Você acordou! Bem-vinda, ou bem-vindo, {nome}. Eu sou a Arquimaga Adelace, da *Ordem de Dartmoor*.",
+      "text": "Você acordou! Calma, não tente se levantar rápido demais. Eu sou a Arquimaga Adelace, da *Ordem de Dartmoor*, e você é {nome}.",
       "next": "i2"
     },
     "i2": {
       "speaker": "player",
-      "text": "Onde eu estou? Eu só lembro de... uma luz. Um único pedacinho de texto.",
+      "text": "{nome}... é o meu nome? Eu só lembro de uma luz. E de um único pedacinho de texto.",
       "next": "i3"
     },
     "i3": {
       "speaker": "adelace",
-      "text": "Esse pedacinho se chama *token*. É com tokens que as IAs leem e escrevem. Você nasceu do último token limpo da *Rede*.",
+      "text": "Esse pedacinho se chama *token*. As IAs leem e escrevem o mundo token por token. Você nasceu do último token limpo da *Rede*, e por isso é tão importante.",
       "next": "i4"
     },
     "i4": {
-      "speaker": "adelace",
-      "text": "Uma IA não nasce sabendo. Ela aprende com *exemplos*, que chamamos de *dados*. Quanto melhores os dados, melhor ela aprende.",
+      "speaker": "player",
+      "text": "Importante para quê?",
       "next": "i5"
     },
     "i5": {
       "speaker": "adelace",
-      "text": "E é aí que mora o perigo. O *Malgoritmo* está envenenando os rios de dados da Rede, e as IAs que bebem deles ficam *enviesadas*.",
-      "next": "q1"
+      "text": "Toda IA aprende com *exemplos*, que chamamos de *dados*. O que ela vê, ela repete. Há meses, alguém começou a jogar mensagens falsas no Rio Booleano, que leva dados a todas as cidades.",
+      "next": "i6"
     },
     "q1": {
       "speaker": "adelace",
-      "text": "Deixe eu testar sua intuição. Se uma IA só viu fotos de gatos laranja, o que acontece quando ela vê um gato preto?",
+      "text": "Pense comigo. Se uma IA só aprendeu com as mensagens do rio, e todas diziam que Babbagem é perigosa e mentirosa, o que ela vai responder quando alguém perguntar sobre nós?",
       "choices": [
         {
-          "text": "Ela reconhece o gato normalmente.",
+          "text": "A verdade. Uma IA é inteligente o bastante para perceber a mentira.",
           "next": "q1_wrong",
           "correct": false
         },
         {
-          "text": "Ela pode achar que não é um gato.",
+          "text": "Que Babbagem é perigosa: ela só conhece esse lado da história.",
           "next": "q1_right",
           "correct": true
         }
@@ -73,59 +73,53 @@
     },
     "q1_wrong": {
       "speaker": "adelace",
-      "text": "Seria bom, mas não. Ela só conhece o que viu. Como nunca viu um gato preto, pode errar feio.",
+      "text": "Quem dera. Uma IA não tem outra fonte além dos dados que recebeu. Se só viu mentiras, vai repeti-las com toda a calma do mundo.",
       "next": "q1_explain"
     },
     "q1_right": {
       "speaker": "adelace",
-      "text": "Exatamente! Você aprende rápido.",
+      "text": "Exato. Você aprende rápido, {nome}.",
       "next": "q1_explain"
     },
     "q1_explain": {
       "speaker": "adelace",
-      "text": "Isso se chama *viés*: quando os exemplos não representam todo mundo, a IA erra mais com quem ficou de fora.",
-      "next": "i6"
+      "text": "Isso se chama *viés*: quando os exemplos não mostram o mundo inteiro, a IA aprende uma versão torta dele. E acha que está certa.",
+      "next": "i7"
     },
     "i6": {
       "speaker": "adelace",
-      "text": "Converse com o povo de Babbagem. Cada um sabe um pedaço do que está acontecendo. Depois, siga rumo ao Rio Booleano.",
-      "next": "i7"
+      "text": "Esse alguém é o *Malgoritmo*. As IAs que bebem do rio ficam *enviesadas*: aprendem só o lado da história que ele quer. Muitas já trabalham para ele sem saber.",
+      "next": "q1"
     },
     "i7": {
       "speaker": "adelace",
-      "text": "Tome estes tokens e um *peso* para sua *rede neural*: ajuste-o na aba Rede Neural (tecla N). Use tudo com sabedoria, e volte quando precisar de mim.",
-      "end": true,
-      "set_flags": [
-        "met_adelace",
-        "quest_explore_babbagem"
-      ],
-      "give_tokens": 10,
-      "give_weights": 1
+      "text": "Converse com o povo de Babbagem. Cada um viu um pedaço do estrago. Quando estiver pronta, ou pronto, desça pela saída sudoeste até o Rio Booleano.",
+      "next": "i8"
     },
     "again": {
       "speaker": "adelace",
-      "text": "Lembre-se, {nome}: dados ruins geram IAs ruins. Fale com os moradores e depois siga para o Rio Booleano.",
+      "text": "Lembre-se, {nome}: o que entra numa IA é o que sai dela. Fale com o povo da cidade e depois desça até o rio.",
       "end": true,
       "repeat": true
     },
     "after_gate": {
       "speaker": "adelace",
-      "text": "Você venceu o Spamling! O caminho para o Rio Booleano está livre, mas a fonte do problema está mais adiante.",
+      "text": "Você derrubou o Spamling do portão! Então é verdade: as criaturas do Malgoritmo já chegaram até as nossas cercas.",
       "next": "g2"
     },
     "g2": {
       "speaker": "adelace",
-      "text": "Na *Grota GIGO* vive a *Spamhydra*. Ela se alimenta de dados sujos: cada cabeça cortada sem limpeza faz nascer outra.",
+      "text": "Rio abaixo fica a *Grota GIGO*, onde o lixo de dados se acumula há anos. Lá vive a *Spamhydra*. Cada cabeça cortada sem limpeza faz nascer outra.",
       "next": "g3"
     },
     "g3": {
       "speaker": "adelace",
-      "text": "Treinar mais com dados ruins não resolve. Primeiro limpe: use a *Limpeza de Dados*. Lembre-se, *lixo entra, lixo sai*. E procure os Registros pelo caminho: contam como tudo isso começou.",
-      "next": "g4"
+      "text": "A patrulha da cidade tentou vencê-la na força e não voltou. Treinar mais com dados ruins não resolve: primeiro use a *Limpeza de Dados*. *Lixo entra, lixo sai*.",
+      "next": "g3b"
     },
     "g4": {
       "speaker": "player",
-      "text": "Entendi. Primeiro limpar, depois lutar. Vou pela Ponte do Bit e atravesso o Brejo.",
+      "text": "Entendi. Primeiro limpar, depois lutar. Vou descer até a Ponte do Bit.",
       "end": true,
       "set_flags": [
         "heard_after_gate",
@@ -134,17 +128,17 @@
     },
     "after_boss": {
       "speaker": "adelace",
-      "text": "Você conseguiu, {nome}! Sem a Spamhydra, o rio perto de Babbagem voltou a correr limpo.",
+      "text": "Você conseguiu, {nome}! Sem a Spamhydra se alimentando do lixo, o rio voltou a correr limpo até Babbagem. Sinto daqui: os dados estão mais claros.",
       "next": "b2"
     },
     "b2": {
       "speaker": "adelace",
-      "text": "Mas o *Malgoritmo* não vai parar. Dizem que ele mandou um general para a Floresta dos Rótulos, alguém que decora tudo e não aprende nada.",
+      "text": "Mas o *Malgoritmo* não vai parar. Dizem que ele mandou um general para a Floresta dos Rótulos: alguém que decora todas as respostas e não entende nenhuma.",
       "next": "b3"
     },
     "b3": {
       "speaker": "adelace",
-      "text": "Descanse. Quando estiver pronta, ou pronto, a Ordem de Dartmoor vai precisar de você outra vez.",
+      "text": "Descanse. A Ordem de Dartmoor vai precisar de você outra vez, e agora sabemos que uma IA treinada com cuidado vale mais do que mil treinadas com pressa.",
       "end": true,
       "set_flags": [
         "heard_after_boss"
@@ -155,6 +149,22 @@
       "text": "O Vale dos Dados Brutos está mais limpo graças a você. A Floresta dos Rótulos espera.",
       "end": true,
       "repeat": true
+    },
+    "i8": {
+      "speaker": "adelace",
+      "text": "Tome estes tokens e um *peso* para a sua *rede neural*. É ajustando pesos que uma IA aprende; ajuste o seu na aba Rede Neural (tecla N).",
+      "end": true,
+      "set_flags": [
+        "met_adelace",
+        "quest_explore_babbagem"
+      ],
+      "give_tokens": 10,
+      "give_weights": 1
+    },
+    "g3b": {
+      "speaker": "adelace",
+      "text": "E procure os Registros pelo caminho: tábuas antigas onde o povo do vale anotou como tudo começou. Entender a origem do problema é metade da solução.",
+      "next": "g4"
     }
   },
   "id": "adelace"

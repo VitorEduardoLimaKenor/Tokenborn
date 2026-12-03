@@ -23,7 +23,7 @@ func _ready() -> void:
 		for pair in str(args.get("look", "")).split(",", false):
 			var kv := pair.split(":")
 			look[kv[0]] = kv[1]
-		SaveManager.new_game(1, CharacterData.new_player("Lumen", look, attrs))
+		SaveManager.new_game(1, CharacterData.new_player(str(args.get("name", "Lumen")), look, attrs))
 		SaveManager.data["play_time"] = 1520.0
 		SaveManager.save_game()
 

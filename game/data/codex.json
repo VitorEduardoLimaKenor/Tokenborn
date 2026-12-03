@@ -38,7 +38,7 @@
       "category": "concepts",
       "title": "Dados e exemplos",
       "body": "Uma IA não nasce sabendo. Ela aprende vendo muitos *exemplos*, que chamamos de *dados de treino*. Quanto mais variados e corretos forem os exemplos, melhor ela aprende.",
-      "real_life": "Para reconhecer gatos em fotos, uma IA precisa ver milhares de fotos de gatos: de várias cores, raças, ângulos e lugares.",
+      "real_life": "Um assistente que ajuda médicos só acerta se aprendeu com muitos casos reais e bem registrados, de pacientes diferentes. Se os exemplos forem poucos ou errados, as respostas também serão.",
       "terms": [
         "dados",
         "exemplos"
@@ -75,8 +75,8 @@
       "id": "rotular",
       "category": "concepts",
       "title": "Rotular dados",
-      "body": "*Rotular dados* é dizer o que cada exemplo é: \"isto é um gato\", \"isto é um cachorro\". A IA confia nos rótulos; se eles estiverem errados, ela aprende errado.",
-      "real_life": "Muitas IAs de imagem foram treinadas com milhões de fotos rotuladas uma a uma por pessoas.",
+      "body": "*Rotular dados* é dizer o que cada exemplo é: \"este e-mail é spam\", \"este trigo está estragado\". A IA confia nos rótulos; se eles estiverem errados, ela aprende errado e com toda a certeza.",
+      "real_life": "Muitas IAs foram treinadas com milhões de exemplos rotulados um a um por pessoas. Por isso, rótulos trocados (por erro ou de propósito) são um dos jeitos mais simples de estragar uma IA.",
       "terms": [
         "rotular dados",
         "rótulo",
@@ -213,7 +213,7 @@
       "id": "malgoritmo",
       "category": "concepts",
       "title": "O Malgoritmo",
-      "body": "O vilão da Rede. Ele envenena os rios de dados e prende as IAs em câmaras de eco, criando um exército de IAs *enviesadas*.",
+      "body": "O vilão da Rede. Joga mensagens falsas e repetidas nos rios de dados e prende as IAs em câmaras de eco, criando um exército de IAs *enviesadas* que trabalham para ele sem saber.",
       "real_life": "Não existe um Malgoritmo de verdade, mas os perigos que ele representa existem: dados ruins, desinformação e IAs usadas para enganar pessoas.",
       "terms": [
         "malgoritmo"
@@ -258,7 +258,7 @@
       "category": "concepts",
       "title": "Envenenamento de dados",
       "body": "Alguém coloca de propósito exemplos falsos ou manipulados nos dados de treino para fazer a IA aprender errado.",
-      "real_life": "Pesquisadores já mostraram que algumas poucas imagens manipuladas podem fazer uma IA confundir uma placa de PARE com outra coisa.",
+      "real_life": "Pesquisadores mostraram que inserir uma pequena quantidade de exemplos manipulados nos dados de treino pode fazer um modelo aprender um comportamento escondido, que só aparece quando o atacante quer. Por isso é importante saber de onde vêm os dados.",
       "terms": [
         "envenenamento de dados",
         "dados envenenados",
@@ -291,7 +291,7 @@
       "id": "char_adelace",
       "category": "characters",
       "title": "Arquimaga Adelace",
-      "body": "Mentora de Lumen e líder da Ordem de Dartmoor. Acredita que as máquinas podem ir muito além de fazer contas.",
+      "body": "Mentora de {nome} e líder da Ordem de Dartmoor. Acredita que as máquinas podem ir muito além de fazer contas.",
       "real_life": "",
       "inspired_by": "Ada Lovelace (1815–1852), matemática inglesa. Em 1843 escreveu o que é considerado o primeiro algoritmo feito para uma máquina, a Máquina Analítica de Charles Babbage, e imaginou que máquinas poderiam até compor música.",
       "sprite": "res://assets/sprites/npcs/adelace.png"
@@ -300,7 +300,7 @@
       "id": "char_pascoal",
       "category": "characters",
       "title": "Pascoal, o Padeiro",
-      "body": "Padeiro da praça de Babbagem. Conta cada pão na sua calculadora de engrenagens.",
+      "body": "Padeiro da praça de Babbagem. Conta cada pão na sua calculadora de engrenagens. Comprou farinha barata de um mercador de capa magenta, e todo pão passou a sair azedo.",
       "real_life": "",
       "inspired_by": "Blaise Pascal (1623–1662), matemático francês. Aos 19 anos construiu a Pascalina (1642), uma calculadora mecânica de engrenagens para ajudar o pai a fazer contas de impostos.",
       "sprite": "res://assets/sprites/npcs/pascoal.png"
@@ -309,7 +309,7 @@
       "id": "char_hollerina",
       "category": "characters",
       "title": "Dona Hollerina",
-      "body": "Feirante que organiza tudo em cartões perfurados.",
+      "body": "Feirante que registra tudo em cartões perfurados. Descobriu que alguém trocou as etiquetas da sua pilha: cartões de trigo estragado marcados como bons.",
       "real_life": "",
       "inspired_by": "Herman Hollerith (1860–1929), inventor norte-americano. Criou máquinas que liam cartões perfurados e aceleraram muito a contagem do censo dos Estados Unidos de 1890. Sua empresa deu origem à IBM.",
       "sprite": "res://assets/sprites/npcs/hollerina.png"
@@ -318,7 +318,7 @@
       "id": "char_boolinho",
       "category": "characters",
       "title": "Boolinho",
-      "body": "Menino de Babbagem que só responde \"sim\" ou \"não\".",
+      "body": "Menino de Babbagem que só responde \"sim\" ou \"não\", como as luzes do seu colar: acesa é 1, apagada é 0.",
       "real_life": "",
       "inspired_by": "George Boole (1815–1864), matemático inglês. Criou a lógica booleana, uma matemática do verdadeiro e falso que hoje está por trás de todos os circuitos dos computadores.",
       "sprite": "res://assets/sprites/npcs/boolinho.png"
@@ -327,7 +327,7 @@
       "id": "char_zusen",
       "category": "characters",
       "title": "Sentinela Zusen",
-      "body": "Guarda de Babbagem. Sério, mas sempre avisa dos perigos.",
+      "body": "Sentinela de Babbagem. Recebeu uma mensagem falsa pedindo a senha do farol da praça e não caiu no golpe.",
       "real_life": "",
       "inspired_by": "Konrad Zuse (1910–1995), engenheiro alemão. Construiu o Z3 (1941), considerado o primeiro computador programável e totalmente automático que funcionou.",
       "sprite": "res://assets/sprites/npcs/zusen.png"
@@ -336,7 +336,7 @@
       "id": "char_hedra",
       "category": "characters",
       "title": "Hedra Lamar",
-      "body": "Mercadora viajante. Seu aparelho capta sinais de todas as cidades.",
+      "body": "Mercadora viajante. Seu aparelho capta sinais de todas as cidades, e ela confere cada boato antes de acreditar.",
       "real_life": "",
       "inspired_by": "Hedy Lamarr (1914–2000), atriz e inventora. Durante a Segunda Guerra, criou com George Antheil um sistema de \"salto de frequência\" para comunicação por rádio, ideia que inspirou tecnologias como Wi-Fi e Bluetooth.",
       "sprite": "res://assets/sprites/npcs/hedra.png"
@@ -345,7 +345,7 @@
       "id": "char_von_neumar",
       "category": "characters",
       "title": "Von Neumar",
-      "body": "Arquiteto e comerciante. Projetou metade das torres de Babbagem.",
+      "body": "Arquiteto e comerciante. Projetou o farol de dados da praça, que guarda instruções e mensagens na mesma memória.",
       "real_life": "",
       "inspired_by": "John von Neumann (1903–1957), matemático húngaro-americano. Em 1945 descreveu a arquitetura em que o programa e os dados ficam na mesma memória, usada até hoje na maioria dos computadores.",
       "sprite": "res://assets/sprites/npcs/von_neumar.png"
@@ -354,7 +354,7 @@
       "id": "char_elisa",
       "category": "characters",
       "title": "Vovó Elisa",
-      "body": "Uma IA muito antiga, a Primeira Voz da Rede.",
+      "body": "Uma IA muito antiga, a Primeira Voz da Rede. Foi salva de um Raspador na Margem do Rio e quer saber se realmente entende as pessoas.",
       "real_life": "",
       "inspired_by": "ELIZA (1966), um dos primeiros programas de conversa, criado por Joseph Weizenbaum. Era bem simples, mas muitas pessoas acreditaram que ela as entendia de verdade.",
       "sprite": "res://assets/sprites/npcs/elisa.png"
@@ -533,7 +533,7 @@
       "category": "characters",
       "title": "Soldado Atanásio",
       "sprite": "res://assets/sprites/npcs/atanasio.png",
-      "body": "Soldado de Babbagem, o único da patrulha que voltou da Grota GIGO.",
+      "body": "Soldado de Babbagem, o único da patrulha que voltou da Grota GIGO. Viu de perto o que acontece quando se luta contra a Spamhydra sem limpar os dados.",
       "real_life": "",
       "inspired_by": "John Atanasoff (1903–1995), físico norte-americano. Com Clifford Berry, construiu o ABC (1942), um dos primeiros computadores eletrônicos digitais, que já usava números binários (0 e 1)."
     }

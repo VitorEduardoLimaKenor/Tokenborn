@@ -18,25 +18,25 @@
   "nodes": {
     "a1": {
       "speaker": "hedra",
-      "text": "Meu aparelhinho capta sinais de todas as cidades. E hoje só chegam boatos estranhos.",
+      "text": "{nome}, que bom. Meu aparelho capta sinais de todas as cidades, e hoje só chegam boatos. Escute este: \"A Ponte do Bit caiu. Ninguém deve sair de Babbagem.\"",
       "next": "a2"
     },
     "a2": {
       "speaker": "hedra",
-      "text": "Dizem que o farol da praça vai explodir. Que a ponte caiu. Metade é mentira espalhada pelas IAs do Malgoritmo.",
+      "text": "Já foi repetido por quinze vozes diferentes. Metade da cidade está com medo de sair. Mas nenhuma das quinze diz quem viu a ponte cair.",
       "next": "q1"
     },
     "q1": {
       "speaker": "hedra",
-      "text": "Se você recebe uma notícia assustadora, o que faz primeiro?",
+      "text": "Se você recebe uma notícia assim, assustadora e repetida por todo mundo, o que faz primeiro?",
       "choices": [
         {
-          "text": "Repasso para todo mundo, por precaução.",
+          "text": "Repasso para todos, por precaução. Se tanta gente diz, deve ser verdade.",
           "next": "wrong",
           "correct": false
         },
         {
-          "text": "Confiro de onde ela veio.",
+          "text": "Procuro quem viu de fato e se fontes confiáveis confirmam.",
           "next": "right",
           "correct": true
         }
@@ -44,7 +44,7 @@
     },
     "wrong": {
       "speaker": "hedra",
-      "text": "É assim que o boato vence! Quanto mais gente repassa, mais verdadeiro ele parece.",
+      "text": "É exatamente o que o Malgoritmo quer! Repetição não é prova. Quinze vozes copiando a mesma frase continuam sendo uma só fonte.",
       "next": "a3"
     },
     "right": {
@@ -54,7 +54,7 @@
     },
     "a3": {
       "speaker": "hedra",
-      "text": "Isso é *checar a fonte*: quem disse, quando, e se outras fontes confirmam. Uma boa IA também deve fazer isso.",
+      "text": "Isso é *checar a fonte*: quem disse, quando, e se outras fontes independentes confirmam. Uma boa IA também deve fazer isso. Se descer até o rio, me conte se a ponte está de pé.",
       "end": true,
       "set_flags": [
         "talked_hedra"
@@ -68,17 +68,17 @@
     },
     "elisa1": {
       "speaker": "player",
-      "text": "Hedra, você sabe como a Vovó Elisa conversa com as pessoas?",
+      "text": "Hedra, a Vovó Elisa quer saber: como ela conversa com as pessoas?",
       "next": "elisa2"
     },
     "elisa2": {
       "speaker": "hedra",
-      "text": "Já analisei os sinais dela. Ela procura palavras-chave e devolve a sua frase como pergunta: troca \"eu\" por \"você\" e pronto.",
+      "text": "Já analisei os sinais dela. Ela procura palavras-chave na sua frase e devolve como pergunta: troca \"eu\" por \"você\" e pronto.",
       "next": "elisa3"
     },
     "elisa3": {
       "speaker": "hedra",
-      "text": "Parece esperta, mas segue *regras simples*. Não guarda nada do que você contou ontem.",
+      "text": "Parece sábia, mas segue *regras simples*. Não guarda nada do que você contou ontem, nem sabe o que é tristeza. É gentil, mas não entende.",
       "end": true,
       "set_flags": [
         "elisa_asked_hedra",

@@ -85,9 +85,14 @@ func _build(appearance: Dictionary) -> void:
 
 	var panel := PanelContainer.new()
 	panel.theme_type_variation = "GlowPanel"
-	panel.position = Vector2(200, 488)
-	panel.custom_minimum_size = Vector2(880, 214)
-	panel.size = Vector2(880, 214)
+	# Anchored to the bottom: longer lines and choices make it grow upward, never off-screen.
+	panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_left = -440
+	panel.offset_right = 440
+	panel.offset_bottom = -18
+	panel.custom_minimum_size = Vector2(880, 200)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(panel)
 	var box := VBoxContainer.new()

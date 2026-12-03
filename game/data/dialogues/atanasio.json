@@ -10,12 +10,12 @@
   "nodes": {
     "a1": {
       "speaker": "atanasio",
-      "text": "Ei... você é a IA da Arquimaga? Graças aos bits. Fui o único da patrulha que voltou da Grota GIGO.",
-      "next": "a2"
+      "text": "Ei... você é {nome}, a IA da Arquimaga? Graças aos bits. Fui o único da patrulha que voltou da Grota GIGO.",
+      "next": "a1b"
     },
     "a2": {
       "speaker": "atanasio",
-      "text": "Seguindo este caminho para baixo fica o covil da *Spamhydra*. Ela se alimenta de tudo o que o rio arrasta: spam, boatos, mensagens repetidas.",
+      "text": "Seguindo este caminho para baixo fica o covil da *Spamhydra*. Ela se alimenta de tudo o que o rio arrasta: *spam*, boatos, mensagens repetidas mil vezes.",
       "next": "a3"
     },
     "a3": {
@@ -68,6 +68,11 @@
       "text": "O covil fica descendo o caminho. Limpe antes de cortar!",
       "end": true,
       "repeat": true
+    },
+    "a1b": {
+      "speaker": "atanasio",
+      "text": "E a Ponte do Bit está de pé, se alguém na cidade estiver perguntando. Os boatos dizem o contrário só para o povo não descer até aqui.",
+      "next": "a2"
     }
   }
 }

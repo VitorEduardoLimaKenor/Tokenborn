@@ -154,9 +154,13 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
   Formato: `start`, `start_if` (fala diferente conforme o progresso), `nodes` com `speaker`, `text`, `next`,
   `choices` ou `end`, e efeitos `set_flags` / `give_tokens`. No texto: `{nome}` = nome do jogador; `*termo*` = destaque.
 - Os testes validam todos os arquivos de diálogo (nós inexistentes, personagem desconhecido, `*` sem par).
-- Conteúdo atual em Babbagem: Adelace (início da história, token, dados, viés + pergunta), Pascoal (lixo entra,
-  lixo sai), Dona Hollerina (rotular dados + pergunta), Boolinho (0 e 1 + pergunta), Zusen (spam), Hedra (checar
-  a fonte + pergunta), Von Neumar (memória e processador).
+- Conteúdo atual: perguntas ligadas à história, não a exemplos soltos. Adelace (token, dados, viés: o que uma IA
+  que só bebeu do rio envenenado diz sobre Babbagem?), Pascoal (farinha barata do mercador magenta: lixo entra,
+  lixo sai), Hollerina (etiquetas trocadas nos cartões de trigo: rotular dados), Boolinho (bits trocados no Rio
+  Booleano: 0 e 1), Zusen (mensagem falsa pedindo a senha do farol: spam e golpes), Hedra (boato da ponte caída
+  repetido por quinze vozes: checar a fonte), Von Neumar (onde o farol guarda as instruções: memória e processador),
+  Vovó Elisa (efeito ELIZA, privacidade, conferir conselhos de IA), Soldado Atanásio (limpar antes de lutar).
+- O nome escolhido pelo jogador entra com `{nome}` em diálogos, Códex e registros.
 
 ### 9. Salvamento
 - Salvamento automático nos abrigos + salvamento manual.

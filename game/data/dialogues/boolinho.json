@@ -18,20 +18,22 @@
   "nodes": {
     "a1": {
       "speaker": "boolinho",
-      "text": "Oi! Eu só respondo sim ou não. Pergunta alguma coisa!",
-      "next": "q1"
+      "text": "Oi! Eu só respondo sim ou não. Meu avô diz que é assim que as máquinas pensam. Pergunta alguma coisa! Não, espera, eu pergunto primeiro.",
+      "next": "q0"
     },
     "q1": {
       "speaker": "boolinho",
-      "text": "Tá, eu pergunto primeiro: você é uma IA?",
+      "text": "Agora a pergunta difícil. Se o Malgoritmo trocar uns 1 por 0 no meio de uma mensagem do rio, o que acontece com ela?",
       "choices": [
         {
-          "text": "Sim.",
-          "next": "yes"
+          "text": "Nada, é só um pedacinho.",
+          "next": "q1_wrong",
+          "correct": false
         },
         {
-          "text": "Não.",
-          "next": "no"
+          "text": "Ela chega diferente, e pode dizer outra coisa.",
+          "next": "q1_right",
+          "correct": true
         }
       ]
     },
@@ -47,11 +49,8 @@
     },
     "a2": {
       "speaker": "boolinho",
-      "text": "Meu avô disse que os computadores pensam assim, só com *0 e 1*, sim e não. Juntando um montão deles, dá pra fazer qualquer coisa!",
-      "end": true,
-      "set_flags": [
-        "talked_boolinho"
-      ]
+      "text": "O Rio Booleano carrega mensagens assim, só com *0 e 1*. Juntando um montão deles dá pra escrever qualquer coisa: letras, números, até o desenho do seu rosto!",
+      "next": "q1"
     },
     "again": {
       "speaker": "boolinho",
@@ -61,7 +60,7 @@
     },
     "elisa1": {
       "speaker": "player",
-      "text": "Boolinho, o que você acha da Vovó Elisa?",
+      "text": "Boolinho, a Vovó Elisa me pediu para perguntar: o que você acha dela?",
       "next": "elisa2"
     },
     "elisa2": {
@@ -71,10 +70,42 @@
     },
     "elisa3": {
       "speaker": "boolinho",
-      "text": "Sim! Ela entende tudo! ...Acho que sim.",
+      "text": "Sim! Ela entende tudo! ...Acho que sim. Ela sempre devolve a minha pergunta. Isso é entender?",
       "end": true,
       "set_flags": [
         "elisa_asked_boolinho",
+        "talked_boolinho"
+      ]
+    },
+    "q0": {
+      "speaker": "boolinho",
+      "text": "Você é uma IA?",
+      "choices": [
+        {
+          "text": "Sim.",
+          "next": "yes"
+        },
+        {
+          "text": "Não.",
+          "next": "no"
+        }
+      ]
+    },
+    "q1_wrong": {
+      "speaker": "boolinho",
+      "text": "Não! Meu avô mostrou: a letra A vira outra letra se você trocar um só! Um bit errado muda tudo.",
+      "next": "a3"
+    },
+    "q1_right": {
+      "speaker": "boolinho",
+      "text": "Sim! Uma luzinha trocada e a palavra vira outra palavra!",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "boolinho",
+      "text": "Por isso o rio precisa estar limpo. Agora vou brincar de apagar e acender. Sim! Não! Sim!",
+      "end": true,
+      "set_flags": [
         "talked_boolinho"
       ]
     }
