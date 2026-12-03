@@ -5,7 +5,9 @@ Preferência: licenças **CC0** (domínio público) ou **CC-BY** (exige crédito
 
 | Arquivo / pasta | Autor | Fonte (link) | Licença |
 |---|---|---|---|
-| _(nenhum ainda)_ | | | |
+| fonts/Cinzel.ttf | Natanael Gama | [Google Fonts](https://fonts.google.com/specimen/Cinzel) | SIL OFL 1.1 (`fonts/OFL.txt`) |
+| fonts/AtkinsonHyperlegible-*.ttf | Braille Institute | [Google Fonts](https://fonts.google.com/specimen/Atkinson+Hyperlegible) | SIL OFL 1.1 |
+| backgrounds/title.png, menu_blur.jpg, babbagem_blur.jpg | Arte conceitual do projeto (ver abaixo) | — | Gerada por IA |
 
 ## Arte conceitual (docs/arte-conceitual/)
 

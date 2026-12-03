@@ -1,0 +1,102 @@
+extends Node
+## Automated checks. Run from the repository root:
+##   godot --headless --path game res://tests/run_tests.tscn
+## Exits with code 0 when everything passes, 1 otherwise.
+
+var _failures := 0
+var _checks := 0
+
+
+func _ready() -> void:
+	SaveManager.path_prefix = "user://test_save_slot_"
+	_cleanup()
+
+	_test_character_data()
+	_test_new_game_and_reload()
+	_test_two_slots_are_independent()
+	_test_delete_slot()
+	_test_corrupted_save()
+	_test_formatting()
+
+	_cleanup()
+	print("%d verificações, %d falhas" % [_checks, _failures])
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func check(condition: bool, message: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+		printerr("FALHOU: ", message)
+
+
+func _cleanup() -> void:
+	for slot in range(1, SaveManager.SLOT_COUNT + 1):
+		SaveManager.delete_slot(slot)
+
+
+func _sample_player(player_name := "Ada") -> Dictionary:
+	var attrs := CharacterData.base_attributes()
+	attrs["precision"] += 4
+	attrs["context"] += 4
+	return CharacterData.new_player(player_name, {"cloak": "night", "light": "green", "mask": "eyes", "weapon": "staff"}, attrs)
+
+
+func _test_character_data() -> void:
+	var rules := CharacterData.attribute_rules()
+	check(rules.get("list", []).size() == 4, "deve haver 4 atributos")
+	var base := CharacterData.base_attributes()
+	check(base.size() == 4 and base["precision"] == 3, "atributos começam em 3")
+	for category in ["cloak", "light", "mask", "weapon"]:
+		check(not CharacterData.options(category).is_empty(), "categoria %s tem opções" % category)
+	for opt in CharacterData.options("light"):
+		check(opt["id"] != "magenta", "magenta é reservado para a corrupção")
+	var stats := CharacterData.derived_stats({"precision": 3, "generalization": 3, "robustness": 5, "context": 7})
+	check(stats["max_hp"] == 110, "vida = 60 + robustez*10")
+	check(stats["max_context"] == 45, "contexto = 10 + contexto*5")
+	check(CharacterData.option("cloak", "nao-existe")["id"] == "graphite", "opção inválida volta para a primeira")
+
+
+func _test_new_game_and_reload() -> void:
+	check(not SaveManager.has_save(1), "slot 1 começa vazio")
+	check(SaveManager.new_game(1, _sample_player("Ada")), "novo jogo é salvo")
+	check(SaveManager.has_save(1), "arquivo do slot 1 existe")
+	var loaded := SaveManager.read_slot(1)
+	check(loaded["player"]["name"] == "Ada", "nome é lido do save")
+	check(loaded["player"]["appearance"]["mask"] == "eyes", "aparência é lida do save")
+	check(int(loaded["player"]["attributes"]["precision"]) == 7, "atributos são lidos do save")
+	check(loaded["location"]["area"] == "babbagem", "jogo começa em Babbagem")
+	check(SaveManager.load_game(1) and SaveManager.current_slot == 1, "carregar define o slot atual")
+
+
+func _test_two_slots_are_independent() -> void:
+	SaveManager.new_game(2, _sample_player("Turvald"))
+	check(SaveManager.read_slot(1)["player"]["name"] == "Ada", "slot 1 não muda ao criar o slot 2")
+	check(SaveManager.read_slot(2)["player"]["name"] == "Turvald", "slot 2 guarda o próprio jogo")
+	SaveManager.load_game(1)
+	SaveManager.data["player"]["level"] = 2
+	SaveManager.save_game()
+	check(int(SaveManager.read_slot(1)["player"]["level"]) == 2, "salvar grava no slot atual")
+	check(int(SaveManager.read_slot(2)["player"]["level"]) == 1, "salvar não mexe no outro slot")
+
+
+func _test_delete_slot() -> void:
+	SaveManager.load_game(2)
+	SaveManager.delete_slot(2)
+	check(not SaveManager.has_save(2), "apagar remove o arquivo")
+	check(SaveManager.current_slot == 0 and SaveManager.data.is_empty(), "apagar o slot atual limpa o jogo em memória")
+	check(SaveManager.has_save(1), "apagar o slot 2 mantém o slot 1")
+	check(not SaveManager.save_game(), "sem jogo carregado, salvar não grava nada")
+
+
+func _test_corrupted_save() -> void:
+	var file := FileAccess.open(SaveManager.slot_path(2), FileAccess.WRITE)
+	file.store_string("{isto não é json")
+	file = null
+	check(SaveManager.read_slot(2).is_empty(), "save corrompido aparece como vazio")
+	check(not SaveManager.load_game(2), "save corrompido não carrega")
+
+
+func _test_formatting() -> void:
+	check(SaveManager.format_play_time(3725) == "1h 02min", "tempo de jogo formatado")
+	check(SaveManager.format_date(0).length() == 16, "data no formato dd/mm/aaaa hh:mm")

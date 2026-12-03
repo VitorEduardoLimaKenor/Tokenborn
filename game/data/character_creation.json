@@ -1,0 +1,73 @@
+{
+  "default_name": "Lumen",
+  "max_name_length": 16,
+  "appearance": {
+    "cloak": {
+      "label": "Manto",
+      "options": [
+        {"id": "graphite", "name": "Grafite", "color": "#2b3038"},
+        {"id": "night", "name": "Azul-noite", "color": "#1d2b45"},
+        {"id": "moss", "name": "Musgo", "color": "#2f3f2d"},
+        {"id": "leather", "name": "Couro", "color": "#4a3728"},
+        {"id": "mist", "name": "Névoa", "color": "#59616b"}
+      ]
+    },
+    "light": {
+      "label": "Cor da luz",
+      "hint": "O magenta não aparece aqui: no mundo da Rede, é a cor da corrupção.",
+      "options": [
+        {"id": "cyan", "name": "Ciano", "color": "#3ff0e0"},
+        {"id": "blue", "name": "Azul elétrico", "color": "#4aa8ff"},
+        {"id": "green", "name": "Verde-dado", "color": "#5dffa0"},
+        {"id": "white", "name": "Branco", "color": "#e8f4ff"},
+        {"id": "amber", "name": "Âmbar", "color": "#ffc857"}
+      ]
+    },
+    "mask": {
+      "label": "Máscara",
+      "options": [
+        {"id": "visor", "name": "Visor"},
+        {"id": "eyes", "name": "Olhos"},
+        {"id": "circuit", "name": "Circuito"}
+      ]
+    },
+    "weapon": {
+      "label": "Arma",
+      "options": [
+        {"id": "blade", "name": "Lâmina de Luz"},
+        {"id": "staff", "name": "Cajado de Dados"}
+      ]
+    }
+  },
+  "attributes": {
+    "base_value": 3,
+    "max_value": 8,
+    "starting_points": 8,
+    "list": [
+      {
+        "id": "precision",
+        "name": "Precisão",
+        "effect": "Aumenta o dano e a chance de acerto.",
+        "real_life": "É o quanto uma IA acerta. Uma IA só fica precisa se aprendeu com exemplos bons e corretos."
+      },
+      {
+        "id": "generalization",
+        "name": "Generalização",
+        "effect": "Dá bônus contra inimigos que você nunca enfrentou.",
+        "real_life": "É aprender de verdade em vez de decorar. Uma IA que generaliza bem resolve problemas novos, que não estavam nos exemplos de treino."
+      },
+      {
+        "id": "robustness",
+        "name": "Robustez",
+        "effect": "Aumenta a vida, a defesa e a resistência a efeitos negativos.",
+        "real_life": "É resistir a dados ruins, a ruído e a tentativas de enganar a IA de propósito."
+      },
+      {
+        "id": "context",
+        "name": "Contexto",
+        "effect": "Aumenta os pontos de Contexto, usados para as habilidades.",
+        "real_life": "É quanto texto uma IA consegue \"lembrar\" de uma vez. Isso se chama janela de contexto."
+      }
+    ]
+  }
+}

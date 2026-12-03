@@ -1,0 +1,33 @@
+extends Node
+## Saves a screenshot of one screen, for reviewing the UI without clicking through it.
+## Needs a display (use xvfb-run on a server). From the repository root:
+##   godot --path game res://tests/screenshot.tscn -- --scene=slots --out=/tmp/slots.png [--with-save]
+## --with-save creates a sample game in slot 1 (in a test location, never the player's saves).
+
+func _ready() -> void:
+	var args := {}
+	for arg in OS.get_cmdline_user_args():
+		var parts := arg.trim_prefix("--").split("=", true, 1)
+		args[parts[0]] = parts[1] if parts.size() > 1 else "true"
+
+	SaveManager.path_prefix = "user://shot_save_slot_"
+	for slot in range(1, SaveManager.SLOT_COUNT + 1):
+		SaveManager.delete_slot(slot)
+	if args.has("with-save"):
+		var attrs := CharacterData.base_attributes()
+		attrs["robustness"] += 5
+		attrs["generalization"] += 3
+		SaveManager.new_game(1, CharacterData.new_player("Lumen", {"cloak": "graphite", "light": "cyan", "mask": "visor", "weapon": "blade"}, attrs))
+		SaveManager.data["play_time"] = 1520.0
+		SaveManager.save_game()
+
+	var scene: PackedScene = load(Router.SCENES[args.get("scene", "title")])
+	var screen := scene.instantiate()
+	get_tree().root.add_child.call_deferred(screen)
+	for i in 30:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(args.get("out", "user://screenshot.png"))
+	for slot in range(1, SaveManager.SLOT_COUNT + 1):
+		SaveManager.delete_slot(slot)
+	get_tree().quit()

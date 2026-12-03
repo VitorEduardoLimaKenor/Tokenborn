@@ -24,3 +24,5 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Exploração em vista 3/4 com **movimento livre**; batalha em **vista lateral** com abas Ataques/Habilidades/Itens | Mesmo tipo de telas do gênero de referência | ✅ Aprovada |
 | 2026-12-03 | Mapa do mundo em pergaminho, continente pequeno com 5 regiões separadas por paredões (substitui as opções Rio/Arquipélago/Espiral) | Mais próximo da referência e menor, cabe no prazo | ✅ Aprovada |
 | 2026-12-03 | Resolução base 1280×720, filtro linear | Adequado à arte pintada | ✅ Aprovada |
+| 2026-12-03 | Fluxo inicial: tela inicial → 2 slots de save → criação de personagem (nome, aparência, 8 pontos em atributos) | Pedido do autor | ✅ Aprovada |
+| 2026-12-03 | Personagem desenhado por código (provisório) até termos arte pintada em camadas | Sem cota de geração de imagens agora; mantém as opções de personalização | ✅ Aprovada |

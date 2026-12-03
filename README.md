@@ -69,9 +69,15 @@ Tokenborn/
 2. Abra o Godot → *Importar* → selecione `game/project.godot`.
 3. Pressione **F5**.
 
+Testes automáticos (na raiz do repositório):
+
+```bash
+godot --headless --path game res://tests/run_tests.tscn
+```
+
 ## Status
 
-🚧 Em pré-produção: definição de história, design e estrutura.
+🚧 Em desenvolvimento: tela inicial, 2 slots de save e criação de personagem prontos. Próximo: exploração de Babbagem.
 
 ## Licença
 

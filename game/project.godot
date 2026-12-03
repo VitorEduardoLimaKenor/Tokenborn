@@ -8,14 +8,22 @@ config_version=5
 
 config/name="Tokenborn"
 config/description="RPG educativo por turnos sobre como as IAs funcionam e falham."
+run/main_scene="res://scenes/ui/title_screen.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+Settings="*res://scripts/autoload/settings.gd"
+UiTheme="*res://scripts/autoload/ui_theme.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+Router="*res://scripts/autoload/router.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep"
 
 [internationalization]
 

@@ -23,6 +23,17 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 
 ## Sistemas
 
+### 0. Tela inicial, saves e criação de personagem
+- **Tela inicial:** arte da capa com o menu Jogar, Opções (tela cheia, volume), Créditos e Sair (Sair não aparece no navegador).
+- **Saves:** **2 slots**. Um slot vazio mostra "Novo jogo"; um slot ocupado mostra nome, nível, local, tempo de jogo e
+  data do último salvamento, com **Continuar** e **Apagar** (pede confirmação). O jogo salva sozinho no slot escolhido
+  (ao entrar numa área e a cada 60 s). Arquivos em `user://save_slot_N.json`; no navegador ficam guardados no próprio navegador.
+- **Criação de personagem:** nome (até 16 letras), aparência (manto, cor da luz, máscara, arma) e **8 pontos** para
+  distribuir entre os 4 atributos (todos começam em 3, máximo 8). Ao passar o mouse num atributo aparece
+  "Na vida real", explicando o conceito de IA por trás dele. O jogo só começa com todos os pontos distribuídos.
+- A cor da luz não oferece magenta, que é a cor da corrupção. A própria tela explica isso.
+- Conteúdo dessas telas em `game/data/character_creation.json`.
+
 ### 1. Exploração
 - Vista de cima em 3/4, **movimento livre** (teclado/WASD ou clique), câmera seguindo Lumen.
 - Cada área é uma **pintura grande** com colisões invisíveis por cima; Lumen e NPCs são personagens separados.
