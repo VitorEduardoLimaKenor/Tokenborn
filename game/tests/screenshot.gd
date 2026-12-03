@@ -30,6 +30,8 @@ func _ready() -> void:
 	# --enemies=spamling,duplicata sets up the battle scene.
 	if args.has("enemies"):
 		BattleScreen.pending = {"enemies": str(args["enemies"]).split(","), "return_area": "babbagem"}
+		if args.has("bg"):
+			BattleScreen.pending["background"] = "res://assets/backgrounds/battle/%s.jpg" % args["bg"]
 	var scene: PackedScene = load(Router.SCENES[args.get("scene", "title")])
 	var screen := scene.instantiate()
 	get_tree().root.add_child.call_deferred(screen)

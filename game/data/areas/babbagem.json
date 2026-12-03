@@ -1003,7 +1003,7 @@
  "exits": [
   {
    "id": "north",
-   "label": "Estrada do Norte",
+   "label": "Montes Hollerith",
    "target": "",
    "direction": [
     0,
@@ -1030,12 +1030,13 @@
      966,
      90
     ]
-   ]
+   ],
+   "target_entry": "from_babbagem"
   },
   {
    "id": "southwest",
    "label": "Rumo ao Rio Booleano",
-   "target": "grota_gigo",
+   "target": "rio",
    "direction": [
     -0.3,
     1
@@ -1063,7 +1064,8 @@
     ]
    ],
    "requires_flag": "defeated_gate_spamling",
-   "blocked_text": "Um Spamling bloqueia o caminho para o Rio Booleano!"
+   "blocked_text": "Um Spamling bloqueia o caminho para o Rio Booleano!",
+   "target_entry": "from_babbagem"
   }
  ],
  "objects": [
@@ -1191,5 +1193,17 @@
  "world_pos": [
   265,
   575
- ]
+ ],
+ "entries": {
+  "from_rio": [
+   205,
+   490
+  ],
+  "from_hollerith": [
+   1030,
+   140
+  ]
+ },
+ "battle_bg": "res://assets/backgrounds/battle/babbagem.jpg",
+ "region": "Vale dos Dados Brutos"
 }

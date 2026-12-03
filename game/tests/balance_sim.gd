@@ -33,13 +33,13 @@ func fight(p: Dictionary, smart: bool, seed: int) -> Array:
 				b.use_item(p, "bread")
 			else:
 				b.attack(0)
-		elif (st.has("hallucination") or st.has("bias")) and b.can_use("fact_check") and heads <= 2:
+		elif (st.has("hallucination") or st.has("bias")) and b.can_use("fact_check") and heads <= 4:
 			b.use_skill("fact_check", 0)
 		elif b.player["hp"] < 45 and ItemData.count(p, "bread") > 0:
 			b.use_item(p, "bread")
 		elif b.can_use("data_cleaning"):
 			b.use_skill("data_cleaning", 0)
-		elif heads >= 3:
+		elif heads >= 5:
 			b.skip_turn()
 		else:
 			b.attack(0)

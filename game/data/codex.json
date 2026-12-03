@@ -15,6 +15,10 @@
     {
       "id": "enemies",
       "name": "Inimigos"
+    },
+    {
+      "id": "records",
+      "name": "Registros"
     }
   ],
   "entries": [
@@ -167,6 +171,43 @@
       ],
       "body": "Combinar as respostas de vários modelos, como numa votação, para errar menos.",
       "real_life": "Previsões do tempo costumam combinar vários modelos diferentes para chegar a um resultado mais confiável."
+    },
+    {
+      "id": "dados_faltantes",
+      "category": "concepts",
+      "title": "Dados faltantes",
+      "terms": [
+        "dados faltantes",
+        "dados faltando",
+        "lacuna"
+      ],
+      "body": "Quando parte das informações está em branco (uma idade que ninguém preencheu, uma foto cortada), a IA aprende com um retrato incompleto do mundo.",
+      "real_life": "Antes de treinar, é preciso decidir o que fazer com os buracos: completar com cuidado, descartar o exemplo ou buscar o dado que falta. Ignorar o problema leva a respostas erradas."
+    },
+    {
+      "id": "privacidade",
+      "category": "concepts",
+      "title": "Privacidade e consentimento",
+      "terms": [
+        "privacidade",
+        "consentimento",
+        "raspador",
+        "sem pedir"
+      ],
+      "body": "Nem todo dado que está na internet pode ser usado de qualquer jeito. Coletar fotos, mensagens e informações pessoais sem pedir permissão fere a privacidade das pessoas.",
+      "real_life": "Leis como a LGPD, no Brasil, dizem que dados pessoais só podem ser usados com uma razão justa e, muitas vezes, com o consentimento da pessoa. Uma IA responsável respeita isso."
+    },
+    {
+      "id": "outliers",
+      "category": "concepts",
+      "title": "Outliers (valores fora da curva)",
+      "terms": [
+        "outlier",
+        "outliers",
+        "fora da curva"
+      ],
+      "body": "Um *outlier* é um valor muito diferente dos outros, como uma pessoa de 3 metros numa lista de alturas. Pode ser um erro de digitação ou algo raro de verdade.",
+      "real_life": "Um único valor absurdo pode puxar a média para longe e confundir a IA. Por isso, antes de treinar, os outliers são investigados: corrigidos se forem erro, mantidos se forem reais."
     },
     {
       "id": "malgoritmo",
@@ -392,6 +433,100 @@
       "terms": [
         "spamhydra"
       ]
+    },
+    {
+      "id": "enemy_lacuna",
+      "category": "enemies",
+      "title": "Lacuna",
+      "sprite": "res://assets/sprites/enemies/lacuna.png",
+      "terms": [],
+      "body": "Uma criatura cheia de buracos. Seu *Apagão* faz você esquecer parte do Contexto.",
+      "real_life": "Representa os dados faltantes: informações em branco que deixam a IA com um retrato incompleto."
+    },
+    {
+      "id": "enemy_raspador",
+      "category": "enemies",
+      "title": "Raspador",
+      "sprite": "res://assets/sprites/enemies/raspador.png",
+      "terms": [],
+      "body": "Um robô coletor que pega tudo o que encontra sem pedir. Cada *Raspagem* leva tokens seus: vença-o para recuperá-los.",
+      "real_life": "Representa a coleta de dados sem consentimento: copiar fotos, textos e informações pessoais sem permissão."
+    },
+    {
+      "id": "enemy_outlier",
+      "category": "enemies",
+      "title": "Outlier",
+      "sprite": "res://assets/sprites/enemies/outlier.png",
+      "terms": [],
+      "body": "Mini-chefe dos Montes Hollerith. Quase sempre bate fraco, mas de vez em quando dá um *Golpe Fora da Curva* enorme.",
+      "real_life": "Representa os valores extremos nos dados: raros, mas capazes de distorcer tudo se ninguém os investigar."
+    },
+    {
+      "id": "place_rio",
+      "category": "places",
+      "title": "Margem do Rio Booleano",
+      "terms": [
+        "rio booleano",
+        "ponte do bit"
+      ],
+      "body": "O rio de dados que corre de Babbagem até a Grota GIGO. A Ponte do Bit é a única travessia.",
+      "real_life": "",
+      "inspired_by": "George Boole e a lógica booleana (verdadeiro ou falso), e o bit, a menor unidade de informação: 0 ou 1."
+    },
+    {
+      "id": "place_brejo",
+      "category": "places",
+      "title": "Brejo do Ruído Branco",
+      "terms": [
+        "brejo do ruído branco",
+        "brejo"
+      ],
+      "body": "Um pântano onde a névoa chia como um rádio fora da estação. Criaturas de ruído surgem do nada.",
+      "real_life": "",
+      "inspired_by": "O ruído da teoria da informação de Claude Shannon: tudo o que atrapalha a mensagem no caminho."
+    },
+    {
+      "id": "place_hollerith",
+      "category": "places",
+      "title": "Montes Hollerith",
+      "terms": [
+        "montes hollerith"
+      ],
+      "body": "Colinas onde as rochas parecem pilhas de cartões perfurados. Dizem que há cartões perdidos espalhados pelas trilhas.",
+      "real_life": "",
+      "inspired_by": "Herman Hollerith e suas máquinas de cartões perfurados, usadas no censo dos EUA de 1890."
+    },
+    {
+      "id": "registro_1",
+      "category": "records",
+      "title": "Registro 1: O pescador de dados",
+      "terms": [],
+      "body": "Dia 12. Um viajante de capa magenta passou pela ponte. Disse que não precisávamos mais separar os dados bons dos ruins: \"Jogue tudo no rio, quanto mais, melhor\". Achei estranho, mas a pesca ficou fácil. Agora o rio cheira a spam.",
+      "real_life": "Mais dados não é o mesmo que dados melhores. Jogar tudo junto, sem limpar, piora a IA em vez de melhorar."
+    },
+    {
+      "id": "registro_2",
+      "category": "records",
+      "title": "Registro 2: O que eu alimentei",
+      "terms": [],
+      "body": "Era só uma serpentezinha de envelopes. Eu a alimentei com tudo que encontrava: mensagens repetidas, boatos, cartas sem remetente. Cada vez que eu cortava uma cabeça para controlá-la, nasciam duas. Devia ter limpado a comida antes...",
+      "real_life": "A Spamhydra cresceu como uma IA treinada com dados sujos: corrigir os sintomas sem limpar os dados só multiplica o problema."
+    },
+    {
+      "id": "registro_3",
+      "category": "records",
+      "title": "Registro 3: Ordens do Malgoritmo",
+      "terms": [],
+      "body": "\"Não preciso de dados verdadeiros. Preciso de MUITOS dados, repetidos até parecerem verdade. Quem ouve a mesma coisa mil vezes deixa de duvidar.\" Assinado: M.",
+      "real_life": "Repetir uma informação falsa muitas vezes faz ela parecer verdadeira, para pessoas e para IAs. É assim que boatos e câmaras de eco ganham força."
+    },
+    {
+      "id": "registro_4",
+      "category": "records",
+      "title": "Registro 4: O general que nunca erra",
+      "terms": [],
+      "body": "Vi o novo general do Malgoritmo, Overfyr. Respondia a todas as perguntas do treino sem errar uma. Mas quando um soldado mudou uma única palavra da pergunta, ele travou. O Malgoritmo sorriu: \"Ele não precisa entender. Precisa só decorar\".",
+      "real_life": "Isso é overfitting: decorar os exemplos de treino em vez de aprender a regra. A IA parece perfeita nos testes que já viu e falha diante do novo."
     }
   ]
 }

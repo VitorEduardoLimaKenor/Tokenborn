@@ -1,0 +1,415 @@
+{
+ "id": "rio",
+ "name": "Margem do Rio Booleano",
+ "subtitle": "a Ponte do Bit",
+ "region": "Vale dos Dados Brutos",
+ "_note": "Coordenadas em pixels da pintura (art_src/areas/rio.png). Depois de mudar props/npcs: python3 tools/build_area_layers.py rio. F3 mostra colisões.",
+ "source": "art_src/areas/rio.png",
+ "layers_dir": "res://assets/areas/rio",
+ "scale": 1.6,
+ "world_pos": [
+  345,
+  600
+ ],
+ "battle_bg": "res://assets/backgrounds/battle/babbagem.jpg",
+ "spawn": [
+  110,
+  670
+ ],
+ "entries": {
+  "from_babbagem": [
+   110,
+   670
+  ],
+  "from_brejo": [
+   1290,
+   110
+  ]
+ },
+ "walkable": [
+  [
+   0,
+   768
+  ],
+  [
+   0,
+   610
+  ],
+  [
+   40,
+   440
+  ],
+  [
+   170,
+   362
+  ],
+  [
+   320,
+   358
+  ],
+  [
+   470,
+   392
+  ],
+  [
+   528,
+   372
+  ],
+  [
+   565,
+   350
+  ],
+  [
+   950,
+   252
+  ],
+  [
+   990,
+   205
+  ],
+  [
+   1100,
+   135
+  ],
+  [
+   1250,
+   62
+  ],
+  [
+   1376,
+   25
+  ],
+  [
+   1376,
+   360
+  ],
+  [
+   1250,
+   368
+  ],
+  [
+   1130,
+   335
+  ],
+  [
+   1030,
+   305
+  ],
+  [
+   975,
+   288
+  ],
+  [
+   585,
+   402
+  ],
+  [
+   612,
+   445
+  ],
+  [
+   590,
+   520
+  ],
+  [
+   640,
+   620
+  ],
+  [
+   690,
+   705
+  ],
+  [
+   420,
+   705
+  ],
+  [
+   200,
+   740
+  ],
+  [
+   120,
+   768
+  ]
+ ],
+ "obstacles": [
+  [
+   [
+    205,
+    300
+   ],
+   [
+    290,
+    300
+   ],
+   [
+    300,
+    350
+   ],
+   [
+    210,
+    355
+   ]
+  ],
+  [
+   [
+    585,
+    470
+   ],
+   [
+    650,
+    462
+   ],
+   [
+    700,
+    520
+   ],
+   [
+    662,
+    600
+   ],
+   [
+    600,
+    560
+   ]
+  ]
+ ],
+ "props": [],
+ "npcs": [],
+ "objects": [],
+ "lights": [
+  {
+   "type": "beacon",
+   "pos": [
+    650,
+    260
+   ]
+  },
+  {
+   "type": "beacon",
+   "pos": [
+    960,
+    470
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_babbagem",
+   "label": "Babbagem",
+   "target": "babbagem",
+   "target_entry": "from_rio",
+   "direction": [
+    -0.6,
+    0.8
+   ],
+   "arrow": [
+    60,
+    700
+   ],
+   "zone": [
+    [
+     0,
+     650
+    ],
+    [
+     40,
+     650
+    ],
+    [
+     60,
+     768
+    ],
+    [
+     0,
+     768
+    ]
+   ]
+  },
+  {
+   "id": "to_brejo",
+   "label": "Brejo do Ruído Branco",
+   "target": "",
+   "direction": [
+    0.8,
+    -0.5
+   ],
+   "arrow": [
+    1330,
+    70
+   ],
+   "zone": [
+    [
+     1330,
+     20
+    ],
+    [
+     1376,
+     15
+    ],
+    [
+     1376,
+     120
+    ],
+    [
+     1340,
+     120
+    ]
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "rio_duplicata",
+   "enemies": [
+    "duplicata"
+   ],
+   "flag": "defeated_rio_duplicata",
+   "sprite": "res://assets/sprites/enemies/duplicata.png",
+   "feet": [
+    760,
+    322
+   ],
+   "height": 62,
+   "trigger_radius": 44,
+   "warning": "Uma Duplicata bloqueia a Ponte do Bit!"
+  },
+  {
+   "id": "rio_raspador",
+   "enemies": [
+    "raspador",
+    "spamling"
+   ],
+   "flag": "defeated_rio_raspador",
+   "sprite": "res://assets/sprites/enemies/raspador.png",
+   "feet": [
+    1085,
+    290
+   ],
+   "height": 42,
+   "trigger_radius": 46,
+   "warning": "Um Raspador está pegando tudo o que encontra!"
+  },
+  {
+   "id": "rio_lacuna",
+   "enemies": [
+    "lacuna"
+   ],
+   "flag": "defeated_rio_lacuna",
+   "sprite": "res://assets/sprites/enemies/lacuna.png",
+   "feet": [
+    300,
+    560
+   ],
+   "height": 60,
+   "trigger_radius": 44,
+   "warning": "Uma Lacuna surge do caminho!"
+  },
+  {
+   "id": "spamhydra",
+   "enemies": [
+    "spamhydra"
+   ],
+   "flag": "defeated_spamhydra",
+   "sprite": "res://assets/sprites/enemies/spamhydra.png",
+   "feet": [
+    1215,
+    185
+   ],
+   "height": 120,
+   "trigger_radius": 70,
+   "warning": "A Spamhydra sai da Grota GIGO!",
+   "background": "res://assets/backgrounds/battle/grota.jpg",
+   "win_scene": "act1_end",
+   "tint": "ffffff"
+  }
+ ],
+ "triggers": [
+  {
+   "zone": [
+    [
+     985,
+     200
+    ],
+    [
+     1060,
+     160
+    ],
+    [
+     1080,
+     320
+    ],
+    [
+     990,
+     295
+    ]
+   ],
+   "set_flags": [
+    "reached_brejo"
+   ],
+   "message": "◆ Você atravessou a Ponte do Bit!"
+  }
+ ],
+ "interactables": [
+  {
+   "id": "chest_bridge",
+   "kind": "chest",
+   "pos": [
+    560,
+    452
+   ],
+   "hidden": true,
+   "reveal_radius": 90,
+   "height": 30,
+   "loot": {
+    "items": [
+     {
+      "id": "clean_data",
+      "qty": 2
+     }
+    ],
+    "tokens": 15
+   }
+  },
+  {
+   "id": "reg1",
+   "kind": "registro",
+   "pos": [
+    1235,
+    318
+   ],
+   "height": 34,
+   "record": "registro_1",
+   "set_flags": [
+    "record_1"
+   ]
+  },
+  {
+   "id": "reeds_pack",
+   "kind": "pickup",
+   "pos": [
+    95,
+    420
+   ],
+   "hidden": true,
+   "reveal_radius": 80,
+   "loot": {
+    "items": [
+     {
+      "id": "bread",
+      "qty": 2
+     }
+    ]
+   },
+   "message": "Escondido nos juncos: 2 Pães de Pascoal!"
+  }
+ ],
+ "flag_groups": {
+  "records_all_found": [
+   "record_1",
+   "record_2",
+   "record_3",
+   "record_4"
+  ]
+ }
+}

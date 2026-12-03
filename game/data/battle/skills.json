@@ -136,8 +136,8 @@
     "name": "Mordida de Spam",
     "category": "enemy",
     "power": [
-      5,
-      7
+      4,
+      6
     ],
     "per_head": true
   },
@@ -195,5 +195,55 @@
     "icon": "res://assets/sprites/items/blueprint.png",
     "codex": "ensemble",
     "desc": "Três modelos atacam juntos: três golpes seguidos."
+  },
+  "forget": {
+    "name": "Apagão",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ],
+    "drain_ctx": 7
+  },
+  "hollow_touch": {
+    "name": "Toque Vazio",
+    "category": "enemy",
+    "power": [
+      5,
+      8
+    ]
+  },
+  "scrape": {
+    "name": "Raspagem",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ],
+    "steal_tokens": 4
+  },
+  "grab": {
+    "name": "Garra Coletora",
+    "category": "enemy",
+    "power": [
+      5,
+      8
+    ]
+  },
+  "small_jab": {
+    "name": "Empurrão",
+    "category": "enemy",
+    "power": [
+      3,
+      5
+    ]
+  },
+  "extreme_blow": {
+    "name": "Golpe Fora da Curva",
+    "category": "enemy",
+    "power": [
+      22,
+      30
+    ]
   }
 }

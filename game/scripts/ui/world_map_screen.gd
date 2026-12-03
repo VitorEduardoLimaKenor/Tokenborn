@@ -16,11 +16,15 @@ const REGIONS := [
 ]
 const PLACES := [
 	{"name": "Babbagem", "pos": Vector2(265, 575), "codex": "place_babbagem"},
-	{"name": "Grota GIGO", "pos": Vector2(432, 628), "codex": "place_grota_gigo"},
+	{"name": "Montes Hollerith", "pos": Vector2(300, 470), "codex": "place_hollerith"},
+	{"name": "Ponte do Bit", "pos": Vector2(345, 600), "codex": "place_rio"},
+	{"name": "Brejo do Ruído Branco", "pos": Vector2(395, 655), "codex": "place_brejo"},
+	{"name": "Grota GIGO", "pos": Vector2(440, 700), "codex": "place_grota_gigo"},
 ]
 
 var here := Vector2(265, 575)
 var here_name := "Babbagem"
+var region := "Vale dos Dados Brutos"
 var _overlay: Control
 var _t := 0.0
 
@@ -70,7 +74,7 @@ func _ready() -> void:
 	side.add_child(box)
 	box.add_child(UiTheme.label("Você está em", "MutedLabel", 16))
 	box.add_child(UiTheme.label(here_name, "TitleLabel", 34))
-	box.add_child(UiTheme.label("Vale dos Dados Brutos · Ato 1", "AccentLabel", 17))
+	box.add_child(UiTheme.label("%s · Ato 1" % region, "AccentLabel", 17))
 	box.add_child(UiTheme.label("Regiões", "HeadingLabel", 22))
 	for r in REGIONS:
 		var open: bool = r["act"] == 1

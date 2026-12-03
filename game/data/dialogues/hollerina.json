@@ -2,6 +2,33 @@
   "start": "a1",
   "start_if": [
     {
+      "all": [
+        "cards_all_found"
+      ],
+      "none": [
+        "cards_quest_done"
+      ],
+      "node": "cards_back"
+    },
+    {
+      "all": [
+        "cards_quest_started"
+      ],
+      "none": [
+        "cards_all_found"
+      ],
+      "node": "cards_wait"
+    },
+    {
+      "all": [
+        "talked_hollerina"
+      ],
+      "none": [
+        "cards_quest_started"
+      ],
+      "node": "cards_ask"
+    },
+    {
       "flag": "talked_hollerina",
       "node": "again"
     }
@@ -62,6 +89,72 @@
       "text": "Cartão certo na pilha certa! Esse é o segredo.",
       "end": true,
       "repeat": true
+    },
+    "cards_ask": {
+      "speaker": "hollerina",
+      "text": "Ah, que bom te ver! O vento levou cinco dos meus cartões perfurados lá para os *Montes Hollerith*, ao norte da cidade.",
+      "next": "cards_ask2"
+    },
+    "cards_ask2": {
+      "speaker": "hollerina",
+      "text": "Sem eles, minha pilha fica com *dados faltando*: a máquina conta tudo errado. Pode procurá-los? Eles brilham um pouquinho quando você chega perto.",
+      "end": true,
+      "set_flags": [
+        "cards_quest_started"
+      ]
+    },
+    "cards_wait": {
+      "speaker": "hollerina",
+      "text": "Ainda faltam cartões? Procure com calma nas trilhas dos Montes Hollerith. Alguns devem estar bem escondidos.",
+      "end": true,
+      "repeat": true
+    },
+    "cards_back": {
+      "speaker": "hollerina",
+      "text": "Os cinco! Agora a pilha está completa. Veja: com todos os cartões, a contagem fecha certinho.",
+      "next": "cards_q"
+    },
+    "cards_q": {
+      "speaker": "hollerina",
+      "text": "Me diga: se faltassem cartões e eu contasse assim mesmo, o que aconteceria?",
+      "choices": [
+        {
+          "text": "Nada, a máquina adivinha o que falta.",
+          "next": "cards_wrong",
+          "correct": false
+        },
+        {
+          "text": "O resultado sairia errado ou incompleto.",
+          "next": "cards_right",
+          "correct": true
+        }
+      ]
+    },
+    "cards_wrong": {
+      "speaker": "hollerina",
+      "text": "Quem dera! A máquina só conta o que tem. *Dados faltantes* deixam o resultado incompleto, e uma IA aprende um mundo pela metade.",
+      "next": "cards_reward"
+    },
+    "cards_right": {
+      "speaker": "hollerina",
+      "text": "Isso mesmo! *Dados faltantes* deixam o resultado incompleto. Antes de contar, ou treinar uma IA, é preciso cuidar dos buracos.",
+      "next": "cards_reward"
+    },
+    "cards_reward": {
+      "speaker": "hollerina",
+      "text": "Tome, estas são as plantas de uma torre que meu avô guardava. E um pouco de tokens pelo trabalho!",
+      "end": true,
+      "set_flags": [
+        "cards_quest_done"
+      ],
+      "give_items": [
+        {
+          "id": "blueprint",
+          "qty": 1
+        }
+      ],
+      "give_tokens": 25,
+      "give_weights": 1
     }
   },
   "id": "hollerina"

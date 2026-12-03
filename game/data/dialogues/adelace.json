@@ -120,15 +120,16 @@
     },
     "g3": {
       "speaker": "adelace",
-      "text": "Treinar mais com dados ruins não resolve. Primeiro limpe: use a *Limpeza de Dados*. Lembre-se, *lixo entra, lixo sai*.",
+      "text": "Treinar mais com dados ruins não resolve. Primeiro limpe: use a *Limpeza de Dados*. Lembre-se, *lixo entra, lixo sai*. E procure os Registros pelo caminho: contam como tudo isso começou.",
       "next": "g4"
     },
     "g4": {
       "speaker": "player",
-      "text": "Entendi. Primeiro limpar, depois lutar.",
+      "text": "Entendi. Primeiro limpar, depois lutar. Vou pela Ponte do Bit e atravesso o Brejo.",
       "end": true,
       "set_flags": [
-        "heard_after_gate"
+        "heard_after_gate",
+        "records_started"
       ]
     },
     "after_boss": {

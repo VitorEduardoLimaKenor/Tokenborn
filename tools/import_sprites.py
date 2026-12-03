@@ -34,6 +34,15 @@ SPRITES = {
     "barrels.png": ("assets/sprites/objects/barrels.png", 320),
     "lamp_post.png": ("assets/sprites/objects/lamp_post.png", 520),
     "bench.png": ("assets/sprites/objects/bench.png", 260),
+    "chest.png": ("assets/sprites/objects/chest.png", 260),
+    "registro.png": ("assets/sprites/objects/registro.png", 300),
+    "spamhydra.png": ("assets/sprites/enemies/spamhydra.png", 760),
+    "spamhydra_head.png": ("assets/sprites/enemies/spamhydra_head.png", 420),
+    "duplicata.png": ("assets/sprites/enemies/duplicata.png", 640),
+    "ruido.png": ("assets/sprites/enemies/ruido.png", 640),
+    "lacuna.png": ("assets/sprites/enemies/lacuna.png", 640),
+    "raspador.png": ("assets/sprites/enemies/raspador.png", 560),
+    "outlier.png": ("assets/sprites/enemies/outlier.png", 760),
 }
 
 

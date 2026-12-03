@@ -12,7 +12,7 @@ const DEFAULT_BG := "res://assets/backgrounds/battle/babbagem.jpg"
 const STATIC_SHADER := preload("res://assets/shaders/enemy_static.gdshader")
 const PLAYER_FEET := Vector2(330, 530)
 const PLAYER_HEIGHT := 380.0
-const ENEMY_FEET := [Vector2(950, 530), Vector2(1125, 480), Vector2(790, 480)]
+const ENEMY_FEET := [Vector2(960, 535), Vector2(1150, 545), Vector2(790, 500)]
 const BG_HEIGHT := 554.0
 
 static var pending: Dictionary = {}
@@ -167,70 +167,51 @@ func _enemy_visual(info: Dictionary, height: float) -> Control:
 	return holder
 
 
-## The Spamhydra: a big body with one head per "head" of the enemy, rebuilt when they change.
+## The Spamhydra: its painting already has PAINTED_HEADS heads; extra heads grow around it
+## as separate head sprites, and the body darkens a little as heads burn below that number.
+const PAINTED_HEADS := 5
+const EXTRA_HEAD_SPOTS := [Vector2(-0.05, 0.12), Vector2(1.0, 0.1), Vector2(0.5, -0.1)]
+
+
 func _hydra_visual(info: Dictionary, height: float) -> Control:
-	var tex: Texture2D = load(info["hydra_parts"]["body"])
-	var w := height * 1.05
+	var tex: Texture2D = load(info["sprite"])
+	var w := height * tex.get_width() / tex.get_height()
 	var holder := Control.new()
 	holder.size = Vector2(w, height)
-	var body := _texture_rect(tex, Vector2(w, height * 0.72))
-	body.position = Vector2(0, height * 0.28)
-	body.modulate = Color(0.78, 0.72, 0.8)
+	var body := _texture_rect(tex, holder.size)
+	body.name = "Body"
 	holder.add_child(body)
-	# Necks are drawn behind the body and heads, from the shoulders to each head.
-	var necks := Control.new()
-	necks.name = "Necks"
-	necks.size = holder.size
-	necks.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	necks.draw.connect(func():
-		var base := Vector2(holder.size.x * 0.5, holder.size.y * 0.45)
-		for p in necks.get_meta("points", []):
-			necks.draw_line(base, p, Color(0.17, 0.12, 0.16), 26.0, true)
-			necks.draw_line(base, p, Color(1.0, 0.24, 0.55, 0.55), 8.0, true))
-	holder.add_child(necks)
-	holder.move_child(necks, 0)
 	var heads := Control.new()
 	heads.name = "Heads"
 	heads.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(heads)
-	var head_path: String = info["hydra_parts"].get("head", "")
-	holder.set_meta("head_texture", load(head_path) if ResourceLoader.exists(head_path) else _head_texture(tex))
+	holder.set_meta("head_texture", load(info["hydra_parts"]["head"]))
 	return holder
-
-
-func _head_texture(tex: Texture2D) -> AtlasTexture:
-	var head := AtlasTexture.new()
-	head.atlas = tex
-	head.region = Rect2(tex.get_width() * 0.22, 0, tex.get_width() * 0.56, tex.get_height() * 0.42)
-	return head
 
 
 func _set_heads(index: int, count: int, animate := true) -> void:
 	var holder := _enemy_nodes[index]
 	var heads: Control = holder.get_node("Heads")
 	var head_tex: Texture2D = holder.get_meta("head_texture")
+	var extra := clampi(count - PAINTED_HEADS, 0, EXTRA_HEAD_SPOTS.size())
 	var old := heads.get_child_count()
-	for child in heads.get_children():
-		child.queue_free()
-	var w := holder.size.x
-	var hs := Vector2(w * 0.36, w * 0.36 * head_tex.get_height() / head_tex.get_width())
-	var points: Array[Vector2] = []
-	for k in count:
-		var t := 0.5 if count == 1 else float(k) / (count - 1)
-		var angle := deg_to_rad(lerpf(-160.0, -20.0, t))
-		var center := Vector2(w * 0.5, holder.size.y * 0.42) + Vector2(cos(angle), sin(angle)) * Vector2(w * 0.46, holder.size.y * 0.3)
+	for i in range(heads.get_child_count() - 1, extra - 1, -1):
+		heads.get_child(i).queue_free()
+	var hs := Vector2(holder.size.x * 0.42, holder.size.x * 0.42 * head_tex.get_height() / head_tex.get_width())
+	for k in range(old, extra):
 		var head := _texture_rect(head_tex, hs)
 		head.pivot_offset = hs / 2.0
-		head.position = center - hs / 2.0
-		head.rotation = (t - 0.5) * 0.5
+		var spot: Vector2 = EXTRA_HEAD_SPOTS[k]
+		head.position = Vector2(spot.x * holder.size.x, spot.y * holder.size.y) - hs / 2.0
+		if spot.x > 0.6:
+			head.flip_h = true
 		heads.add_child(head)
-		points.append(center + Vector2(0, hs.y * 0.3))
-		if animate and k >= old:
+		if animate:
 			head.scale = Vector2.ZERO
-			head.create_tween().tween_property(head, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK)
-	var necks: Control = holder.get_node("Necks")
-	necks.set_meta("points", points)
-	necks.queue_redraw()
+			head.create_tween().tween_property(head, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
+	# Fewer heads than painted: the body looks burnt.
+	var burnt := clampi(PAINTED_HEADS - count, 0, PAINTED_HEADS)
+	(holder.get_node("Body") as CanvasItem).modulate = Color(1, 1, 1).lerp(Color(0.55, 0.45, 0.5), burnt / 4.0)
 	var label: Label = holder.get_meta("heads_label") if holder.has_meta("heads_label") else null
 	if label:
 		label.text = "Cabeças: %d" % count
@@ -326,15 +307,26 @@ func _build_hud() -> void:
 	right.custom_minimum_size = Vector2(374, 0)
 	right.add_theme_constant_override("separation", 8)
 	add_child(right)
+	var compact := battle.enemies.size() > 1
+	if compact:
+		right.add_theme_constant_override("separation", 4)
 	for e in battle.enemies:
 		var ep := PanelContainer.new()
 		right.add_child(ep)
-		var ev := VBoxContainer.new()
+		var ev: BoxContainer = HBoxContainer.new() if compact else VBoxContainer.new()
+		ev.add_theme_constant_override("separation", 10)
 		ep.add_child(ev)
-		var en := UiTheme.label(e["name"], "HeadingLabel", 20)
+		if compact:
+			var sb: StyleBoxTexture = UiTheme.theme.get_stylebox("panel", "PanelContainer").duplicate()
+			sb.content_margin_top = 8
+			sb.content_margin_bottom = 8
+			ep.add_theme_stylebox_override("panel", sb)
+		var en := UiTheme.label(e["name"], "HeadingLabel", 17 if compact else 20)
+		en.custom_minimum_size = Vector2(150, 0) if compact else Vector2.ZERO
 		en.add_theme_color_override("font_color", Color("ff9cc4"))
 		ev.add_child(en)
 		var b := _bar(UiTheme.MAGENTA.darkened(0.15))
+		b.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ev.add_child(b.root)
 		_enemy_bars.append(b.bar)
 		b.bar.set_meta("text", b.text)
@@ -693,6 +685,8 @@ func _finish() -> void:
 		var levels := Battle.apply_victory(save_player, battle.player, reward)
 		lines.append("+%d Dados (experiência)" % reward["xp"])
 		lines.append("+%d tokens" % reward["tokens"])
+		if battle.stolen_tokens > 0:
+			lines.append("Você recuperou os %d tokens que o Raspador pegou." % battle.stolen_tokens)
 		if not reward["items"].is_empty():
 			lines.append("Itens: " + ", ".join(reward["items"].map(func(it): return ItemData.item(it["id"])["name"])))
 		if levels > 0:
@@ -702,8 +696,8 @@ func _finish() -> void:
 			SaveManager.set_flag(cfg["flag"])
 	else:
 		title = "Derrota"
-		var lost := Battle.apply_defeat(save_player)
-		SaveManager.data["location"].erase("position")  # back to the town square
+		var lost := Battle.apply_defeat(save_player, battle.stolen_tokens)
+		SaveManager.data["location"] = {"area": "babbagem"}  # back to the town square
 		lines.append("Sua IA ficou sobrecarregada e voltou para a praça de Babbagem.")
 		if lost > 0:
 			lines.append("Perdeu %d tokens." % lost)
@@ -723,7 +717,7 @@ func _finish() -> void:
 	var cont := UiTheme.button("Continuar", "PrimaryButton")
 	var next_scene := str(cfg.get("win_scene", "")) if battle.won() else ""
 	if next_scene == "":
-		next_scene = str(cfg.get("return_area", "babbagem"))
+		next_scene = str(cfg.get("return_area", "babbagem")) if battle.won() else "babbagem"
 	cont.pressed.connect(func(): Router.go(next_scene))
 	box.add_child(cont)
 	cont.grab_focus()

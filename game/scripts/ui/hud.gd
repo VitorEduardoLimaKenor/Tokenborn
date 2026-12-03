@@ -52,8 +52,12 @@ func setup(area: Area) -> void:
 	_area_name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_area_name.add_theme_constant_override("outline_size", 5)
 	_area_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_area_name.size = Vector2(200, 24)
-	_area_name.position = minimap.position + Vector2(-25, 160)
+	_area_name.size = Vector2(240, 24)
+	_area_name.position = minimap.position + Vector2(-45 - 30, 160)
+	_area_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_area_name.clip_text = true
+	if _area_name.text.length() > 16:
+		_area_name.add_theme_font_size_override("font_size", 13)
 	_root.add_child(_area_name)
 	# Currency box under the area name: a token coin and the amount.
 	var box := PanelContainer.new()

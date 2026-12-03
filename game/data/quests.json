@@ -15,7 +15,11 @@
           "done_flag": "defeated_gate_spamling"
         },
         {
-          "text": "Siga rumo ao Rio Booleano e enfrente a Spamhydra na Grota GIGO",
+          "text": "Atravesse a Ponte do Bit, na Margem do Rio Booleano",
+          "done_flag": "reached_brejo"
+        },
+        {
+          "text": "Enfrente a Spamhydra, que saiu da Grota GIGO rio acima",
           "done_flag": "defeated_spamhydra"
         }
       ]
@@ -37,6 +41,34 @@
         {
           "text": "Volte à Vovó Elisa e conte o que descobriu",
           "done_flag": "elisa_quest_done"
+        }
+      ]
+    },
+    {
+      "id": "side_cards",
+      "name": "Cartões Perdidos",
+      "type": "side",
+      "start_flag": "cards_quest_started",
+      "steps": [
+        {
+          "text": "Encontre os 5 cartões perfurados escondidos nos Montes Hollerith (saída norte de Babbagem)",
+          "done_flag": "cards_all_found"
+        },
+        {
+          "text": "Leve os cartões para a Dona Hollerina, em Babbagem",
+          "done_flag": "cards_quest_done"
+        }
+      ]
+    },
+    {
+      "id": "side_records",
+      "name": "Os Registros do Vale",
+      "type": "side",
+      "start_flag": "records_started",
+      "steps": [
+        {
+          "text": "Encontre os Registros escondidos pelo Vale dos Dados Brutos",
+          "done_flag": "records_all_found"
         }
       ]
     }

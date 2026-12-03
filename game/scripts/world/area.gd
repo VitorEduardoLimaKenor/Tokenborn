@@ -17,6 +17,7 @@ var player: Player
 var hud: Hud
 var npcs: Array[Npc] = []
 var objects: Array[WorldObject] = []
+var interactables: Array[Interactable] = []
 
 var _scale := 1.0
 var _layers_dir := ""
@@ -32,6 +33,11 @@ var _exits_armed := false
 var _codex: CodexScreen
 var _journal: QuestJournal
 var _world_map: WorldMapScreen
+var _record: RecordScreen
+var _gates: Node2D                  # obstacles that open with a flag (secret passages)
+var _random_walk := 0.0             # distance walked inside a random-encounter zone
+var _random_cooldown := 0.0
+var _last_pos := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -45,10 +51,12 @@ func _ready() -> void:
 	_build_props()
 	_build_objects()
 	_build_npcs()
+	_build_interactables()
 	_build_collisions()
 	_spawn_player()
 	_build_exits()
 	_build_encounters()
+	_build_triggers()
 	var ambience := Ambience.new()
 	add_child(ambience)
 	ambience.setup(data.get("lights", []), _scale, world_size())
@@ -73,8 +81,12 @@ func _ready() -> void:
 			hud.toast("◆ Novo no Códex: %s · aperte C" % CodexData.entry("place_" + area_id)["title"])
 			hud.refresh())
 		add_child(note)
+	for f in data.get("on_enter_flags", []):
+		SaveManager.set_flag(f)
 	SaveManager.data["location"] = {"area": area_id, "label": data.get("name", area_id)}
 	_save()
+	_last_pos = player.position
+	_random_cooldown = 1.5
 	var timer := Timer.new()
 	timer.wait_time = AUTOSAVE_SECONDS
 	timer.autostart = true
@@ -181,11 +193,49 @@ func _build_collisions() -> void:
 	add_child(walls)
 
 	for obstacle in data.get("obstacles", []):
+		if obstacle is Dictionary:
+			continue  # conditional: built by _build_gates
 		var body := StaticBody2D.new()
 		var poly := CollisionPolygon2D.new()
 		poly.polygon = _to_world(obstacle)
 		body.add_child(poly)
 		add_child(body)
+	_gates = Node2D.new()
+	add_child(_gates)
+	_build_gates()
+
+
+## Obstacles written as {"polygon": [...], "unless_flag": "x"} block the way until the flag
+## is set (a secret passage opened by a switch, a path cleared after a fight...).
+func _build_gates() -> void:
+	for child in _gates.get_children():
+		child.queue_free()
+	for obstacle in data.get("obstacles", []):
+		if not obstacle is Dictionary or SaveManager.has_flag(obstacle.get("unless_flag", "")):
+			continue
+		var body := StaticBody2D.new()
+		var poly := CollisionPolygon2D.new()
+		poly.polygon = _to_world(obstacle["polygon"])
+		body.add_child(poly)
+		_gates.add_child(body)
+
+
+func _obstacle_polygon(obstacle: Variant) -> Array:
+	return obstacle["polygon"] if obstacle is Dictionary else obstacle
+
+
+func _build_interactables() -> void:
+	for entry in data.get("interactables", []):
+		var it := Interactable.new()
+		_entities.add_child(it)
+		it.setup(entry, area_id, _scale)
+		it.revealed.connect(_on_secret_revealed)
+		interactables.append(it)
+
+
+func _on_secret_revealed(it: Interactable) -> void:
+	SaveManager.set_flag("found_secret_%s_%s" % [area_id, it.data.get("id", "")])
+	hud.toast("✦ Você encontrou algo escondido!")
 
 
 func _draw_debug() -> void:
@@ -194,7 +244,14 @@ func _draw_debug() -> void:
 		boundary.append(boundary[0])
 		_debug.draw_polyline(boundary, Color(0.2, 1, 0.9, 0.9), 3.0)
 	for obstacle in data.get("obstacles", []):
-		_debug.draw_colored_polygon(_to_world(obstacle), Color(1, 0.2, 0.5, 0.35))
+		var gate_open: bool = obstacle is Dictionary and SaveManager.has_flag(obstacle.get("unless_flag", ""))
+		_debug.draw_colored_polygon(_to_world(_obstacle_polygon(obstacle)), Color(0.3, 1, 0.4, 0.25) if gate_open else Color(1, 0.2, 0.5, 0.35))
+	for r in data.get("random_encounters", []):
+		var poly := _to_world(r["zone"])
+		poly.append(poly[0])
+		_debug.draw_polyline(poly, Color(1, 0.4, 1, 0.9), 2.0)
+	for it in interactables:
+		_debug.draw_circle(it.position, 6, Color(1, 1, 0.3))
 	for prop in data.get("props", []):
 		var poly := _to_world(prop["polygon"])
 		poly.append(poly[0])
@@ -234,9 +291,33 @@ func _build_exits() -> void:
 	get_tree().create_timer(0.6).timeout.connect(func(): _exits_armed = true)
 
 
+## "triggers": zones that set story flags when the player walks in (progress markers).
+func _build_triggers() -> void:
+	for t in data.get("triggers", []):
+		if t.get("set_flags", []).all(func(f): return SaveManager.has_flag(f)):
+			continue
+		var zone := Area2D.new()
+		var shape := CollisionPolygon2D.new()
+		shape.polygon = _to_world(t["zone"])
+		zone.add_child(shape)
+		zone.body_entered.connect(func(body: Node2D):
+			if body != player:
+				return
+			var before := QuestData.snapshot()
+			for f in t.get("set_flags", []):
+				SaveManager.set_flag(f)
+			if t.get("message", "") != "":
+				hud.toast(t["message"])
+			_notify_quests(before)
+			zone.queue_free())
+		add_child(zone)
+
+
 func _build_encounters() -> void:
 	for entry in data.get("encounters", []):
 		if SaveManager.has_flag(entry.get("flag", "")):
+			continue
+		if entry.get("requires_flag", "") != "" and not SaveManager.has_flag(entry["requires_flag"]):
 			continue
 		var enemy := MapEnemy.new()
 		_entities.add_child(enemy)
@@ -258,9 +339,47 @@ func _start_battle(encounter: Dictionary) -> void:
 		player.position = back
 	_save()
 	hud.toast(encounter.get("warning", "Um inimigo apareceu!"))
-	BattleScreen.pending = {"enemies": encounter["enemies"], "return_area": area_id, "flag": encounter.get("flag", "")}
+	_go_battle(encounter)
+
+
+## Starts a battle; the encounter may set "background", "tint", "win_scene" and "flag".
+func _go_battle(encounter: Dictionary) -> void:
+	BattleScreen.pending = {
+		"enemies": encounter["enemies"],
+		"return_area": area_id,
+		"flag": encounter.get("flag", ""),
+		"background": encounter.get("background", data.get("battle_bg", BattleScreen.DEFAULT_BG)),
+	}
+	for key in ["tint", "win_scene"]:
+		if encounter.has(key):
+			BattleScreen.pending[key] = encounter[key]
 	await get_tree().create_timer(0.8).timeout
 	Router.go("battle")
+
+
+## Random battles while walking inside a "random_encounters" zone (fog, tall reeds...).
+func _check_random_encounter() -> void:
+	var moved := player.position.distance_to(_last_pos)
+	_last_pos = player.position
+	if player.frozen or moved <= 0.0:
+		return
+	if _random_cooldown > 0.0:
+		_random_cooldown -= moved / 200.0
+		return
+	for r in data.get("random_encounters", []):
+		if not Geometry2D.is_point_in_polygon(player.position, _to_world(r["zone"])):
+			continue
+		_random_walk += moved
+		if _random_walk < 140.0:
+			return
+		_random_walk = 0.0
+		if randf() < float(r.get("chance", 0.18)):
+			var groups: Array = r["groups"]
+			player.frozen = true
+			_save()
+			hud.toast(r.get("warning", "Algo surge na névoa!"))
+			_go_battle({"enemies": groups.pick_random()})
+		return
 
 
 func _use_exit(exit: Dictionary) -> void:
@@ -271,12 +390,10 @@ func _use_exit(exit: Dictionary) -> void:
 		return
 	if target != "" and Router.SCENES.has(target):
 		player.frozen = true
-		# Come back a few steps inside the area, not on the exit.
-		var dir := Vector2(exit["direction"][0], exit["direction"][1]).normalized()
-		var back := Vector2(exit["arrow"][0], exit["arrow"][1]) * _scale - dir * 110.0
-		if is_walkable(back):
-			player.position = back
 		_save()
+		# Arrive in the target area at the entry linked to this exit.
+		SaveManager.data["location"] = {"area": target, "entry": exit.get("target_entry", "")}
+		SaveManager.save_game()
 		Router.go(target)
 	else:
 		hud.toast("%s · caminho em construção" % exit.get("label", "Saída"))
@@ -301,7 +418,11 @@ func _spawn_player() -> void:
 	player.position = Vector2(spawn[0], spawn[1]) * _scale
 	var loc: Dictionary = SaveManager.data.get("location", {})
 	var saved: Variant = loc.get("position")
-	if saved is Array and loc.get("area") == area_id:
+	var entries: Dictionary = data.get("entries", {})
+	if loc.get("area") == area_id and entries.has(str(loc.get("entry", ""))):
+		var e: Array = entries[loc["entry"]]
+		player.position = Vector2(e[0], e[1]) * _scale
+	elif saved is Array and loc.get("area") == area_id:
 		var p := Vector2(saved[0], saved[1]) * _scale
 		if is_walkable(p):  # the map may have changed since that save
 			player.position = p
@@ -325,6 +446,9 @@ func _process(_delta: float) -> void:
 		npc.set_covering_player(_covers_player(npc.position, npc.body_size()))
 	for obj in objects:
 		obj.set_covering_player(_covers_player(obj.position, obj.body_size()))
+	for it in interactables:
+		it.update_reveal(it.position.distance_to(player.position))
+	_check_random_encounter()
 	_update_talk_hint()
 	if _talk_target and not _dialogue and player.position.distance_to(_talk_target.position) <= TALK_DISTANCE:
 		var npc := _talk_target
@@ -356,6 +480,11 @@ func _update_talk_hint() -> void:
 			var d := obj.position.distance_to(player.position)
 			if obj.can_loot() and d <= best_d:
 				best = obj
+				best_d = d
+		for it in interactables:
+			var d := it.position.distance_to(player.position)
+			if it.can_use() and d <= best_d:
+				best = it
 				best_d = d
 	if best != _nearest:
 		if _nearest:
@@ -430,6 +559,65 @@ func open_inventory(tab := "inventory") -> void:
 	add_child(_inventory)
 
 
+func use_interactable(it: Interactable) -> void:
+	var d := it.data
+	var kind: String = d.get("kind", "")
+	var first_time := not it.is_done()
+	var before := QuestData.snapshot()
+	SaveManager.set_flag(it.flag)
+	for f in d.get("set_flags", []):
+		SaveManager.set_flag(f)
+	_check_flag_groups()
+	var found: Array[String] = []
+	if first_time and kind != "registro":
+		var loot: Dictionary = d.get("loot", {})
+		if not loot.get("items", []).is_empty():
+			found.append(ItemData.give(loot["items"]))
+		if int(loot.get("tokens", 0)) > 0:
+			SaveManager.add_tokens(int(loot["tokens"]))
+			found.append("%d tokens" % int(loot["tokens"]))
+		if int(loot.get("weights", 0)) > 0:
+			var p: Dictionary = SaveManager.data["player"]
+			SkillTree.ensure(p)
+			p["weights"] = int(p["weights"]) + int(loot["weights"])
+			found.append("+%d Peso" % int(loot["weights"]))
+	it.set_interact_hint(false)
+	_nearest = null
+	match kind:
+		"pickup":
+			it.visible = false
+			hud.toast("◆ " + str(d.get("message", "Pegou: " + ", ".join(found))))
+		"chest":
+			hud.toast("◆ Baú aberto: " + (", ".join(found) if not found.is_empty() else "vazio"))
+		"switch":
+			_build_gates()
+			hud.toast(str(d.get("message", "Algo se moveu...")))
+		"registro":
+			var page: String = d.get("record", "")
+			var new_page := CodexData.unlock(page)
+			_record = RecordScreen.new()
+			_record.entry_id = page
+			player.frozen = true
+			_record.closed.connect(func():
+				_record = null
+				player.frozen = false
+				if new_page:
+					hud.toast("◆ Novo no Códex: " + CodexData.entry(page)["title"]))
+			add_child(_record)
+	hud.refresh()
+	_notify_quests(before)
+	_save()
+
+
+## "flag_groups": {"cards_all_found": ["card_1", "card_2", ...]} sets the group flag once
+## all of its flags are set.
+func _check_flag_groups() -> void:
+	var groups: Dictionary = data.get("flag_groups", {})
+	for g in groups:
+		if not SaveManager.has_flag(g) and groups[g].all(func(f): return SaveManager.has_flag(f)):
+			SaveManager.set_flag(g)
+
+
 func open_world_map() -> void:
 	if _world_map or _journal or _codex or _dialogue or _inventory:
 		return
@@ -438,6 +626,7 @@ func open_world_map() -> void:
 	hud.visible = false
 	_world_map = WorldMapScreen.new()
 	var wp: Array = data.get("world_pos", [265, 575])
+	_world_map.region = str(data.get("region", "Vale dos Dados Brutos"))
 	_world_map.here = Vector2(wp[0], wp[1])
 	_world_map.here_name = data.get("name", "")
 	_world_map.closed.connect(func():
@@ -485,7 +674,7 @@ func _npc_at(point: Vector2) -> Npc:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _dialogue or _codex or _inventory or _journal or _world_map:
+	if _dialogue or _codex or _inventory or _journal or _world_map or _record:
 		return  # those screens handle input
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not player.frozen:
@@ -503,6 +692,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			start_dialogue(_nearest)
 		elif _nearest is WorldObject:
 			search(_nearest)
+		elif _nearest is Interactable:
+			use_interactable(_nearest)
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_M and _menu.is_empty():
 		get_viewport().set_input_as_handled()
 		open_world_map()

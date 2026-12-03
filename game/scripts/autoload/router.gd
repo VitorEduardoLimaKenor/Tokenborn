@@ -8,6 +8,9 @@ const SCENES := {
 	"babbagem": "res://scenes/world/babbagem.tscn",
 	"battle": "res://scenes/battle/battle.tscn",
 	"grota_gigo": "res://scenes/world/grota_gigo.tscn",
+	"rio": "res://scenes/world/rio.tscn",
+	"brejo": "res://scenes/world/brejo.tscn",
+	"hollerith": "res://scenes/world/hollerith.tscn",
 	"act1_end": "res://scenes/ui/act1_end.tscn",
 }
 const FADE_TIME := 0.25

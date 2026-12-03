@@ -18,6 +18,8 @@ var enemies: Array[Dictionary] = []
 var turn := 1
 ## Enemy kinds met for the first time in this battle (Generalização bonus applies to them).
 var novel_kinds: Array[String] = []
+## Tokens taken by a Raspador: given back on victory, lost on defeat.
+var stolen_tokens := 0
 
 
 static func table(name: String) -> Dictionary:
@@ -208,7 +210,8 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 	elif float(player.get("seen_bonus", 0)) > 0:
 		amount *= 1.0 + float(player["seen_bonus"])
 		notes.append("Fine-tuning")
-	if float(player.get("boss_bonus", 0)) > 0 and enemy_info(enemy["kind"]).get("boss", false):
+	var big: bool = enemy_info(enemy["kind"]).get("boss", false) or enemy_info(enemy["kind"]).get("miniboss", false)
+	if float(player.get("boss_bonus", 0)) > 0 and big:
 		amount *= 1.0 + float(player["boss_bonus"])
 		notes.append("Red Teaming")
 	var dmg := maxi(1, roundi(amount))
@@ -274,6 +277,14 @@ func _enemy_act(i: int) -> Array[Dictionary]:
 		var dmg := maxi(1, roundi(raw * (1.0 - minf(int(player["robustness"]) * 0.03, 0.5))))
 		player["hp"] = maxi(player["hp"] - dmg, 0)
 		events.append({"type": "damage", "target": "player", "source": i, "amount": dmg})
+	if s.has("drain_ctx") and player["hp"] > 0:
+		var lost := mini(int(s["drain_ctx"]), int(player["ctx"]))
+		player["ctx"] -= lost
+		events.append({"type": "log", "source_none": true,
+			"text": "Dados faltando! %s esqueceu %d de Contexto." % [player["name"], lost]})
+	if s.has("steal_tokens") and player["hp"] > 0:
+		stolen_tokens += int(s["steal_tokens"])
+		events.append({"type": "log", "text": "O %s pegou %d tokens sem pedir! (total: %d)" % [enemy["name"], int(s["steal_tokens"]), stolen_tokens]})
 	var apply: Dictionary = s.get("apply", {})
 	if not apply.is_empty() and player["hp"] > 0 and rng.randf() < float(apply.get("chance", 1.0)):
 		var status: String = apply["status"]
@@ -343,10 +354,11 @@ static func apply_victory(save_player: Dictionary, state_player: Dictionary, rew
 	return gained
 
 
-## After a defeat: back with half Vida and some tokens lost. Returns tokens lost.
-static func apply_defeat(save_player: Dictionary) -> int:
+## After a defeat: back with half Vida and some tokens lost (plus any stolen). Returns tokens lost.
+static func apply_defeat(save_player: Dictionary, stolen := 0) -> int:
 	var stats := ItemData.stats_for(save_player)
 	var lost := int(floor(int(save_player.get("tokens", 0)) * float(rules().get("defeat_token_loss", 0.1))))
+	lost = mini(lost + stolen, int(save_player.get("tokens", 0)))
 	save_player["tokens"] = int(save_player.get("tokens", 0)) - lost
 	save_player["hp"] = maxi(stats.max_hp / 2, 1)
 	save_player["context"] = stats.max_context

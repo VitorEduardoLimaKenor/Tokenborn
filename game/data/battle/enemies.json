@@ -108,7 +108,7 @@
   },
   "spamhydra": {
     "name": "Spamhydra",
-    "hp": 170,
+    "hp": 180,
     "dodge": 5,
     "accuracy": 88,
     "xp": 120,
@@ -120,16 +120,15 @@
       "dirty_data"
     ],
     "sprite": "res://assets/sprites/enemies/spamhydra.png",
-    "height": 330,
+    "height": 420,
     "codex": "enemy_spamhydra",
     "boss": true,
     "heads": {
-      "start": 3,
-      "max": 7,
-      "regrow_heal": 15
+      "start": 5,
+      "max": 8,
+      "regrow_heal": 16
     },
     "hydra_parts": {
-      "body": "res://assets/sprites/enemies/spamling.png",
       "head": "res://assets/sprites/enemies/spamhydra_head.png"
     },
     "skills": [
@@ -152,5 +151,113 @@
         "chance": 1.0
       }
     ]
+  },
+  "lacuna": {
+    "name": "Lacuna",
+    "hp": 46,
+    "dodge": 10,
+    "accuracy": 86,
+    "xp": 38,
+    "tokens": [
+      5,
+      9
+    ],
+    "tags": [
+      "dirty_data"
+    ],
+    "sprite": "res://assets/sprites/enemies/lacuna.png",
+    "height": 320,
+    "codex": "enemy_lacuna",
+    "skills": [
+      {
+        "id": "forget",
+        "weight": 3
+      },
+      {
+        "id": "hollow_touch",
+        "weight": 2
+      }
+    ],
+    "drops": [
+      {
+        "id": "clean_data",
+        "chance": 0.3
+      }
+    ],
+    "placeholder": {
+      "base": "res://assets/sprites/enemies/spamling.png",
+      "style": "copies"
+    }
+  },
+  "raspador": {
+    "name": "Raspador",
+    "hp": 40,
+    "dodge": 15,
+    "accuracy": 88,
+    "xp": 36,
+    "tokens": [
+      8,
+      14
+    ],
+    "tags": [],
+    "sprite": "res://assets/sprites/enemies/raspador.png",
+    "height": 220,
+    "codex": "enemy_raspador",
+    "skills": [
+      {
+        "id": "scrape",
+        "weight": 3
+      },
+      {
+        "id": "grab",
+        "weight": 2
+      }
+    ],
+    "drops": [
+      {
+        "id": "bread",
+        "chance": 0.4
+      }
+    ],
+    "placeholder": {
+      "base": "res://assets/sprites/enemies/spamling.png",
+      "style": ""
+    }
+  },
+  "outlier": {
+    "name": "Outlier",
+    "hp": 120,
+    "dodge": 0,
+    "accuracy": 80,
+    "xp": 90,
+    "tokens": [
+      20,
+      30
+    ],
+    "tags": [],
+    "sprite": "res://assets/sprites/enemies/outlier.png",
+    "height": 400,
+    "codex": "enemy_outlier",
+    "miniboss": true,
+    "skills": [
+      {
+        "id": "small_jab",
+        "weight": 5
+      },
+      {
+        "id": "extreme_blow",
+        "weight": 1
+      }
+    ],
+    "drops": [
+      {
+        "id": "compass",
+        "chance": 1.0
+      }
+    ],
+    "placeholder": {
+      "base": "res://assets/sprites/enemies/spamling.png",
+      "style": ""
+    }
   }
 }

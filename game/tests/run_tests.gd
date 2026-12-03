@@ -24,6 +24,7 @@ func _ready() -> void:
 	_test_quests()
 	_test_hydra()
 	_test_skill_tree()
+	_test_all_areas()
 	await _test_dialogue_flow()
 	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
@@ -435,18 +436,18 @@ func _test_hydra() -> void:
 	b.setup(p, ["spamhydra"], ["spamhydra"])
 	b.player["hit"] = 200
 	b.player["ctx"] = 100
-	check(b.enemies[0]["heads"] == 3, "Spamhydra começa com 3 cabeças")
+	check(b.enemies[0]["heads"] == 5, "Spamhydra começa com 5 cabeças")
 	b.enemies[0]["hp"] = 100
 	b.attack(0)
-	check(b.enemies[0]["heads"] == 4, "atacar sem limpar faz nascer uma cabeça")
+	check(b.enemies[0]["heads"] == 6, "atacar sem limpar faz nascer uma cabeça")
 	b.use_skill("data_cleaning", 0)
-	check(b.enemies[0]["heads"] == 3, "Limpeza de Dados queima uma cabeça")
+	check(b.enemies[0]["heads"] == 5, "Limpeza de Dados queima uma cabeça")
 	b.enemies[0]["heads"] = 1
 	b.use_skill("data_cleaning", 0)
 	check(b.enemies[0]["heads"] == 1, "sempre sobra pelo menos uma cabeça")
-	b.enemies[0]["heads"] = 7
+	b.enemies[0]["heads"] = 8
 	b.attack(0)
-	check(b.enemies[0]["heads"] == 7, "no máximo 7 cabeças")
+	check(b.enemies[0]["heads"] == 8, "no máximo 8 cabeças")
 
 
 func _test_skill_tree() -> void:
@@ -494,3 +495,37 @@ func _test_skill_tree() -> void:
 	var old := {"name": "x", "level": 3}
 	SkillTree.ensure(old)
 	check(int(old["weights"]) == 3, "save antigo recebe Pesos pelo nível")
+
+
+func _test_all_areas() -> void:
+	var dir := DirAccess.open("res://data/areas")
+	for file in dir.get_files():
+		if not file.ends_with(".json"):
+			continue
+		var a := DialogueData._read_json("res://data/areas/" + file)
+		var id: String = a.get("id", file.get_basename())
+		check(ResourceLoader.exists(a.get("layers_dir", "") + "/ground.png"), "%s tem a pintura do chão" % id)
+		check(Router.SCENES.has(id), "%s tem cena registrada" % id)
+		var poly := PackedVector2Array()
+		for p in a.get("walkable", []):
+			poly.append(Vector2(p[0], p[1]))
+		var inside := func(p: Array) -> bool: return Geometry2D.is_point_in_polygon(Vector2(p[0], p[1]), poly)
+		check(inside.call(a.get("spawn", [0, 0])), "%s: início dentro do chão andável" % id)
+		for e in a.get("entries", {}):
+			check(inside.call(a["entries"][e]), "%s: entrada %s dentro do chão andável" % [id, e])
+		for list_name in ["npcs", "objects", "encounters"]:
+			for it in a.get(list_name, []):
+				check(inside.call(it["feet"]), "%s: %s dentro do chão andável" % [id, it["id"]])
+		for it in a.get("interactables", []):
+			check(inside.call(it["pos"]), "%s: %s dentro do chão andável" % [id, it["id"]])
+			if it.get("kind") == "registro":
+				check(not CodexData.entry(it.get("record", "")).is_empty(), "%s: registro %s tem página" % [id, it["id"]])
+		for ex in a.get("exits", []):
+			var t: String = ex.get("target", "")
+			check(t == "" or Router.SCENES.has(t), "%s: saída %s leva a uma cena" % [id, ex["id"]])
+			if t != "" and FileAccess.file_exists("res://data/areas/%s.json" % t):
+				var other := DialogueData._read_json("res://data/areas/%s.json" % t)
+				check(other.get("entries", {}).has(ex.get("target_entry", "")), "%s: saída %s chega numa entrada de %s" % [id, ex["id"], t])
+		for enc in a.get("encounters", []):
+			for kind in enc["enemies"]:
+				check(not Battle.enemy_info(kind).is_empty(), "%s: inimigo %s existe" % [id, kind])
