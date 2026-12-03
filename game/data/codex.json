@@ -135,6 +135,40 @@
       "real_life": "ELIZA (1966) só trocava palavras e devolvia perguntas, mas muitas pessoas confiavam segredos a ela. Hoje, IAs muito mais avançadas também podem parecer entender mais do que entendem: por isso, confira conselhos importantes com pessoas e fontes confiáveis."
     },
     {
+      "id": "rede_neural",
+      "category": "concepts",
+      "title": "Rede neural",
+      "terms": [
+        "rede neural",
+        "pesos",
+        "peso"
+      ],
+      "body": "Uma *rede neural* é feita de neurônios artificiais ligados em camadas. Cada ligação tem um *peso*: aprender é ajustar esses pesos até a rede acertar mais.",
+      "real_life": "Quase todas as IAs modernas, das que reconhecem fotos às que conversam, são redes neurais com bilhões de pesos."
+    },
+    {
+      "id": "mcp",
+      "category": "concepts",
+      "title": "MCP (Model Context Protocol)",
+      "terms": [
+        "mcp",
+        "chamar ferramenta"
+      ],
+      "body": "O MCP é um padrão aberto para conectar uma IA a ferramentas e fontes de dados, como arquivos, agendas e buscadores.",
+      "real_life": "Com conectores, um assistente pode, por exemplo, consultar sua agenda de verdade em vez de adivinhar seus compromissos."
+    },
+    {
+      "id": "ensemble",
+      "category": "concepts",
+      "title": "Ensemble (comitê de modelos)",
+      "terms": [
+        "comitê de modelos",
+        "ensemble"
+      ],
+      "body": "Combinar as respostas de vários modelos, como numa votação, para errar menos.",
+      "real_life": "Previsões do tempo costumam combinar vários modelos diferentes para chegar a um resultado mais confiável."
+    },
+    {
       "id": "malgoritmo",
       "category": "concepts",
       "title": "O Malgoritmo",

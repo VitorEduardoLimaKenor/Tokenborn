@@ -41,12 +41,19 @@ func _ready() -> void:
 		screen.player.position = Vector2(float(xy[0]), float(xy[1])) * screen._scale
 		for i in 15:
 			await get_tree().process_frame
+	# --learn=embeddings,rag learns Rede Neural neurons (gives the Pesos needed).
+	if args.has("learn"):
+		var pl: Dictionary = SaveManager.data["player"]
+		for id in str(args["learn"]).split(","):
+			pl["weights"] = int(pl.get("weights", 0)) + 1
+			SkillTree.learn(pl, id)
+		pl["weights"] = int(pl["weights"]) + 1
 	# --give=bread,compass gives items; --inventory opens the inventory; --select=item shows it.
 	if args.has("give"):
 		for id in str(args["give"]).split(","):
 			ItemData.add(SaveManager.data["player"], id)
 	if args.has("inventory") and screen.has_method("open_inventory"):
-		screen.open_inventory()
+		screen.open_inventory(str(args.get("tab", "inventory")) if args.has("tab") else "inventory")
 		for i in 10:
 			await get_tree().process_frame
 		if args.has("select"):

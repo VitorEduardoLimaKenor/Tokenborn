@@ -26,7 +26,7 @@ var _menu_layer: CanvasLayer
 var _menu: Dictionary = {}
 var _talk_target: Npc        # NPC clicked on: talk when the player gets there
 var _nearest: Node2D         # NPC or lootable object that would answer to E right now
-var _inventory: InventoryScreen
+var _inventory: CharacterMenu
 var _dialogue: DialogueBox
 var _exits_armed := false
 var _codex: CodexScreen
@@ -62,7 +62,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.setup(self)
 	hud.show_area_title(data.get("name", ""), data.get("subtitle", ""))
-	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · I inventário · C Códex · J missões · M mapa · Esc menu")
+	hud.show_hint("WASD ou setas para andar · clique para ir até um ponto · I inventário · N rede neural · C Códex · J missões · M mapa · Esc menu")
 
 	if CodexData.unlock("place_" + area_id):
 		var note := Timer.new()  # child of the area: never fires after leaving it
@@ -406,18 +406,27 @@ func search(obj: WorldObject) -> void:
 		_save()
 
 
-func open_inventory() -> void:
+## The character window: "inventory", "character" or "network" tab.
+func open_inventory(tab := "inventory") -> void:
 	if _inventory or _codex or _dialogue or _journal or _world_map:
 		return
 	_close_menu()
 	player.frozen = true
 	hud.visible = false
-	_inventory = InventoryScreen.new()
-	_inventory.closed.connect(func():
+	_inventory = CharacterMenu.new()
+	_inventory.tab = tab
+	var done := func():
 		_inventory = null
 		player.frozen = false
 		hud.visible = true
-		hud.refresh())
+		hud.refresh()
+	_inventory.closed.connect(done)
+	_inventory.switch_to.connect(func(screen: String):
+		done.call()
+		if screen == "codex":
+			open_codex()
+		else:
+			open_quests())
 	add_child(_inventory)
 
 
@@ -503,6 +512,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_I and _menu.is_empty():
 		get_viewport().set_input_as_handled()
 		open_inventory()
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_P and _menu.is_empty():
+		get_viewport().set_input_as_handled()
+		open_inventory("character")
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_N and _menu.is_empty():
+		get_viewport().set_input_as_handled()
+		open_inventory("network")
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_C and _menu.is_empty():
 		get_viewport().set_input_as_handled()
 		open_codex()
@@ -547,9 +562,12 @@ func _open_menu() -> void:
 		_save()
 		status.text = "Jogo salvo no slot %d." % SaveManager.current_slot)
 	box.add_child(save)
-	var inventory := UiTheme.button("Inventário")
+	var inventory := UiTheme.button("Inventário e Personagem")
 	inventory.pressed.connect(open_inventory)
 	box.add_child(inventory)
+	var network := UiTheme.button("Rede Neural")
+	network.pressed.connect(open_inventory.bind("network"))
+	box.add_child(network)
 	var codex := UiTheme.button("Códex")
 	codex.pressed.connect(open_codex)
 	box.add_child(codex)

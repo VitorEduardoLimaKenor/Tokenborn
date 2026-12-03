@@ -104,6 +104,23 @@ func _draw_glyph() -> void:
 			for y in [24.0, 29.0, 34.0]:
 				g.draw_line(Vector2(22, y), Vector2(36, y), Color(c, 0.75), 1.6, true)
 			g.draw_line(Vector2(22, 39), Vector2(30, 39), Color(c, 0.75), 1.6, true)
+		"person":
+			g.draw_arc(Vector2(29, 21), 7, 0, TAU, 20, c, w, true)
+			g.draw_polyline(PackedVector2Array([Vector2(15, 46), Vector2(17, 36), Vector2(23, 31), Vector2(35, 31),
+				Vector2(41, 36), Vector2(43, 46)]), c, w, true)
+		"network":
+			var cols := [[Vector2(15, 20), Vector2(15, 40)], [Vector2(29, 14), Vector2(29, 30), Vector2(29, 46)], [Vector2(43, 30)]]
+			for a in cols[0]:
+				for b in cols[1]:
+					g.draw_line(a, b, Color(c, 0.55), 1.3, true)
+			for a in cols[1]:
+				g.draw_line(a, cols[2][0], Color(c, 0.55), 1.3, true)
+			for col in cols:
+				for p in col:
+					g.draw_circle(p, 4.2, c)
+		"close":
+			g.draw_line(Vector2(20, 20), Vector2(38, 38), c, 3.5, true)
+			g.draw_line(Vector2(38, 20), Vector2(20, 38), c, 3.5, true)
 		"gear":
 			var center := Vector2(29, 30)
 			for i in 8:

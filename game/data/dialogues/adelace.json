@@ -93,13 +93,14 @@
     },
     "i7": {
       "speaker": "adelace",
-      "text": "Tome estes tokens. Use-os com sabedoria, e volte quando precisar de mim.",
+      "text": "Tome estes tokens e um *peso* para sua *rede neural*: ajuste-o na aba Rede Neural (tecla N). Use tudo com sabedoria, e volte quando precisar de mim.",
       "end": true,
       "set_flags": [
         "met_adelace",
         "quest_explore_babbagem"
       ],
-      "give_tokens": 10
+      "give_tokens": 10,
+      "give_weights": 1
     },
     "again": {
       "speaker": "adelace",

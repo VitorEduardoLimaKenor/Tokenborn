@@ -89,6 +89,7 @@ static func new_player(player_name: String, appearance: Dictionary, attributes: 
 		"tokens": 0,
 	}
 	ItemData.ensure_kit(player)  # starting weapon, cloak and bread
+	SkillTree.ensure(player)     # 1 Peso for the Rede Neural
 	var stats := ItemData.stats_for(player)
 	player["hp"] = stats["max_hp"]
 	player["context"] = stats["max_context"]

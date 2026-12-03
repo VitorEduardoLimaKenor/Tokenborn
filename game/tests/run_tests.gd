@@ -23,6 +23,7 @@ func _ready() -> void:
 	_test_battle_rules()
 	_test_quests()
 	_test_hydra()
+	_test_skill_tree()
 	await _test_dialogue_flow()
 	await _test_battle_screen()
 	await _test_player_stays_inside_babbagem()
@@ -446,3 +447,50 @@ func _test_hydra() -> void:
 	b.enemies[0]["heads"] = 7
 	b.attack(0)
 	check(b.enemies[0]["heads"] == 7, "no máximo 7 cabeças")
+
+
+func _test_skill_tree() -> void:
+	var ids := SkillTree.neurons().map(func(n): return n["id"])
+	for n in SkillTree.neurons():
+		for r in n.get("requires", []):
+			check(r in ids, "requisito %s de %s existe" % [r, n["id"]])
+		check(n.get("real_life", "") != "", "neurônio %s ensina algo" % n["id"])
+		var e: Dictionary = n.get("effects", {})
+		if e.has("unlock_skill"):
+			check(not Battle.skill(e["unlock_skill"]).is_empty(), "habilidade %s de %s existe" % [e["unlock_skill"], n["id"]])
+	var p := CharacterData.new_player("Ada", {"cloak": "night", "light": "cyan", "weapon": "blade"}, CharacterData.base_attributes())
+	check(int(p["weights"]) == 1 and SkillTree.learned(p).is_empty(), "começa com 1 Peso e nenhum neurônio")
+	check(not SkillTree.can_learn(p, "rag"), "RAG exige Embeddings")
+	var prec := int(ItemData.total_attributes(p)["precision"])
+	check(SkillTree.learn(p, "gradient") and int(ItemData.total_attributes(p)["precision"]) == prec + 2, "Gradiente dá +2 Precisão")
+	check(not SkillTree.learn(p, "embeddings"), "sem Pesos não aprende")
+	p["weights"] = 10
+	var ctx := int(ItemData.stats_for(p).max_context)
+	SkillTree.learn(p, "embeddings")
+	SkillTree.learn(p, "rag")
+	SkillTree.learn(p, "long_context")
+	check(int(ItemData.stats_for(p).max_context) == ctx + 10, "Contexto Longo dá +10 de Contexto máximo")
+	check(not SkillTree.can_learn(p, "mcp"), "MCP também exige Verificação de Fontes")
+	SkillTree.learn(p, "fact_sources")
+	check(SkillTree.learn(p, "mcp"), "MCP com os dois requisitos")
+	var b := Battle.new()
+	b.setup(p, ["spamling"])
+	check("mcp_tool" in b.player_skills(), "MCP libera a habilidade Chamar Ferramenta")
+	check(int(b.skill_for("consult_archive")["cost"]) == 5 and int(b.skill_for("consult_archive")["heal"]) == 43, "RAG muda o Consultar o Acervo")
+	b.player["hit"] = 0
+	b.player["statuses"]["hallucination"] = 3
+	var ev := b.use_skill("mcp_tool", 0)
+	check(ev.any(func(e): return e["type"] == "damage"), "Chamar Ferramenta nunca erra")
+	b.player["resist"] = {"bias": 1.0}
+	b.player["statuses"].clear()
+	b.enemies = [{"kind": "duplicata", "name": "D", "hp": 50, "max_hp": 50, "dodge": 0, "accuracy": 999, "statuses": {}}]
+	for i in 10:
+		b._enemy_act(0)
+	check(not b.player["statuses"].has("bias"), "resistência total ao Viés impede o efeito")
+	var q := p.duplicate(true)
+	var w := int(q["weights"])
+	Battle.apply_victory(q, {"hp": 10, "ctx": 5}, {"xp": 100, "tokens": 0, "items": []})
+	check(int(q["weights"]) == w + 1, "subir de nível dá +1 Peso")
+	var old := {"name": "x", "level": 3}
+	SkillTree.ensure(old)
+	check(int(old["weights"]) == 3, "save antigo recebe Pesos pelo nível")

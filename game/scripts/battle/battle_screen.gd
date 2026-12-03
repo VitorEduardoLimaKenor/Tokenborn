@@ -481,7 +481,7 @@ func _overlay(b: Button, text: String, color: Color) -> void:
 
 
 func _add_skill_card(id: String) -> void:
-	var s := Battle.skill(id)
+	var s := battle.skill_for(id)
 	var b := _card_button(load(s.get("card", s.get("icon", ""))))
 	var cost := int(s.get("cost", 0))
 	_overlay(b, "%d ◆" % cost if cost > 0 else "grátis", UiTheme.CYAN if battle.can_use(id) else Color("ff7a7a"))
@@ -696,7 +696,7 @@ func _finish() -> void:
 		if not reward["items"].is_empty():
 			lines.append("Itens: " + ", ".join(reward["items"].map(func(it): return ItemData.item(it["id"])["name"])))
 		if levels > 0:
-			lines.append("Subiu para o nível %d! Você tem %d pontos para distribuir no Inventário (I)." % [
+			lines.append("Subiu para o nível %d! +%d pontos de atributo (aba Personagem) e +1 Peso para a Rede Neural (N)." % [
 				int(save_player["level"]), int(save_player.get("unspent_points", 0))])
 		if cfg.get("flag", "") != "":
 			SaveManager.set_flag(cfg["flag"])

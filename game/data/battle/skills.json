@@ -166,5 +166,34 @@
       "turns": 3,
       "chance": 0.6
     }
+  },
+  "mcp_tool": {
+    "name": "Chamar Ferramenta (MCP)",
+    "category": "skill",
+    "cost": 5,
+    "power": [
+      8,
+      11
+    ],
+    "scales": "context",
+    "never_miss": true,
+    "ctx_gain": 4,
+    "icon": "res://assets/sprites/items/compass.png",
+    "codex": "mcp",
+    "desc": "Conecta a ferramenta certa: o golpe nunca erra e recupera 4 de Contexto."
+  },
+  "ensemble": {
+    "name": "Comitê de Modelos",
+    "category": "skill",
+    "cost": 10,
+    "power": [
+      6,
+      8
+    ],
+    "scales": "generalization",
+    "hits": 3,
+    "icon": "res://assets/sprites/items/blueprint.png",
+    "codex": "ensemble",
+    "desc": "Três modelos atacam juntos: três golpes seguidos."
   }
 }

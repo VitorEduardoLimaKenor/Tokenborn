@@ -40,3 +40,5 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Protótipo do Ato 1: missão "A Primeira Voz" (efeito ELIZA), chefe Spamhydra (cabeças que só a Limpeza de Dados queima) e tela de fim de ato com resumo | Fechar um ciclo jogável para a entrega | ✅ Aprovada |
 | 2026-12-03 | Versão Web publicada no GitHub Pages (branch gh-pages), sem threads (não exige cabeçalhos especiais) | Link direto para o professor, sem instalar nada | ✅ Aprovada |
 | 2026-12-03 | HUD no estilo da referência: botões de ícone à esquerda, Vida/nível/Contexto no centro, minimapa à direita; missões viram diário (J) | Pedido do autor: interface menor e mais organizada | ✅ Aprovada |
+| 2026-12-03 | Árvore de habilidades como Rede Neural (3 trilhas × 4 camadas, pontos = Pesos), ensinando Embeddings, RAG, MCP, Dropout, Fine-tuning, Reforço, Red Teaming, Ensemble etc. | Pedido do autor: progressão que também ensina IA | ✅ Aprovada |
+| 2026-12-03 | Inventário no estilo da referência: janela com abas (Inventário, Personagem, Rede Neural, Códex, Missões) | Pedido do autor | ✅ Aprovada |

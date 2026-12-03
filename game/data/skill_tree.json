@@ -1,0 +1,225 @@
+{
+  "tracks": [
+    {
+      "id": "memory",
+      "name": "Memória e Busca",
+      "color": "#4aa8ff"
+    },
+    {
+      "id": "training",
+      "name": "Treinamento",
+      "color": "#3ff0e0"
+    },
+    {
+      "id": "trust",
+      "name": "Confiança",
+      "color": "#ffcf5a"
+    }
+  ],
+  "layers": [
+    "Entrada",
+    "Oculta 1",
+    "Oculta 2",
+    "Saída"
+  ],
+  "neurons": [
+    {
+      "id": "embeddings",
+      "track": "memory",
+      "layer": 0,
+      "abbr": "EMB",
+      "name": "Embeddings",
+      "requires": [],
+      "effect_text": "+1 Generalização.",
+      "effects": {
+        "attributes": {
+          "generalization": 1
+        }
+      },
+      "real_life": "Embeddings transformam palavras em listas de números (vetores). Palavras de sentido parecido, como \"gato\" e \"felino\", ficam com números próximos. É assim que a IA percebe que duas frases falam da mesma coisa."
+    },
+    {
+      "id": "rag",
+      "track": "memory",
+      "layer": 1,
+      "abbr": "RAG",
+      "name": "RAG",
+      "requires": [
+        "embeddings"
+      ],
+      "effect_text": "Consultar o Acervo cura +15 e custa 2 de Contexto a menos.",
+      "effects": {
+        "skill_mods": {
+          "consult_archive": {
+            "heal": 15,
+            "cost": -2
+          }
+        }
+      },
+      "real_life": "RAG (geração aumentada por recuperação) faz a IA buscar documentos confiáveis antes de responder, em vez de depender só do que decorou no treino. Assim ela inventa menos e pode mostrar de onde tirou a informação."
+    },
+    {
+      "id": "long_context",
+      "track": "memory",
+      "layer": 2,
+      "abbr": "CTX",
+      "name": "Contexto Longo",
+      "requires": [
+        "rag"
+      ],
+      "effect_text": "+10 de Contexto máximo.",
+      "effects": {
+        "max_context": 10
+      },
+      "real_life": "A janela de contexto é quanto texto a IA consegue considerar de uma vez. Janelas maiores permitem ler documentos inteiros numa conversa, mas custam mais memória e processamento."
+    },
+    {
+      "id": "mcp",
+      "track": "memory",
+      "layer": 3,
+      "abbr": "MCP",
+      "name": "MCP (ferramentas)",
+      "requires": [
+        "long_context",
+        "fact_sources"
+      ],
+      "effect_text": "Nova habilidade: Chamar Ferramenta. Um golpe que nunca erra e recupera 4 de Contexto.",
+      "effects": {
+        "unlock_skill": "mcp_tool"
+      },
+      "real_life": "O MCP (Model Context Protocol) é um padrão aberto que deixa uma IA se conectar a ferramentas e fontes de dados, como agenda, arquivos ou buscadores, de um jeito organizado. Em vez de adivinhar, a IA chama a ferramenta certa e usa a resposta real."
+    },
+    {
+      "id": "gradient",
+      "track": "training",
+      "layer": 0,
+      "abbr": "GD",
+      "name": "Gradiente Descendente",
+      "requires": [],
+      "effect_text": "+2 Precisão.",
+      "effects": {
+        "attributes": {
+          "precision": 2
+        }
+      },
+      "real_life": "Treinar uma rede neural é ajustar seus pesos pouco a pouco. O gradiente descendente mede em que direção mudar cada peso para errar menos, como descer uma montanha no escuro sempre pelo lado mais inclinado."
+    },
+    {
+      "id": "dropout",
+      "track": "training",
+      "layer": 1,
+      "abbr": "DO",
+      "name": "Dropout",
+      "requires": [
+        "gradient"
+      ],
+      "effect_text": "+2 Robustez e 50% de chance de resistir a Dados Envenenados.",
+      "effects": {
+        "attributes": {
+          "robustness": 2
+        },
+        "resist": {
+          "poisoned": 0.5
+        }
+      },
+      "real_life": "No dropout, durante o treino, alguns neurônios são desligados ao acaso. Isso obriga a rede a não depender de um só caminho e diminui o overfitting (decorar em vez de aprender)."
+    },
+    {
+      "id": "fine_tuning",
+      "track": "training",
+      "layer": 2,
+      "abbr": "FT",
+      "name": "Fine-tuning",
+      "requires": [
+        "dropout"
+      ],
+      "effect_text": "+25% de dano contra inimigos que você já enfrentou.",
+      "effects": {
+        "seen_bonus": 0.25
+      },
+      "real_life": "Fine-tuning é pegar um modelo já treinado e treinar mais um pouco com dados de uma tarefa específica, como textos de medicina. Ele fica muito melhor naquilo, sem precisar começar do zero."
+    },
+    {
+      "id": "reinforcement",
+      "track": "training",
+      "layer": 3,
+      "abbr": "RL",
+      "name": "Reforço",
+      "requires": [
+        "fine_tuning",
+        "rag"
+      ],
+      "effect_text": "Cada golpe que acerta recupera 3 de Contexto.",
+      "effects": {
+        "ctx_on_hit": 3
+      },
+      "real_life": "No aprendizado por reforço, a IA aprende por tentativa e erro: ações boas ganham recompensa, ações ruins são punidas. Foi assim que IAs aprenderam a jogar xadrez e Go, e também como muitos chatbots aprendem com avaliações de pessoas."
+    },
+    {
+      "id": "fact_sources",
+      "track": "trust",
+      "layer": 0,
+      "abbr": "VF",
+      "name": "Verificação de Fontes",
+      "requires": [],
+      "effect_text": "40% de chance de resistir à Alucinação.",
+      "effects": {
+        "resist": {
+          "hallucination": 0.4
+        }
+      },
+      "real_life": "Uma IA confiável indica de onde veio cada informação, para que a pessoa possa conferir. Quando ela não tem fonte, o certo é dizer \"não sei\" em vez de inventar."
+    },
+    {
+      "id": "balanced_data",
+      "track": "trust",
+      "layer": 1,
+      "abbr": "DE",
+      "name": "Dados Equilibrados",
+      "requires": [
+        "fact_sources"
+      ],
+      "effect_text": "50% de chance de resistir ao Viés e +1 Generalização.",
+      "effects": {
+        "resist": {
+          "bias": 0.5
+        },
+        "attributes": {
+          "generalization": 1
+        }
+      },
+      "real_life": "Para diminuir o viés, os dados de treino precisam representar bem todos os grupos: pessoas de idades, cores, regiões e jeitos de falar diferentes. Às vezes é preciso coletar mais exemplos de quem ficou de fora."
+    },
+    {
+      "id": "red_teaming",
+      "track": "trust",
+      "layer": 2,
+      "abbr": "RT",
+      "name": "Red Teaming",
+      "requires": [
+        "balanced_data"
+      ],
+      "effect_text": "+20% de dano contra chefes.",
+      "effects": {
+        "boss_bonus": 0.2
+      },
+      "real_life": "Red teaming é atacar a própria IA de propósito, tentando fazê-la errar, enganar ou ser usada para o mal, para descobrir as falhas antes de ela ser lançada."
+    },
+    {
+      "id": "ensemble",
+      "track": "trust",
+      "layer": 3,
+      "abbr": "ENS",
+      "name": "Comitê de Modelos",
+      "requires": [
+        "red_teaming",
+        "dropout"
+      ],
+      "effect_text": "Nova habilidade: Comitê de Modelos. Três golpes seguidos.",
+      "effects": {
+        "unlock_skill": "ensemble"
+      },
+      "real_life": "Em um ensemble, vários modelos respondem à mesma pergunta e as respostas são combinadas, como uma votação. Juntos, eles costumam errar menos do que qualquer um sozinho."
+    }
+  ]
+}

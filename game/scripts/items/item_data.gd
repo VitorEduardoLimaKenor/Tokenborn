@@ -153,9 +153,12 @@ static func use(player: Dictionary, id: String) -> bool:
 	return true
 
 
-## Attributes with the equipment bonuses added.
+## Attributes with the equipment and Rede Neural bonuses added.
 static func total_attributes(player: Dictionary) -> Dictionary:
 	var total: Dictionary = player.get("attributes", {}).duplicate()
+	var tree := SkillTree.attribute_bonus(player)
+	for key in tree:
+		total[key] = int(total.get(key, 0)) + int(tree[key])
 	for slot in player.get("equipment", {}):
 		var id: String = player["equipment"][slot]
 		for key in item(id).get("bonus", {}):
@@ -168,7 +171,9 @@ static func bonus_of(player: Dictionary, attribute: String) -> int:
 
 
 static func stats_for(player: Dictionary) -> Dictionary:
-	return CharacterData.derived_stats(total_attributes(player))
+	var stats := CharacterData.derived_stats(total_attributes(player))
+	stats["max_context"] = int(stats["max_context"]) + int(SkillTree.sum(player, "max_context"))
+	return stats
 
 
 ## Keeps current Vida/Contexto within the maximums after equipment changes.

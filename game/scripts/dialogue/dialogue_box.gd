@@ -148,6 +148,11 @@ func _show(key: String) -> void:
 		SaveManager.set_flag(flag)
 	if _node.has("give_tokens"):
 		SaveManager.add_tokens(int(_node["give_tokens"]))
+	if _node.has("give_weights"):
+		var p: Dictionary = SaveManager.data["player"]
+		SkillTree.ensure(p)
+		p["weights"] = int(p["weights"]) + int(_node["give_weights"])
+		_note("◆ Recebeu", "+%d Peso para a Rede Neural (N)" % int(_node["give_weights"]))
 	if _node.has("give_items"):
 		_note("◆ Recebeu", ItemData.give(_node["give_items"]))
 	var new_pages := CodexData.unlock_terms(str(_node.get("text", "")))

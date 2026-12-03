@@ -106,7 +106,7 @@ func _build_buttons() -> void:
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	_root.add_child(grid)
-	for spec in [["inventory", "bag", "I", "Inventário (I)", inventory_requested],
+	for spec in [["inventory", "bag", "I", "Inventário, Personagem e Rede Neural (I, P, N)", inventory_requested],
 			["codex", "book", "C", "Códex (C)", codex_requested],
 			["quests", "scroll", "J", "Missões (J)", quests_requested],
 			["menu", "gear", "Esc", "Menu (Esc)", menu_requested]]:
@@ -230,7 +230,7 @@ func refresh() -> void:
 		_tokens.text = str(int(player.get("tokens", 0)))
 	var unread := CodexData.unread_count()
 	_buttons["codex"].set_badge(str(unread) if unread > 0 else "")
-	var points := int(player.get("unspent_points", 0))
+	var points := int(player.get("unspent_points", 0)) + int(player.get("weights", 0))
 	_buttons["inventory"].set_badge("+%d" % points if points > 0 else "")
 	_buttons["quests"].set_badge("!" if QuestJournal.has_updates() else "")
 

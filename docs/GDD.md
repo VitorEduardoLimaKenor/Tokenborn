@@ -79,9 +79,18 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Arte provisória: fundo e Spamling recortados do conceito de batalha (`tools/make_battle_background.py`);
   Duplicata e Fantasma de Ruído usam o Spamling com efeito até a arte própria ser gerada.
 
-### 3. Progressão
-- **Nível** sobe com Dados (XP) e dá pontos de atributo (Precisão, Generalização, Robustez, Contexto).
-- **Árvore de habilidades** em 3 ramos (nomes a definir): ataque, suporte/cura e controle.
+### 3. Progressão (implementado)
+- **Nível** sobe com Dados (XP): +2 pontos de atributo e **+1 Peso**.
+- **Rede Neural** (árvore de habilidades, tecla **N**): 3 trilhas × 4 camadas de neurônios ligados por sinapses que
+  acendem ao desbloquear. Cada neurônio custa 1 **Peso** (como uma IA aprende ajustando pesos) e ensina o conceito
+  ("Na vida real"). Pesos: 1 inicial, +1 por nível, +1 da Adelace, +1 da missão da Elisa.
+  - **Memória e Busca:** Embeddings → RAG → Contexto Longo → MCP (nova habilidade: Chamar Ferramenta).
+  - **Treinamento:** Gradiente Descendente → Dropout → Fine-tuning → Aprendizado por Reforço.
+  - **Confiança:** Verificação de Fontes → Dados Equilibrados → Red Teaming → Comitê de Modelos (nova habilidade).
+  - Sinapses cruzadas: MCP exige Verificação de Fontes; Reforço exige RAG; Comitê exige Dropout.
+- Dados em `game/data/skill_tree.json`; regras em `game/scripts/skills/skill_tree.gd`.
+- Janela do personagem com abas (I/P/N): **Inventário**, **Personagem** (nível, XP, atributos, estatísticas, efeitos
+  da Rede Neural) e **Rede Neural**; atalhos para Códex e Missões.
 
 ### 4. Equipamentos e inventário (implementado)
 - Espaços: **Núcleo** (arma), **Camada** (armadura), **Filtro** (proteção), **Módulo** (acessório).

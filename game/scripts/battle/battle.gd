@@ -57,6 +57,13 @@ func setup(save_player: Dictionary, kinds: Array, seen_kinds: Array = []) -> voi
 		"robustness": int(attrs.get("robustness", 0)),
 		"attrs": attrs, "statuses": {},
 		"attack": rules().get("attack_by_weapon", {}).get(weapon, "attack_blade"),
+		# Rede Neural effects
+		"resist": SkillTree.resist(save_player),
+		"skill_mods": SkillTree.skill_mods(save_player),
+		"seen_bonus": SkillTree.sum(save_player, "seen_bonus"),
+		"boss_bonus": SkillTree.sum(save_player, "boss_bonus"),
+		"ctx_on_hit": int(SkillTree.sum(save_player, "ctx_on_hit")),
+		"extra_skills": SkillTree.unlocked_skills(save_player),
 	}
 	enemies.clear()
 	for kind in kinds:
@@ -75,11 +82,22 @@ func setup(save_player: Dictionary, kinds: Array, seen_kinds: Array = []) -> voi
 # ---------- Queries ----------
 
 func player_skills() -> Array:
-	return rules().get("player_skills", [])
+	return rules().get("player_skills", []) + player.get("extra_skills", [])
+
+
+## The skill as this player uses it (Rede Neural changes applied: cost, heal...).
+func skill_for(skill_id: String) -> Dictionary:
+	var s := skill(skill_id).duplicate()
+	var mods: Dictionary = player.get("skill_mods", {}).get(skill_id, {})
+	if mods.has("cost"):
+		s["cost"] = maxi(0, int(s.get("cost", 0)) + int(mods["cost"]))
+	if mods.has("heal"):
+		s["heal"] = int(s.get("heal", 0)) + int(mods["heal"])
+	return s
 
 
 func can_use(skill_id: String) -> bool:
-	return int(skill(skill_id).get("cost", 0)) <= int(player["ctx"])
+	return int(skill_for(skill_id).get("cost", 0)) <= int(player["ctx"])
 
 
 func alive_enemies() -> Array[int]:
@@ -108,7 +126,7 @@ func player_hit_chance(target: int) -> int:
 # ---------- Player actions ----------
 
 func use_skill(skill_id: String, target: int) -> Array[Dictionary]:
-	var s := skill(skill_id)
+	var s := skill_for(skill_id)
 	var events: Array[Dictionary] = []
 	if not can_use(skill_id):
 		return events
@@ -123,7 +141,13 @@ func use_skill(skill_id: String, target: int) -> Array[Dictionary]:
 		player["hp"] = mini(player["hp"] + int(s["heal"]), player["max_hp"])
 		events.append({"type": "heal", "target": "player", "amount": player["hp"] - before})
 	if s.has("power"):
-		events.append_array(_player_strike(s, target))
+		for h in int(s.get("hits", 1)):
+			if alive_enemies().is_empty():
+				break
+			events.append_array(_player_strike(s, target))
+	if s.has("ctx_gain"):
+		player["ctx"] = mini(player["ctx"] + int(s["ctx_gain"]), player["max_ctx"])
+		events.append({"type": "log", "text": "+%d Contexto." % int(s["ctx_gain"])})
 	return events
 
 
@@ -162,11 +186,12 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 		if alive.is_empty():
 			return events
 		target = alive[0]
+	var sure: bool = s.get("never_miss", false)
 	# Hallucination: the strike may go to a mirage.
-	if player["statuses"].has("hallucination") and rng.randf() < 0.4:
+	if not sure and player["statuses"].has("hallucination") and rng.randf() < 0.4:
 		events.append({"type": "miss", "target": target, "text": "Alucinação! %s atacou uma miragem." % player["name"]})
 		return events
-	if rng.randi_range(1, 100) > player_hit_chance(target):
+	if not sure and rng.randi_range(1, 100) > player_hit_chance(target):
 		events.append({"type": "miss", "target": target, "text": "Errou!"})
 		return events
 	var power: Array = s["power"]
@@ -180,9 +205,17 @@ func _player_strike(s: Dictionary, target: int) -> Array[Dictionary]:
 	if enemy["kind"] in novel_kinds:
 		amount *= 1.0 + int(player["novelty"]) / 100.0
 		notes.append("Generalização: inimigo novo")
+	elif float(player.get("seen_bonus", 0)) > 0:
+		amount *= 1.0 + float(player["seen_bonus"])
+		notes.append("Fine-tuning")
+	if float(player.get("boss_bonus", 0)) > 0 and enemy_info(enemy["kind"]).get("boss", false):
+		amount *= 1.0 + float(player["boss_bonus"])
+		notes.append("Red Teaming")
 	var dmg := maxi(1, roundi(amount))
 	enemy["hp"] = maxi(enemy["hp"] - dmg, 0)
 	events.append({"type": "damage", "target": target, "amount": dmg, "text": " · ".join(notes)})
+	if int(player.get("ctx_on_hit", 0)) > 0:
+		player["ctx"] = mini(player["ctx"] + int(player["ctx_on_hit"]), player["max_ctx"])
 	if enemy["hp"] == 0:
 		events.append({"type": "defeated", "target": target, "text": "%s foi derrotado!" % enemy["name"]})
 	elif enemy.has("heads"):
@@ -244,9 +277,12 @@ func _enemy_act(i: int) -> Array[Dictionary]:
 	var apply: Dictionary = s.get("apply", {})
 	if not apply.is_empty() and player["hp"] > 0 and rng.randf() < float(apply.get("chance", 1.0)):
 		var status: String = apply["status"]
-		player["statuses"][status] = int(apply.get("turns", 2))
-		events.append({"type": "status", "target": "player", "status": status,
-			"text": "%s está com %s!" % [player["name"], status_info(status).get("name", status)]})
+		if rng.randf() < float(player.get("resist", {}).get(status, 0.0)):
+			events.append({"type": "log", "text": "%s resistiu a %s (Rede Neural)." % [player["name"], status_info(status).get("name", status)]})
+		else:
+			player["statuses"][status] = int(apply.get("turns", 2))
+			events.append({"type": "status", "target": "player", "status": status,
+				"text": "%s está com %s!" % [player["name"], status_info(status).get("name", status)]})
 	return events
 
 
@@ -298,6 +334,7 @@ static func apply_victory(save_player: Dictionary, state_player: Dictionary, rew
 		save_player["xp"] = int(save_player["xp"]) - int(save_player.get("level", 1)) * per_level
 		save_player["level"] = int(save_player.get("level", 1)) + 1
 		save_player["unspent_points"] = int(save_player.get("unspent_points", 0)) + int(rules().get("points_per_level", 2))
+		save_player["weights"] = int(save_player.get("weights", 0)) + 1
 		gained += 1
 	if gained > 0:
 		var stats := ItemData.stats_for(save_player)

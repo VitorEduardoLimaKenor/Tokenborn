@@ -133,7 +133,8 @@
           "qty": 1
         }
       ],
-      "give_tokens": 20
+      "give_tokens": 20,
+      "give_weights": 1
     },
     "done_again": {
       "speaker": "elisa",
