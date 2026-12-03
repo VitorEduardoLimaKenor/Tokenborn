@@ -64,12 +64,21 @@ A **Ordem de Dartmoor** homenageia a Conferência de Dartmouth (1956), onde o te
 | **Vila Pascalina** | Vilarejo | Pascalina, a calculadora de Pascal (1642) | Ato 1 |
 | **Rio Booleano** | Rio de dados que só corre em duas cores (verdadeiro/falso) | George Boole e a lógica booleana | Ato 1 |
 | **Montes Hollerith** | Montanhas de cartões perfurados | Herman Hollerith e os cartões perfurados | Ato 1 |
+| **Ponte do Bit** | Única travessia do rio no Ato 1 | O bit, a menor unidade de informação | Ato 1 |
+| **Brejo do Ruído Branco** | Pântano de encontros aleatórios | Ruído, conceito da teoria da informação | Ato 1 |
+| **Grota GIGO** | Covil da Spamhydra | *Garbage In, Garbage Out* ("lixo entra, lixo sai"), expressão dos anos 1950 | Ato 1 |
 | **Bosque Perceptra** | Floresta antiga dentro da Floresta dos Rótulos | Perceptron, o 1º neurônio artificial | Ato 2 |
 | **Lago Lisp** | Lago de águas que se repetem em espiral | Lisp, linguagem clássica da IA | Ato 2 |
 | **Fortaleza Bletchmoor** | Fortaleza onde vive Mestre Turvald | Bletchley Park, onde o código Enigma foi quebrado | Ato 3 |
 | **Ruínas de Eniákria** | Ruínas de um computador gigante | ENIAC, um dos primeiros computadores (1945) | Ato 3 |
 | **Desfiladeiro do Inverno** | Passagem congelada | Os "Invernos da IA", épocas em que a pesquisa parou | Ato 4 |
 | **Porto Arpanor** | Cidade portuária que liga as regiões | ARPANET, a avó da internet | Ato 4 |
+
+## Mapa do mundo
+
+Um continente pequeno, desenhado como um **pergaminho antigo** ([`arte-conceitual/mapa-mundi.png`](arte-conceitual/mapa-mundi.png)).
+As cinco regiões são separadas por paredões de rocha e ligadas pelo **Rio Booleano**. A Torre do Eco fica no canto
+nordeste e a **corrupção magenta** se espalha a partir dela; cada região libertada volta às cores normais.
 
 ## Estrutura em atos
 

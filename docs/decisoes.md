@@ -19,3 +19,8 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Godot **4.7.2** | Versão estável instalada | ✅ Aprovada |
 | 2026-12-03 | Commits direto na `main` | Projeto individual | ✅ Aprovada |
 | 2026-12-03 | Prazo de **1 dia**; desenvolvimento em entregas pequenas guiadas pelo autor | Prazo curto; controle do escopo | ✅ Aprovada |
+| 2026-12-03 | Arte **2D pintada** (não pixel art), mistura de **fantasia sombria com digital** | Pedido do autor; aproxima do visual do gênero de referência | ✅ Aprovada |
+| 2026-12-03 | Arte conceitual escolhida: tela inicial v2, batalha v2, exploração v1, mapa-múndi v1 (ver `arte-conceitual/`) | Escolha do autor | ✅ Aprovada |
+| 2026-12-03 | Exploração em vista 3/4 com **movimento livre**; batalha em **vista lateral** com abas Ataques/Habilidades/Itens | Mesmo tipo de telas do gênero de referência | ✅ Aprovada |
+| 2026-12-03 | Mapa do mundo em pergaminho, continente pequeno com 5 regiões separadas por paredões (substitui as opções Rio/Arquipélago/Espiral) | Mais próximo da referência e menor, cabe no prazo | ✅ Aprovada |
+| 2026-12-03 | Resolução base 1280×720, filtro linear | Adequado à arte pintada | ✅ Aprovada |

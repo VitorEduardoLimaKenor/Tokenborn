@@ -1,13 +1,15 @@
 # GDD — Documento de Design do Jogo
 
-> Referência de **gênero**: RPGs de exploração com combate tático por turnos (como *Vampire's Fall: Origins*).
-> Usamos o mesmo **tipo** de mecânica; história, personagens, arte, interface e mapas são originais.
+> Referência de **gênero**: RPGs de exploração com combate por turnos em vista lateral (como *Vampire's Fall: Origins*).
+> Usamos o mesmo **tipo** de mecânica e de telas; história, personagens, arte, interface e mapas são originais.
+> Arte conceitual aprovada em [`arte-conceitual/`](arte-conceitual/).
 
 ## Visão geral
 | | |
 |---|---|
-| **Gênero** | RPG de exploração + combate tático por turnos |
-| **Câmera** | 2D vista de cima, pixel art |
+| **Gênero** | RPG de exploração + combate por turnos |
+| **Câmera** | Exploração em vista de cima 3/4; batalha em vista lateral |
+| **Arte** | 2D pintada (não pixel art), fantasia sombria + toques digitais |
 | **Plataformas** | Web (navegador) e PC |
 | **Duração alvo** | ~1h por ato (MVP: Ato 1 completo) |
 | **Público** | Ensino médio e público geral |
@@ -22,14 +24,25 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 ## Sistemas
 
 ### 1. Exploração
-- Mapa-mundo em grade, movimento por casas.
-- Encontros com inimigos visíveis e aleatórios em áreas perigosas.
-- Pontos de interesse: vilas (abrigos), baús, registros de história, NPCs com missões.
-- Neblina sobre áreas ainda não exploradas.
+- Vista de cima em 3/4, **movimento livre** (teclado/WASD ou clique), câmera seguindo Lumen.
+- Cada área é uma **pintura grande** com colisões invisíveis por cima; Lumen e NPCs são personagens separados.
+- HUD: ícones de menu no canto superior esquerdo (inventário, habilidades, mapa, Códex), barras de Vida e
+  Contexto no topo ao centro e minimapa/bússola no canto superior direito.
+- Inimigos de missão visíveis no mapa; encontros aleatórios em áreas perigosas (ex.: Brejo do Ruído Branco).
+- Pontos de interesse: vilas (abrigos), baús, registros de história, NPCs com missões (marcados com "!").
+- **Viagem rápida entre abrigos**, para evitar caminhadas longas.
 
-### 2. Combate tático por turnos
-- Arena em grade pequena (ex.: 6×4) com Lumen de um lado e inimigos do outro.
-- Cada turno: **Pontos de Ação** para mover, atacar, usar habilidade ou item.
+### 1.1 Mapa do mundo
+- Mapa em estilo **pergaminho**, com um continente pequeno dividido em 5 regiões separadas por paredões de rocha.
+- Rio Booleano atravessa o continente; a Torre do Eco fica no canto nordeste, com a corrupção magenta se espalhando.
+- Cada região abre quando o chefe da anterior é derrotado. No prazo atual, só o **Ato 1** é jogável.
+
+### 2. Combate por turnos (vista lateral)
+- Lumen à esquerda, inimigo(s) à direita, sobre uma pintura de fundo da região.
+- Topo: Vida e **Contexto** (a "mana") de Lumen à esquerda; nome e Vida do inimigo à direita.
+- Painel inferior: abas **Ataques** (básicos, sem custo), **Habilidades** (gastam Contexto) e **Itens**;
+  cartas de ação no centro; botão **Passar turno** à direita.
+- Contexto se recupera um pouco a cada turno; habilidades fortes exigem guardar Contexto.
 - Iniciativa definida pelos atributos.
 - Efeitos de status educativos (Viés, Alucinação, Dados Envenenados, Eco); ver `didatica.md`.
 - Vitória: Dados (XP), Tokens e itens. Derrota: volta ao último abrigo com penalidade leve.
@@ -63,6 +76,10 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - Salvamento automático nos abrigos + salvamento manual.
 - No navegador, salvo no armazenamento local.
 
+## Críticas ao gênero que vamos evitar
+- Missões repetitivas do tipo "vá de A até B e lute": nossas missões pedem **pensar** (escolher dados, checar fontes).
+- Caminhadas longas: mapa pequeno e viagem rápida entre abrigos.
+
 ## Escopo (MVP primeiro)
 | Fase | Conteúdo |
 |---|---|
@@ -74,4 +91,5 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 - `game/scripts/autoload/`: estado global (jogador, inventário, missões, salvamento).
 - `game/data/`: conteúdo em JSON (itens, habilidades, inimigos, missões, diálogos, Códex).
 - `game/scenes/`: `world/` (mapa), `battle/` (arena), `ui/` (menus e HUD), `characters/`.
+- Resolução base 1280×720, escala `canvas_items` (arte pintada, filtro linear).
 - Código em inglês; textos do jogo em português.

@@ -31,11 +31,19 @@ Detalhes em [`docs/historia.md`](docs/historia.md).
 
 Mapa completo em [`docs/didatica.md`](docs/didatica.md).
 
+## Visual
+
+![Tela inicial (arte conceitual)](docs/arte-conceitual/tela-inicial.png)
+
+| Batalha | Exploração |
+|---|---|
+| ![Batalha](docs/arte-conceitual/batalha.png) | ![Exploração](docs/arte-conceitual/exploracao.png) |
+
 ## Tecnologia
 
 - **Engine:** [Godot 4.7](https://godotengine.org/) (GDScript), renderizador *Compatibility*
 - **Plataformas:** navegador (Web) e PC
-- **Arte:** pixel art 2D, resolução base 640×360
+- **Arte:** 2D pintada (fantasia sombria + digital), resolução base 1280×720
 
 ## Estrutura do repositório
 
@@ -51,6 +59,7 @@ Tokenborn/
     ├── historia.md       # mundo, personagens e enredo
     ├── didatica.md       # objetivos de aprendizagem e como o jogo ensina
     ├── arte.md           # direção de arte e regras de assets
+    ├── arte-conceitual/  # imagens de referência aprovadas
     └── decisoes.md       # registro das decisões do projeto
 ```
 

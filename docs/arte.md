@@ -1,29 +1,46 @@
 # Direção de arte
 
-> Estética **original**: não copiamos sprites, interface, ícones nem mapas de outros jogos.
+> Estética **original**, inspirada no *tipo* de visual de RPGs de fantasia sombria pintados.
+> Não copiamos sprites, interface, logos, ícones nem mapas de outros jogos.
 
 ## Estilo
-- **Pixel art 2D**, resolução base **640×360**, escala inteira (sem borrar pixels).
-- Tema: **mundo digital com cara de fantasia sombria**. As florestas são feitas de circuitos,
-  os rios são de dados luminosos e as ruínas são de servidores antigos.
-- **Paleta:** fundos escuros (azul-petróleo e roxo). O **ciano** representa o conhecimento verdadeiro
-  (Lumen e aliados). O **magenta e vermelho** representam a corrupção (Malgoritmo e IAs enviesadas).
-- IAs corrompidas aparecem com *glitches*, cores trocadas e distorções.
+- **2D pintado à mão** (pintura digital), **não pixel art**.
+- **Mistura de fantasia sombria com digital**: névoa, florestas escuras, casas de madeira e pedra, paleta
+  dessaturada (verdes-acinzentados, azuis frios, marrons) + elementos digitais (veios de circuito nas
+  árvores, rios de dados luminosos, engrenagens, símbolos de tokens).
+- **Ciano** = conhecimento verdadeiro (Lumen e aliados). **Magenta** = corrupção (Malgoritmo e IAs enviesadas).
+- IAs corrompidas aparecem com *glitches*, brilho magenta e formas distorcidas.
+- Lumen: figura encapuzada de manto escuro, rosto de **máscara de luz ciano** com circuitos e lâmina de luz.
+
+## Arte conceitual aprovada
+| Tela | Arquivo | Notas |
+|---|---|---|
+| Tela inicial | [`arte-conceitual/tela-inicial.png`](arte-conceitual/tela-inicial.png) | Logo metálico "Tokenborn"; trocar "Press Start" por texto em português no jogo |
+| Batalha | [`arte-conceitual/batalha.png`](arte-conceitual/batalha.png) | Vista lateral; interface com abas e cartas de ícones; rio de dados ao fundo |
+| Exploração | [`arte-conceitual/exploracao.png`](arte-conceitual/exploracao.png) | Babbagem em vista 3/4, mais sombria; HUD com ícones, barras e minimapa |
+| Mapa-múndi | [`arte-conceitual/mapa-mundi.png`](arte-conceitual/mapa-mundi.png) | Pergaminho; 5 regiões; corrupção magenta a nordeste |
+
+## Como a arte entra no jogo
+1. **Tela inicial e fundos de batalha:** pintura inteira como fundo; a interface é desenhada pelo Godot por cima.
+2. **Exploração:** uma pintura grande por área, com colisões invisíveis; personagens são imagens separadas.
+3. **Personagens e inimigos:** gerados um a um, com fundo transparente, no estilo acima.
 
 ## Tamanhos
 | Elemento | Tamanho |
 |---|---|
-| Tiles do mapa | 16×16 |
-| Personagens no mapa | 16×16 ou 16×24 |
-| Personagens na batalha | 32×32 a 48×48 |
-| Retratos de diálogo | 64×64 |
-| Ícones de itens | 16×16 |
+| Resolução base do jogo | 1280×720 |
+| Fundos de batalha / tela inicial | 1920×1080 (ou 1376×768 dos conceitos) |
+| Pintura de área de exploração | 2048×2048 ou maior |
+| Personagens na batalha | ~300–450 px de altura |
+| Personagens na exploração | ~48–64 px de altura |
+| Retratos de diálogo | 256×256 |
+| Ícones de itens e habilidades | 128×128 |
 
-## Fontes de assets
-1. Pacotes **CC0** (ex.: Kenney.nl, OpenGameArt com licença CC0) adaptados à paleta.
-2. Arte própria (Aseprite ou LibreSprite).
-3. **Todo asset de terceiros deve ser registrado em `game/assets/CREDITS.md`.**
+## Origem dos assets
+1. **Imagens geradas por IA** (Antigravity, Canva) a partir de prompts próprios, registrados em `game/assets/CREDITS.md`.
+2. Pacotes **CC0** (Kenney.nl, OpenGameArt com licença CC0) para áudio e elementos de interface.
+3. **Todo asset de terceiros ou gerado deve ser registrado em `game/assets/CREDITS.md`.**
 
 ## Áudio
-- Música ambiente sintetizada/chiptune; efeitos sonoros "digitais".
+- Música ambiente sombria com timbres eletrônicos suaves; efeitos sonoros "digitais".
 - Fontes sugeridas: pacotes CC0 do Kenney e do OpenGameArt.
