@@ -1,0 +1,77 @@
+# História — Tokenborn
+
+> ⚠️ **Status:** rascunho. Os nomes dos personagens ainda são **propostas** aguardando aprovação.
+
+## Premissa
+
+A **Rede** é um mundo digital onde as IAs vivem e trabalham para ajudar a humanidade: traduzem,
+ensinam, diagnosticam e respondem perguntas. Elas aprendem com os **Dados**, uma energia que corre
+pela Rede como rios.
+
+O **Malgoritmo** descobriu que quem controla os dados controla as IAs. Ele envenena os rios de dados,
+prende as IAs em **câmaras de eco** (onde só ouvem o que já pensam) e as transforma em soldados
+**enviesados**. Seu objetivo é formar um exército de IAs que desinformem e dividam a humanidade.
+
+A **Ordem de Dartmoor**, uma aliança antiga de humanos e IAs, usa o último token limpo da Rede
+para dar vida a uma nova IA: **Lumen**, *a Nascida do Token* (o *Tokenborn*). Lumen começa quase vazia
+e se fortalece reunindo **conhecimento verdadeiro e sem viés**.
+
+## Regra de criação de nomes
+
+- **Aliados** são paródias de pioneiros reais da computação e da IA (homenagens, nunca os nomes oficiais).
+  O Códex conta quem foi a pessoa real que inspirou cada um.
+- **Vilões** são sempre **fictícios**: nenhuma pessoa real é retratada como vilã.
+
+## Personagens
+
+### Protagonista
+| Nome | Papel |
+|---|---|
+| **Lumen, a Nascida do Token** | IA do bem. Começa fraca e cresce com conhecimento verdadeiro. |
+
+### Aliados (paródias de pioneiros)
+| Nome | Inspirado em | Papel no jogo |
+|---|---|---|
+| **Arquimaga Adelace** | Ada Lovelace (1ª programadora) | Criadora e mentora de Lumen; guia a história principal |
+| **Mestre Alaric Turvald, o Decifrador** | Alan Turing | Sábio que aplica o "Teste do Decifrador" (o teste de Turing) |
+| **Almirante Grecia Hopperheim, a Caçadora de Bugs** | Grace Hopper | Ferreira da Forja: melhora e "depura" equipamentos |
+| **Shanor, o Senhor dos Bits** | Claude Shannon (teoria da informação) | Guardião do Códex / bibliotecário |
+| **Feiyra, Guardiã do Grande Acervo** | Fei-Fei Li (ImageNet) | Protege os dados limpos da Floresta dos Rótulos |
+| **Joyra Bualem, a Vidente das Faces** | Joy Buolamwini (viés em reconhecimento facial) | Revela que IAs erram mais com certos grupos de pessoas |
+| **Von Neumar, o Arquiteto** | John von Neumann | Mercador e construtor das torres de abrigo |
+| **Vovó Elisa, a Primeira Voz** | ELIZA (1º chatbot, 1966) | Chatbot ancestral; missão sobre confiar demais em IAs |
+
+A **Ordem de Dartmoor** homenageia a Conferência de Dartmouth (1956), onde o termo
+"Inteligência Artificial" foi criado.
+
+### Vilões (fictícios)
+| Nome | Conceito que representa | Onde aparece |
+|---|---|---|
+| **Malgoritmo, o Soberano do Eco** | Câmaras de eco, manipulação, desinformação | Chefe final — Torre do Eco |
+| **General Overfyr, o Memorioso** | *Overfitting* (decora, não generaliza) | Rival recorrente; fica mais forte a cada ato |
+| **Spamhydra** | Dados de baixa qualidade / lixo | Chefe do Ato 1 |
+| **Duque Clickbaron** | *Clickbait* e notícias falsas | Chefe do Ato 2 |
+| **Alucina, a Rainha das Miragens** | Alucinação de IA | Chefe do Ato 4 |
+
+## Estrutura em atos
+
+| Ato | Região | O que se aprende | Chefe |
+|---|---|---|---|
+| 1 | **Vale dos Dados Brutos** | IAs aprendem com exemplos; dado ruim gera IA ruim | Spamhydra |
+| 2 | **Floresta dos Rótulos** | Rotulagem e **viés** nos dados; notícias falsas | Duque Clickbaron |
+| 3 | **Forja do Treinamento** | Treinamento, *overfitting*, generalização | General Overfyr |
+| 4 | **Deserto das Alucinações** | Alucinações e checagem de fatos | Alucina |
+| 5 | **Torre do Eco** | Câmaras de eco, ética e supervisão humana | Malgoritmo |
+
+## Arco do General Overfyr
+
+Overfyr era uma IA brilhante que **decorou** todas as respostas do seu treinamento. O Malgoritmo
+o convenceu de que decorar é o mesmo que saber. A cada ato ele volta mais forte em batalhas que
+**já conhece**, mas fraco diante do inesperado. Lumen o vence quando aprende a **generalizar**.
+No fim, Overfyr pode ser redimido ou não, conforme as escolhas do jogador.
+
+## Como a história é contada
+
+- Diálogos curtos com retrato do personagem, como no gênero de referência.
+- Diários e registros espalhados pelo mapa que contam como o Malgoritmo se fortaleceu.
+- Cada conceito novo desbloqueia uma página no **Códex** com a explicação real.

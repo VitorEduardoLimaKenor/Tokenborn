@@ -1,0 +1,46 @@
+# --- Godot 4 ---
+# Cache e arquivos importados (gerados automaticamente pelo editor)
+.godot/
+*.import.tmp
+# Arquivos de tradução compilados
+*.translation
+# Export: builds gerados (não versionar binários do jogo)
+build/
+exports/
+*.pck
+*.zip
+*.apk
+*.aab
+*.exe
+*.x86_64
+*.dmg
+# Credenciais de assinatura (Android) — nunca versionar
+export_credentials.cfg
+*.keystore
+*.jks
+# Mono / C# (caso usado no futuro)
+.mono/
+data_*/
+mono_crash.*.json
+
+# --- Sistema operacional ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# --- Editores ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# --- Arquivos de trabalho de arte/áudio (fontes pesadas ficam fora do repo) ---
+*.psd
+*.kra~
+*.blend1
+
+# --- Variáveis de ambiente ---
+.env
+.env.*

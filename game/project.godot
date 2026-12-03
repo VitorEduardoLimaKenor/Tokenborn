@@ -1,0 +1,28 @@
+; Engine configuration file.
+; Gerado manualmente para o esqueleto inicial; o editor do Godot completa
+; este arquivo ao abrir o projeto pela primeira vez.
+
+config_version=5
+
+[application]
+
+config/name="Tokenborn"
+config/description="RPG educativo por turnos sobre como as IAs funcionam e falham."
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[internationalization]
+
+locale/fallback="pt_BR"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

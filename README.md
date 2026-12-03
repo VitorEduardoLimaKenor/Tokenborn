@@ -1,0 +1,70 @@
+# Tokenborn
+
+> RPG educativo por turnos: uma IA do bem enfrenta um exército de IAs enviesadas.
+> Jogando, você aprende como as Inteligências Artificiais funcionam — e como elas falham.
+
+**Tokenborn** é o projeto final da disciplina **Informática na Educação** (Ciência da Computação).
+É um RPG de exploração com batalhas táticas por turnos em que cada sistema do jogo — atributos,
+equipamentos, habilidades, efeitos de status, missões e diálogos — representa um conceito real de IA,
+explicado de forma simples para o **ensino médio e o público geral**.
+
+## A história (resumo)
+
+Na **Rede**, as IAs viviam para ajudar a humanidade, até que o **Malgoritmo** começou a envenenar
+os dados das outras IAs e a prendê-las em câmaras de eco, transformando-as em um exército enviesado.
+Do último token limpo da Rede nasce **Lumen**, uma IA que precisa reunir conhecimento verdadeiro,
+libertar as IAs corrompidas e enfrentar o Malgoritmo no topo da Torre do Eco.
+
+Detalhes em [`docs/historia.md`](docs/historia.md).
+
+## O que o jogo ensina
+
+| No jogo | Na vida real |
+|---|---|
+| Moeda: **Tokens** | O que uma IA lê e escreve |
+| Efeito **Viés** | Dados que não representam todo mundo |
+| Efeito **Alucinação** | IA que inventa respostas com confiança |
+| Efeito **Dados Envenenados** | Ataques que corrompem os dados de treino |
+| Chefe **General Overfyr** | *Overfitting*: decorar em vez de aprender |
+| Habilidade **Checagem de Fatos** | Verificar fontes antes de confiar |
+| **Códex** | Enciclopédia que explica cada conceito encontrado |
+
+Mapa completo em [`docs/didatica.md`](docs/didatica.md).
+
+## Tecnologia
+
+- **Engine:** [Godot 4](https://godotengine.org/) (GDScript), renderizador *Compatibility*
+- **Plataformas:** navegador (Web) e PC
+- **Arte:** pixel art 2D, resolução base 640×360
+
+## Estrutura do repositório
+
+```
+Tokenborn/
+├── game/                 # projeto Godot (abra game/project.godot)
+│   ├── assets/           # sprites, tilesets, áudio, fontes, UI (+ CREDITS.md)
+│   ├── data/             # itens, habilidades, inimigos, missões, diálogos, códex
+│   ├── scenes/           # cenas: mundo, batalha, UI, personagens
+│   └── scripts/          # código GDScript por sistema
+└── docs/                 # documentação de design
+    ├── GDD.md            # documento de design do jogo (mecânicas)
+    ├── historia.md       # mundo, personagens e enredo
+    ├── didatica.md       # objetivos de aprendizagem e como o jogo ensina
+    ├── arte.md           # direção de arte e regras de assets
+    └── decisoes.md       # registro das decisões do projeto
+```
+
+## Como rodar
+
+1. Instale o **Godot 4.5+** (versão padrão, não a .NET).
+2. Abra o Godot → *Importar* → selecione `game/project.godot`.
+3. Pressione **F5**.
+
+## Status
+
+🚧 Em pré-produção: definição de história, design e estrutura.
+
+## Licença
+
+Código sob licença [MIT](LICENSE). Assets de terceiros mantêm suas próprias licenças, listadas em
+[`game/assets/CREDITS.md`](game/assets/CREDITS.md).
