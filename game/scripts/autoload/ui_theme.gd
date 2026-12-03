@@ -106,9 +106,9 @@ func _build_theme() -> Theme:
 	_set_button_frames(t, "ChipButton", "chip", "chip_selected", "chip_selected", 10.0, 14.0, 6.0)
 
 	# Panels.
-	t.set_stylebox("panel", "PanelContainer", _frame("panel", 30.0, 26.0, 22.0, 0.95))
+	t.set_stylebox("panel", "PanelContainer", _frame("panel", 30.0, 26.0, 22.0))
 	t.set_type_variation("GlowPanel", "PanelContainer")
-	t.set_stylebox("panel", "GlowPanel", _frame("panel_glow", 30.0, 26.0, 22.0, 0.97))
+	t.set_stylebox("panel", "GlowPanel", _frame("panel_glow", 30.0, 26.0, 22.0))
 
 	# Text input: inset plate.
 	t.set_stylebox("normal", "LineEdit", _frame("field", 12.0, 16.0, 8.0))
