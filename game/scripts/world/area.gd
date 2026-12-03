@@ -445,6 +445,8 @@ func _spawn_player() -> void:
 	cam.limit_top = 0
 	cam.limit_right = int(size.x)
 	cam.limit_bottom = int(size.y)
+	# "camera_zoom" brings the camera closer in areas whose painting looks far away.
+	cam.zoom = Vector2.ONE * float(data.get("camera_zoom", 1.0))
 	cam.position_smoothing_enabled = true
 	cam.position_smoothing_speed = 6.0
 	player.add_child(cam)
