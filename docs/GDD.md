@@ -37,8 +37,9 @@ Melhorar equipamentos e atributos  ←  Ganhar Tokens, Dados (XP), itens e pági
 ### 1. Exploração
 - Vista de cima em 3/4, **movimento livre** (teclado/WASD ou clique), câmera seguindo Lumen.
 - Cada área é uma **pintura grande** com colisões invisíveis por cima; Lumen e NPCs são personagens separados.
-- HUD: ícones de menu no canto superior esquerdo (inventário, habilidades, mapa, Códex), barras de Vida e
-  Contexto no topo ao centro e minimapa/bússola no canto superior direito.
+- HUD (implementado): 4 botões de ícone no canto superior esquerdo (Inventário I, Códex C, Missões J, Menu Esc)
+  com avisos de novidade; Vida | emblema do nível | Contexto e barra fina de experiência no topo ao centro;
+  minimapa redondo com bússola, nome da área e tokens no canto superior direito. Missões ficam no diário (J).
 - Inimigos de missão visíveis no mapa; encontros aleatórios em áreas perigosas (ex.: Brejo do Ruído Branco).
 - Pontos de interesse: vilas (abrigos), baús, registros de história, NPCs com missões (marcados com "!").
 - **Viagem rápida entre abrigos**, para evitar caminhadas longas.

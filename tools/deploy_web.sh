@@ -18,7 +18,7 @@ if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
   git worktree add -q "$WORK" origin/gh-pages --detach
 else
   git worktree add -q --detach "$WORK"
-  (cd "$WORK" && git checkout -q --orphan gh-pages && git rm -rq . && git clean -fdxq)
+  (cd "$WORK" && git checkout -q --orphan gh-pages && git rm -rfq . && git clean -fdxq)
 fi
 cd "$WORK"
 find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +

@@ -26,6 +26,7 @@ var _faded := false
 var _hint: Label
 var _default_flip := false
 var _news: Label
+var _has_news := false
 
 
 ## `data` is the NPC entry of the area JSON; `layers_dir` holds the cut-outs (npcs/<id>.png).
@@ -157,7 +158,12 @@ func body_size() -> Vector2:
 
 
 func refresh_news() -> void:
-	_news.visible = can_talk() and DialogueData.has_news(dialogue_id, SaveManager.has_flag)
+	_has_news = can_talk() and DialogueData.has_news(dialogue_id, SaveManager.has_flag)
+	_news.visible = _has_news
+
+
+func has_news() -> bool:
+	return _has_news
 
 
 func can_talk() -> bool:

@@ -64,6 +64,14 @@ func _ready() -> void:
 			screen._explain_status(args["explain"])
 		for i in 5:
 			await get_tree().process_frame
+	# --quests opens the quest journal.
+	if args.has("quests") and screen.has_method("open_quests"):
+		SaveManager.set_flag("met_adelace")
+		SaveManager.set_flag("elisa_quest_started")
+		SaveManager.set_flag("elisa_asked_boolinho")
+		screen.open_quests()
+		for i in 5:
+			await get_tree().process_frame
 	# --unlock=token,vies opens those Códex pages; --codex shows the Códex.
 	if args.has("unlock"):
 		for id in str(args["unlock"]).split(","):

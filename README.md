@@ -15,7 +15,7 @@ explicado de forma simples para o **ensino médio e o público geral**.
 Protótipo do Ato 1 (~20–30 min): explorar Babbagem, conversar com os moradores, completar a missão
 "A Primeira Voz", derrotar o Spamling e a chefe Spamhydra.
 
-**Controles:** WASD/setas ou clique para andar · E/Espaço para conversar e vasculhar · C Códex · I inventário ·
+**Controles:** WASD/setas ou clique para andar · E/Espaço para conversar e vasculhar · C Códex · I inventário · J missões ·
 Esc menu · na batalha, clique nas cartas ou use as teclas 1, 2, 3.
 
 ## A história (resumo)

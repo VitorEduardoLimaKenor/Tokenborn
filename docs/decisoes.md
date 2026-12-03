@@ -39,3 +39,4 @@ Cada decisão importante do projeto, com data e motivo. Útil para o relatório 
 | 2026-12-03 | Batalha lateral por turnos: Ataques/Habilidades/Itens, Contexto como "mana", efeitos educativos (Viés, Alucinação, Dados Envenenados) com explicação na primeira vez | Mesmo tipo de batalha da referência, com conteúdo didático | ✅ Aprovada |
 | 2026-12-03 | Protótipo do Ato 1: missão "A Primeira Voz" (efeito ELIZA), chefe Spamhydra (cabeças que só a Limpeza de Dados queima) e tela de fim de ato com resumo | Fechar um ciclo jogável para a entrega | ✅ Aprovada |
 | 2026-12-03 | Versão Web publicada no GitHub Pages (branch gh-pages), sem threads (não exige cabeçalhos especiais) | Link direto para o professor, sem instalar nada | ✅ Aprovada |
+| 2026-12-03 | HUD no estilo da referência: botões de ícone à esquerda, Vida/nível/Contexto no centro, minimapa à direita; missões viram diário (J) | Pedido do autor: interface menor e mais organizada | ✅ Aprovada |

@@ -1,0 +1,100 @@
+class_name IconButton
+extends Button
+## Square metal button with a line-drawn icon (bag, book, scroll, gear), the shortcut key
+## in a corner and an optional badge (a number, or "!").
+
+const INK := Color("e6dcc4")
+
+var icon_kind := "bag"
+var key_hint := ""
+var _glyph: Control
+var _badge: Label
+var _badge_disc: Control
+
+
+func _init(kind := "bag", key := "", tip := "") -> void:
+	icon_kind = kind
+	key_hint = key
+	tooltip_text = tip
+	theme_type_variation = "ChipButton"
+	custom_minimum_size = Vector2(58, 58)
+	size = custom_minimum_size
+	focus_mode = Control.FOCUS_NONE
+
+
+func _ready() -> void:
+	_glyph = Control.new()
+	_glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_glyph.draw.connect(_draw_glyph)
+	add_child(_glyph)
+	mouse_entered.connect(_glyph.queue_redraw)
+	mouse_exited.connect(_glyph.queue_redraw)
+
+	if key_hint != "":
+		var k := UiTheme.label(key_hint, "MutedLabel", 11)
+		k.position = Vector2(7, 34)
+		k.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		k.add_theme_constant_override("outline_size", 3)
+		k.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(k)
+
+	# Badge: a cyan disc with the label on top.
+	_badge_disc = Control.new()
+	_badge_disc.size = Vector2(22, 22)
+	_badge_disc.position = Vector2(42, -6)
+	_badge_disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_disc.draw.connect(func(): _badge_disc.draw_circle(Vector2(11, 11), 11, UiTheme.CYAN))
+	_badge_disc.visible = false
+	add_child(_badge_disc)
+	_badge = UiTheme.label("", "", 13)
+	_badge.add_theme_font_override("font", UiTheme.body_bold)
+	_badge.add_theme_color_override("font_color", Color("061114"))
+	_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_badge.size = Vector2(22, 22)
+	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_disc.add_child(_badge)
+
+
+## "" hides the badge.
+func set_badge(text: String) -> void:
+	if _badge == null:
+		return
+	_badge.text = text
+	_badge_disc.visible = text != ""
+
+
+func _draw_glyph() -> void:
+	var c := UiTheme.CYAN if is_hovered() else INK
+	var g := _glyph
+	var w := 2.4
+	match icon_kind:
+		"bag":
+			var body := PackedVector2Array([Vector2(17, 24), Vector2(41, 24), Vector2(45, 44), Vector2(42, 47),
+				Vector2(16, 47), Vector2(13, 44), Vector2(17, 24)])
+			g.draw_polyline(body, c, w, true)
+			g.draw_arc(Vector2(29, 24), 7, PI, TAU, 12, c, w, true)  # handle
+			g.draw_polyline(PackedVector2Array([Vector2(17, 29), Vector2(29, 35), Vector2(41, 29)]), c, w, true)  # flap
+			g.draw_circle(Vector2(29, 36), 2.2, c)
+		"book":
+			g.draw_polyline(PackedVector2Array([Vector2(29, 19), Vector2(20, 16), Vector2(12, 18), Vector2(12, 42),
+				Vector2(20, 40), Vector2(29, 43), Vector2(38, 40), Vector2(46, 42), Vector2(46, 18), Vector2(38, 16), Vector2(29, 19)]), c, w, true)
+			g.draw_line(Vector2(29, 19), Vector2(29, 43), c, w, true)
+			for y in [24.0, 29.0, 34.0]:
+				g.draw_line(Vector2(16, y), Vector2(25, y + 1), Color(c, 0.7), 1.6, true)
+				g.draw_line(Vector2(33, y + 1), Vector2(42, y), Color(c, 0.7), 1.6, true)
+		"scroll":
+			g.draw_rect(Rect2(17, 17, 24, 26), c, false, w)
+			g.draw_arc(Vector2(17, 20), 4, PI * 0.5, PI * 1.5, 10, c, w, true)
+			g.draw_arc(Vector2(41, 40), 4, -PI * 0.5, PI * 0.5, 10, c, w, true)
+			for y in [24.0, 29.0, 34.0]:
+				g.draw_line(Vector2(22, y), Vector2(36, y), Color(c, 0.75), 1.6, true)
+			g.draw_line(Vector2(22, 39), Vector2(30, 39), Color(c, 0.75), 1.6, true)
+		"gear":
+			var center := Vector2(29, 30)
+			for i in 8:
+				var a := TAU * i / 8.0
+				g.draw_line(center + Vector2(cos(a), sin(a)) * 10, center + Vector2(cos(a), sin(a)) * 15, c, 4.0, true)
+			g.draw_arc(center, 10, 0, TAU, 24, c, w, true)
+			g.draw_arc(center, 4, 0, TAU, 16, c, w, true)

@@ -128,3 +128,7 @@ func _animate(dir: Vector2, delta: float) -> void:
 		_walk_time = 0.0
 		_sprite.position.y = lerpf(_sprite.position.y, 0.0, 0.3)
 		_sprite.rotation = lerpf(_sprite.rotation, 0.0, 0.3)
+
+
+func facing_left() -> bool:
+	return _sprite != null and _sprite.flip_h

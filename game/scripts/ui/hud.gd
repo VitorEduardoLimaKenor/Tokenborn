@@ -1,133 +1,179 @@
 class_name Hud
 extends CanvasLayer
-## Exploration HUD: name, level, Vida and Contexto bars, menu button, area title and a
-## short controls hint.
+## Exploration HUD, laid out like the reference game:
+##   top-left   4 icon buttons (Inventário, Códex, Missões, Menu) with badges for news;
+##   top-center Vida | level emblem | Contexto, and a thin experience bar;
+##   top-right  round minimap with compass, area name and tokens.
 
 signal menu_requested
 signal codex_requested
 signal inventory_requested
+signal quests_requested
 
-const HP_COLOR := Color("c0392b")
-const CONTEXT_COLOR := Color("2f86d6")
+const HP_COLOR := Color("b8322a")
+const CONTEXT_COLOR := Color("2f7fd0")
+const BAR_W := 230.0
 
+var _root: Control
 var _hp_bar: ProgressBar
 var _hp_text: Label
-var _context_bar: ProgressBar
-var _context_text: Label
-var _root: Control
+var _ctx_bar: ProgressBar
+var _ctx_text: Label
+var _xp_bar: ProgressBar
+var _level: Label
 var _tokens: Label
-var _codex_button: Button
-var _inventory_button: Button
-var _quest_box: VBoxContainer
+var _area_name: Label
+var _buttons: Dictionary = {}
+var minimap: Minimap
 
 
 func _ready() -> void:
 	layer = 10
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.theme = UiTheme.theme  # a CanvasLayer does not pass the window theme down
-	add_child(root)
-	_root = root
-
-	# Top-left: status panel.
-	var panel := PanelContainer.new()
-	panel.position = Vector2(16, 14)
-	panel.custom_minimum_size = Vector2(330, 0)
-	root.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	panel.add_child(box)
-	var player: Dictionary = SaveManager.data.get("player", {})
-	var head := HBoxContainer.new()
-	box.add_child(head)
-	var name_label := UiTheme.label(str(player.get("name", "Lumen")), "HeadingLabel", 22)
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name_label)
-	head.add_child(UiTheme.label("Nível %d" % int(player.get("level", 1)), "AccentLabel", 17))
-
-	var hp := _bar(HP_COLOR)
-	_hp_bar = hp.bar
-	_hp_text = hp.text
-	box.add_child(hp.root)
-	var ctx := _bar(CONTEXT_COLOR)
-	_context_bar = ctx.bar
-	_context_text = ctx.text
-	box.add_child(ctx.root)
-	_tokens = UiTheme.label("", "AccentLabel", 16)
-	box.add_child(_tokens)
-
-	# Quest tracker under the status panel.
-	var quests := PanelContainer.new()
-	quests.position = Vector2(16, 186)
-	quests.custom_minimum_size = Vector2(330, 0)
-	quests.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(quests)
-	_quest_box = VBoxContainer.new()
-	_quest_box.add_theme_constant_override("separation", 2)
-	quests.add_child(_quest_box)
-
-	# Top-right: menu.
-	var menu := UiTheme.button("Menu", "", 140)
-	menu.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	menu.offset_left = -156
-	menu.offset_right = -16
-	menu.offset_top = 16
-	menu.offset_bottom = 68
-	menu.focus_mode = Control.FOCUS_NONE
-	menu.pressed.connect(func(): menu_requested.emit())
-	root.add_child(menu)
-
-	_codex_button = UiTheme.button("Códex", "", 150)
-	_codex_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_codex_button.offset_left = -322
-	_codex_button.offset_right = -168
-	_codex_button.offset_top = 16
-	_codex_button.offset_bottom = 68
-	_codex_button.focus_mode = Control.FOCUS_NONE
-	_codex_button.pressed.connect(func(): codex_requested.emit())
-	root.add_child(_codex_button)
-
-	_inventory_button = UiTheme.button("Inventário", "", 170)
-	_inventory_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_inventory_button.offset_left = -498
-	_inventory_button.offset_right = -328
-	_inventory_button.offset_top = 16
-	_inventory_button.offset_bottom = 68
-	_inventory_button.focus_mode = Control.FOCUS_NONE
-	_inventory_button.pressed.connect(func(): inventory_requested.emit())
-	root.add_child(_inventory_button)
-
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.theme = UiTheme.theme  # a CanvasLayer does not pass the window theme down
+	add_child(_root)
+	_build_buttons()
+	_build_bars()
 	refresh()
+
+
+## Called by the area once it exists (the minimap needs its map and player).
+func setup(area: Area) -> void:
+	minimap = Minimap.new()
+	minimap.size = Vector2(150, 150)
+	minimap.position = Vector2(1280 - 150 - 22, 20)
+	minimap.setup(area)
+	_root.add_child(minimap)
+	_area_name = UiTheme.label(str(area.data.get("name", "")), "HeadingLabel", 16)
+	_area_name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_area_name.add_theme_constant_override("outline_size", 5)
+	_area_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_area_name.size = Vector2(200, 24)
+	_area_name.position = minimap.position + Vector2(-25, 160)
+	_root.add_child(_area_name)
+	_tokens = UiTheme.label("", "AccentLabel", 16)
+	_tokens.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_tokens.add_theme_constant_override("outline_size", 5)
+	_tokens.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_tokens.size = Vector2(120, 24)
+	_tokens.position = minimap.position + Vector2(-132, 4)
+	_tokens.tooltip_text = "Tokens"
+	_root.add_child(_tokens)
+	refresh()
+
+
+func _build_buttons() -> void:
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.position = Vector2(16, 16)
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	_root.add_child(grid)
+	for spec in [["inventory", "bag", "I", "Inventário (I)", inventory_requested],
+			["codex", "book", "C", "Códex (C)", codex_requested],
+			["quests", "scroll", "J", "Missões (J)", quests_requested],
+			["menu", "gear", "Esc", "Menu (Esc)", menu_requested]]:
+		var b := IconButton.new(spec[1], spec[2], spec[3])
+		var sig: Signal = spec[4]
+		b.pressed.connect(func(): sig.emit())
+		grid.add_child(b)
+		_buttons[spec[0]] = b
 
 
 func _bar(fill_color: Color) -> Dictionary:
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(0, 24)
+	holder.custom_minimum_size = Vector2(BAR_W, 24)
 	var bar := ProgressBar.new()
 	bar.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bar.show_percentage = false
 	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color("070b0f")
-	bg.border_color = Color("3a4a57")
+	bg.bg_color = Color("06090d")
+	bg.border_color = Color("4a5b68")
 	bg.set_border_width_all(1)
-	bg.set_corner_radius_all(3)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = fill_color
-	fill.border_color = fill_color.lightened(0.35)
-	fill.border_width_top = 1
-	fill.set_corner_radius_all(3)
+	fill.border_color = fill_color.lightened(0.4)
+	fill.border_width_top = 2
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fill)
 	holder.add_child(bar)
-	var text := UiTheme.label("", "", 15)
+	var text := UiTheme.label("", "", 14)
 	text.set_anchors_preset(Control.PRESET_FULL_RECT)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	text.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	text.add_theme_constant_override("outline_size", 4)
 	holder.add_child(text)
 	return {"root": holder, "bar": bar, "text": text}
+
+
+func _build_bars() -> void:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size = Vector2(BAR_W * 2 + 110, 0)
+	frame.position = Vector2(640 - (BAR_W * 2 + 110) / 2.0, 10)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb: StyleBoxTexture = UiTheme.theme.get_stylebox("panel", "PanelContainer").duplicate()
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 8
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	frame.add_theme_stylebox_override("panel", sb)
+	_root.add_child(frame)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 5)
+	frame.add_child(v)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	var hp := _bar(HP_COLOR)
+	_hp_bar = hp.bar
+	_hp_text = hp.text
+	row.add_child(hp.root)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(74, 24)
+	row.add_child(gap)
+	var ctx := _bar(CONTEXT_COLOR)
+	_ctx_bar = ctx.bar
+	_ctx_text = ctx.text
+	_ctx_bar.fill_mode = ProgressBar.FILL_END_TO_BEGIN
+	row.add_child(ctx.root)
+	_xp_bar = ProgressBar.new()
+	_xp_bar.show_percentage = false
+	_xp_bar.custom_minimum_size = Vector2(0, 5)
+	var xbg := StyleBoxFlat.new()
+	xbg.bg_color = Color("06090d")
+	var xfill := StyleBoxFlat.new()
+	xfill.bg_color = Color("d8b25a")
+	_xp_bar.add_theme_stylebox_override("background", xbg)
+	_xp_bar.add_theme_stylebox_override("fill", xfill)
+	_xp_bar.tooltip_text = "Experiência (Dados)"
+	v.add_child(_xp_bar)
+
+	# Level emblem over the middle, between the two bars.
+	var emblem := Control.new()
+	emblem.size = Vector2(70, 70)
+	emblem.position = Vector2(640 - 35, 4)
+	emblem.mouse_filter = Control.MOUSE_FILTER_PASS
+	emblem.tooltip_text = "Nível"
+	emblem.draw.connect(func():
+		var c := Vector2(35, 35)
+		emblem.draw_circle(c, 33, Color("10171e"))
+		emblem.draw_circle(c, 27, Color("16303a"))
+		emblem.draw_arc(c, 33, 0, TAU, 48, Color("6b7d8c"), 2.5, true)
+		emblem.draw_arc(c, 27, 0, TAU, 48, Color(UiTheme.CYAN, 0.7), 1.5, true)
+		for i in 4:
+			var a := TAU * i / 4.0 + PI / 4.0
+			emblem.draw_circle(c + Vector2(cos(a), sin(a)) * 30, 2.5, UiTheme.CYAN))
+	_root.add_child(emblem)
+	_level = UiTheme.label("1", "TitleLabel", 26)
+	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_level.size = emblem.size
+	_level.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	emblem.add_child(_level)
 
 
 func refresh() -> void:
@@ -138,42 +184,27 @@ func refresh() -> void:
 	_hp_bar.max_value = stats.max_hp
 	_hp_bar.value = hp
 	_hp_text.text = "Vida %d / %d" % [hp, stats.max_hp]
-	_context_bar.max_value = stats.max_context
-	_context_bar.value = context
-	_context_text.text = "Contexto %d / %d" % [context, stats.max_context]
-	_tokens.text = "◆ %d tokens" % int(player.get("tokens", 0))
-	_refresh_quests()
+	_ctx_bar.max_value = stats.max_context
+	_ctx_bar.value = context
+	_ctx_text.text = "Contexto %d / %d" % [context, stats.max_context]
+	var level := int(player.get("level", 1))
+	_level.text = str(level)
+	_xp_bar.max_value = level * int(Battle.rules().get("xp_per_level", 100))
+	_xp_bar.value = int(player.get("xp", 0))
+	if _tokens:
+		_tokens.text = "◆ %d" % int(player.get("tokens", 0))
 	var unread := CodexData.unread_count()
-	_codex_button.text = "Códex (%d)" % unread if unread > 0 else "Códex"
-	_codex_button.theme_type_variation = "PrimaryButton" if unread > 0 else ""
-
-
-func _refresh_quests() -> void:
-	for child in _quest_box.get_children():
-		child.queue_free()
-	_quest_box.add_child(UiTheme.label("Missões", "HeadingLabel", 18))
-	var shown := 0
-	for q in QuestData.quests():
-		var i := QuestData.step_index(q)
-		if i < 0:
-			continue
-		var done: bool = i >= q["steps"].size()
-		if done and q["type"] != "main":
-			continue
-		var title := UiTheme.label(("◆ " if q["type"] == "main" else "◇ ") + q["name"], "AccentLabel", 15)
-		_quest_box.add_child(title)
-		var step := UiTheme.wrapped_label("Concluída!" if done else q["steps"][i]["text"], "MutedLabel", 14)
-		step.custom_minimum_size = Vector2(300, 0)
-		_quest_box.add_child(step)
-		shown += 1
-	_quest_box.get_parent().visible = shown > 0
+	_buttons["codex"].set_badge(str(unread) if unread > 0 else "")
+	var points := int(player.get("unspent_points", 0))
+	_buttons["inventory"].set_badge("+%d" % points if points > 0 else "")
+	_buttons["quests"].set_badge("!" if QuestJournal.has_updates() else "")
 
 
 ## Big area name that fades in and out, like entering a new region.
 func show_area_title(title: String, subtitle: String) -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	box.offset_top = 120
+	box.offset_top = 130
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t := UiTheme.label(title, "TitleLabel", 54)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
