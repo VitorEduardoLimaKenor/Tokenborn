@@ -15,11 +15,15 @@
           "done_flag": "defeated_gate_spamling"
         },
         {
-          "text": "Atravesse a Ponte do Bit, na Margem do Rio Booleano",
-          "done_flag": "reached_brejo"
+          "text": "Desça até a Margem do Rio Booleano e atravesse a Ponte do Bit",
+          "done_flag": "crossed_bridge"
         },
         {
-          "text": "Enfrente a Spamhydra, que saiu da Grota GIGO rio acima",
+          "text": "Siga até o covil da Spamhydra, na Grota GIGO",
+          "done_flag": "reached_grota"
+        },
+        {
+          "text": "Enfrente a Spamhydra no fundo do covil",
           "done_flag": "defeated_spamhydra"
         }
       ]
@@ -31,15 +35,15 @@
       "start_flag": "elisa_quest_started",
       "steps": [
         {
-          "text": "Pergunte ao Boolinho o que ele acha da Vovó Elisa",
+          "text": "Pergunte ao Boolinho, em Babbagem, o que ele acha da Vovó Elisa",
           "done_flag": "elisa_asked_boolinho"
         },
         {
-          "text": "Pergunte à Hedra Lamar o que ela descobriu sobre a Vovó Elisa",
+          "text": "Pergunte à Hedra Lamar, em Babbagem, o que ela descobriu sobre a Vovó Elisa",
           "done_flag": "elisa_asked_hedra"
         },
         {
-          "text": "Volte à Vovó Elisa e conte o que descobriu",
+          "text": "Volte à Vovó Elisa, na Margem do Rio, e conte o que descobriu",
           "done_flag": "elisa_quest_done"
         }
       ]

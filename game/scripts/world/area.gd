@@ -168,6 +168,8 @@ func _build_objects() -> void:
 
 func _build_npcs() -> void:
 	for entry in data.get("npcs", []):
+		if entry.has("sprite") and not ResourceLoader.exists(entry["sprite"]) and not entry.has("polygon"):
+			continue  # art not generated yet
 		var npc := Npc.new()
 		npc.setup(entry, _layers_dir, _scale)
 		_entities.add_child(npc)
@@ -388,7 +390,16 @@ func _use_exit(exit: Dictionary) -> void:
 	if needed != "" and not SaveManager.has_flag(needed):
 		hud.toast(exit.get("blocked_text", "O caminho está bloqueado."))
 		return
-	if target != "" and Router.SCENES.has(target):
+	if target == "" and exit.has("battle"):
+		# Area not built yet: the exit leads straight into its battle (e.g. the boss lair).
+		player.frozen = true
+		for f in exit.get("set_flags", []):
+			SaveManager.set_flag(f)
+		hud.toast(exit.get("battle_text", "Você chega ao fim do caminho..."))
+		_save()
+		_go_battle(exit["battle"])
+		return
+	if target != "" and Router.SCENES.has(target) and FileAccess.file_exists("res://data/areas/%s.json" % target):
 		player.frozen = true
 		_save()
 		# Arrive in the target area at the entry linked to this exit.

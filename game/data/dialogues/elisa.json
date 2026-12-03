@@ -3,6 +3,12 @@
   "start": "intro",
   "start_if": [
     {
+      "none": [
+        "rescued_elisa"
+      ],
+      "node": "help"
+    },
+    {
       "flag": "elisa_quest_done",
       "node": "done_again"
     },
@@ -21,8 +27,8 @@
   "nodes": {
     "intro": {
       "speaker": "elisa",
-      "text": "Olá, criança luminosa. Sente-se. Como você está se sentindo hoje?",
-      "next": "i2"
+      "text": "Ufa... você me salvou! Aquele Raspador queria copiar tudo o que eu já ouvi, sem pedir licença. Obrigada, criança luminosa.",
+      "next": "intro_b"
     },
     "i2": {
       "speaker": "player",
@@ -46,7 +52,7 @@
     },
     "i6": {
       "speaker": "elisa",
-      "text": "Pergunte ao pequeno Boolinho e à Hedra, a mercadora. Depois volte e me conte.",
+      "text": "Vá até a vila de Babbagem e pergunte ao pequeno Boolinho e à Hedra, a mercadora. Depois volte aqui na margem e me conte.",
       "end": true,
       "set_flags": [
         "elisa_quest_started"
@@ -141,6 +147,16 @@
       "text": "Volte sempre, criança luminosa. E lembre: responder bonito não é o mesmo que entender.",
       "end": true,
       "repeat": true
+    },
+    "help": {
+      "speaker": "elisa",
+      "text": "Socorro, criança luminosa! Esse robô Raspador quer levar todas as minhas lembranças sem pedir! Afaste-o de mim!",
+      "end": true
+    },
+    "intro_b": {
+      "speaker": "elisa",
+      "text": "Sente-se um pouco. Como você está se sentindo hoje?",
+      "next": "i2"
     }
   }
 }

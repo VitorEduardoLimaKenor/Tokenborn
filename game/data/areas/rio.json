@@ -13,17 +13,17 @@
  ],
  "battle_bg": "res://assets/backgrounds/battle/babbagem.jpg",
  "spawn": [
-  110,
-  670
+  1290,
+  110
  ],
  "entries": {
   "from_babbagem": [
-   110,
-   670
-  ],
-  "from_brejo": [
    1290,
    110
+  ],
+  "from_grota": [
+   110,
+   670
   ]
  },
  "walkable": [
@@ -213,7 +213,34 @@
   ]
  ],
  "props": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "elisa",
+   "name": "Vovó Elisa",
+   "sprite": "res://assets/sprites/npcs/elisa.png",
+   "feet": [
+    1185,
+    318
+   ],
+   "height": 86,
+   "facing": "left",
+   "character": "elisa",
+   "dialogue": "elisa"
+  },
+  {
+   "id": "atanasio",
+   "name": "Soldado Atanásio",
+   "sprite": "res://assets/sprites/npcs/atanasio.png",
+   "feet": [
+    455,
+    415
+   ],
+   "height": 96,
+   "facing": "right",
+   "character": "atanasio",
+   "dialogue": "atanasio"
+  }
+ ],
  "objects": [],
  "lights": [
   {
@@ -284,37 +311,6 @@
    "target": "babbagem",
    "target_entry": "from_rio",
    "direction": [
-    -0.6,
-    0.8
-   ],
-   "arrow": [
-    60,
-    700
-   ],
-   "zone": [
-    [
-     0,
-     650
-    ],
-    [
-     40,
-     650
-    ],
-    [
-     60,
-     768
-    ],
-    [
-     0,
-     768
-    ]
-   ]
-  },
-  {
-   "id": "to_brejo",
-   "label": "Brejo do Ruído Branco",
-   "target": "",
-   "direction": [
     0.8,
     -0.5
    ],
@@ -340,9 +336,72 @@
      120
     ]
    ]
+  },
+  {
+   "id": "to_grota",
+   "label": "Covil da Spamhydra",
+   "target": "",
+   "target_entry": "from_rio",
+   "direction": [
+    -0.6,
+    0.8
+   ],
+   "arrow": [
+    60,
+    700
+   ],
+   "zone": [
+    [
+     0,
+     650
+    ],
+    [
+     40,
+     650
+    ],
+    [
+     60,
+     768
+    ],
+    [
+     0,
+     768
+    ]
+   ],
+   "requires_flag": "talked_atanasio",
+   "blocked_text": "Fale com o soldado ferido antes de seguir.",
+   "battle": {
+    "enemies": [
+     "spamhydra"
+    ],
+    "flag": "defeated_spamhydra",
+    "background": "res://assets/backgrounds/battle/grota.jpg",
+    "win_scene": "act1_end",
+    "tint": "ffffff"
+   },
+   "battle_text": "Você desce até a Grota GIGO... a Spamhydra desperta!",
+   "set_flags": [
+    "reached_grota"
+   ]
   }
  ],
  "encounters": [
+  {
+   "id": "elisa_attack",
+   "enemies": [
+    "raspador",
+    "spamling"
+   ],
+   "flag": "rescued_elisa",
+   "sprite": "res://assets/sprites/enemies/raspador.png",
+   "feet": [
+    1120,
+    305
+   ],
+   "height": 72,
+   "trigger_radius": 70,
+   "warning": "Um Raspador está atacando a Vovó Elisa!"
+  },
   {
    "id": "rio_duplicata",
    "enemies": [
@@ -355,24 +414,9 @@
     262
    ],
    "height": 100,
-   "trigger_radius": 50,
-   "warning": "Uma Duplicata bloqueia a Ponte do Bit!"
-  },
-  {
-   "id": "rio_raspador",
-   "enemies": [
-    "raspador",
-    "spamling"
-   ],
-   "flag": "defeated_rio_raspador",
-   "sprite": "res://assets/sprites/enemies/raspador.png",
-   "feet": [
-    1125,
-    215
-   ],
-   "height": 72,
-   "trigger_radius": 55,
-   "warning": "Um Raspador está pegando tudo o que encontra!"
+   "trigger_radius": 62,
+   "warning": "Uma Duplicata surge na ponte!",
+   "hidden": true
   },
   {
    "id": "rio_lacuna",
@@ -386,50 +430,37 @@
     560
    ],
    "height": 96,
-   "trigger_radius": 50,
-   "warning": "Uma Lacuna surge do caminho!"
-  },
-  {
-   "id": "spamhydra",
-   "enemies": [
-    "spamhydra"
-   ],
-   "flag": "defeated_spamhydra",
-   "sprite": "res://assets/sprites/enemies/spamhydra.png",
-   "feet": [
-    1215,
-    185
-   ],
-   "height": 190,
-   "trigger_radius": 85,
-   "warning": "A Spamhydra sai da Grota GIGO!",
-   "background": "res://assets/backgrounds/battle/grota.jpg",
-   "win_scene": "act1_end",
-   "tint": "ffffff"
+   "trigger_radius": 62,
+   "warning": "Uma Lacuna salta do mato!",
+   "hidden": true
   }
  ],
  "triggers": [
   {
    "zone": [
     [
-     985,
-     200
+     520,
+     368
     ],
     [
-     1060,
-     160
+     600,
+     350
     ],
     [
-     1080,
-     320
+     640,
+     420
     ],
     [
-     990,
-     295
+     560,
+     440
+    ],
+    [
+     480,
+     400
     ]
    ],
    "set_flags": [
-    "reached_brejo"
+    "crossed_bridge"
    ],
    "message": "◆ Você atravessou a Ponte do Bit!"
   }
@@ -459,8 +490,8 @@
    "id": "reg1",
    "kind": "registro",
    "pos": [
-    1235,
-    318
+    1240,
+    250
    ],
    "height": 56,
    "record": "registro_1",
@@ -701,5 +732,122 @@
     358
    ]
   ]
+ ],
+ "random_encounters": [
+  {
+   "zone": [
+    [
+     1100,
+     95
+    ],
+    [
+     1376,
+     0
+    ],
+    [
+     1376,
+     380
+    ],
+    [
+     1220,
+     372
+    ],
+    [
+     1150,
+     352
+    ],
+    [
+     1040,
+     302
+    ],
+    [
+     988,
+     262
+    ],
+    [
+     990,
+     205
+    ]
+   ],
+   "chance": 0.12,
+   "groups": [
+    [
+     "spamling"
+    ],
+    [
+     "raspador"
+    ],
+    [
+     "spamling",
+     "spamling"
+    ]
+   ],
+   "warning": "Algo salta dos juncos!"
+  },
+  {
+   "zone": [
+    [
+     0,
+     600
+    ],
+    [
+     60,
+     400
+    ],
+    [
+     330,
+     352
+    ],
+    [
+     450,
+     375
+    ],
+    [
+     628,
+     418
+    ],
+    [
+     650,
+     445
+    ],
+    [
+     640,
+     520
+    ],
+    [
+     700,
+     600
+    ],
+    [
+     720,
+     690
+    ],
+    [
+     300,
+     722
+    ],
+    [
+     0,
+     768
+    ]
+   ],
+   "chance": 0.14,
+   "groups": [
+    [
+     "lacuna"
+    ],
+    [
+     "duplicata"
+    ],
+    [
+     "spamling",
+     "lacuna"
+    ],
+    [
+     "ruido"
+    ]
+   ],
+   "warning": "Algo surge do mato!"
+  }
  ]
 }

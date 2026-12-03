@@ -527,6 +527,15 @@
       "terms": [],
       "body": "Vi o novo general do Malgoritmo, Overfyr. Respondia a todas as perguntas do treino sem errar uma. Mas quando um soldado mudou uma única palavra da pergunta, ele travou. O Malgoritmo sorriu: \"Ele não precisa entender. Precisa só decorar\".",
       "real_life": "Isso é overfitting: decorar os exemplos de treino em vez de aprender a regra. A IA parece perfeita nos testes que já viu e falha diante do novo."
+    },
+    {
+      "id": "char_atanasio",
+      "category": "characters",
+      "title": "Soldado Atanásio",
+      "sprite": "res://assets/sprites/npcs/atanasio.png",
+      "body": "Soldado de Babbagem, o único da patrulha que voltou da Grota GIGO.",
+      "real_life": "",
+      "inspired_by": "John Atanasoff (1903–1995), físico norte-americano. Com Clifford Berry, construiu o ABC (1942), um dos primeiros computadores eletrônicos digitais, que já usava números binários (0 e 1)."
     }
   ]
 }

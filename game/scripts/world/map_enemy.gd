@@ -6,6 +6,9 @@ extends Node2D
 signal touched(encounter: Dictionary)
 
 var encounter: Dictionary = {}
+## Hidden enemies are invisible (a surprise) until the player walks into them.
+var concealed := false
+var _light: PointLight2D
 var _sprite: Sprite2D
 var _t := 0.0
 var _armed := false
@@ -32,6 +35,7 @@ func setup(data: Dictionary, art_scale: float) -> void:
 	add_child(_sprite)
 
 	var light := PointLight2D.new()
+	_light = light
 	light.texture = Ambience.radial_texture()
 	light.color = UiTheme.MAGENTA
 	light.energy = 0.3
@@ -48,8 +52,15 @@ func setup(data: Dictionary, art_scale: float) -> void:
 	zone.add_child(shape)
 	zone.body_entered.connect(func(body: Node2D):
 		if _armed and body is Player:
+			if concealed:
+				_reveal()
 			touched.emit(encounter))
 	add_child(zone)
+	concealed = bool(data.get("hidden", false))
+	if concealed:
+		_sprite.visible = false
+		_light.visible = false
+		shadow.visible = false
 	# Don't fire for a player who appears inside the zone (e.g. right after loading).
 	get_tree().create_timer(0.6).timeout.connect(func(): _armed = true)
 
@@ -58,3 +69,19 @@ func _process(delta: float) -> void:
 	_t += delta
 	_sprite.position.y = sin(_t * 2.4) * 3.0
 	_sprite.rotation = sin(_t * 1.3) * 0.04
+
+
+## The surprise: the enemy pops out of nowhere with a glitch.
+func _reveal() -> void:
+	concealed = false
+	_sprite.visible = true
+	_light.visible = true
+	for child in get_children():
+		if child is Polygon2D:
+			child.visible = true
+	_sprite.modulate = Color(2, 1, 2, 0)
+	_sprite.scale *= 0.6
+	var full := _sprite.scale / 0.6
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_sprite, "modulate", Color.WHITE, 0.25)
+	tw.tween_property(_sprite, "scale", full, 0.3).set_trans(Tween.TRANS_BACK)

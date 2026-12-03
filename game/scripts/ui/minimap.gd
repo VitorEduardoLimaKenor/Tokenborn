@@ -81,6 +81,8 @@ func _draw_map() -> void:
 		var side := d.orthogonal()
 		_map.draw_colored_polygon(PackedVector2Array([p + d * 6, p - d * 4 + side * 5, p - d * 4 - side * 5]), UiTheme.CYAN)
 	for enemy in area.find_children("*", "MapEnemy", true, false):
+		if enemy.concealed:
+			continue
 		_map.draw_circle(_to_mini(enemy.position), 4.0, UiTheme.MAGENTA)
 	for npc in area.npcs:
 		var p := _to_mini(npc.position)

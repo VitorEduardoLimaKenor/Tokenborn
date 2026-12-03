@@ -34,5 +34,9 @@
   "elisa": {
     "name": "Vovó Elisa",
     "sprite": "res://assets/sprites/npcs/elisa.png"
+  },
+  "atanasio": {
+    "name": "Soldado Atanásio",
+    "sprite": "res://assets/sprites/npcs/atanasio.png"
   }
 }

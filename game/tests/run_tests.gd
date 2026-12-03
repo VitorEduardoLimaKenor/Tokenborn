@@ -418,6 +418,8 @@ func _test_quests() -> void:
 	check(DialogueData.start_node(boolinho, SaveManager.has_flag) == "again", "depois Boolinho volta à fala normal")
 	check(not DialogueData.has_news("boolinho", SaveManager.has_flag), "sem novidade, sem !")
 	SaveManager.set_flag("elisa_asked_hedra")
+	check(DialogueData.start_node(DialogueData.load_dialogue("elisa"), SaveManager.has_flag) == "help", "Elisa pede socorro antes de ser salva")
+	SaveManager.set_flag("rescued_elisa")
 	check(DialogueData.start_node(DialogueData.load_dialogue("elisa"), SaveManager.has_flag) == "back", "Elisa espera as respostas")
 	SaveManager.set_flag("elisa_quest_done")
 	check(QuestData.is_complete(side), "missão da Elisa termina")

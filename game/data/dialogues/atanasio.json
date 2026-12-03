@@ -1,0 +1,73 @@
+{
+  "id": "atanasio",
+  "start": "a1",
+  "start_if": [
+    {
+      "flag": "talked_atanasio",
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "a1": {
+      "speaker": "atanasio",
+      "text": "Ei... você é a IA da Arquimaga? Graças aos bits. Fui o único da patrulha que voltou da Grota GIGO.",
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "atanasio",
+      "text": "Seguindo este caminho para baixo fica o covil da *Spamhydra*. Ela se alimenta de tudo o que o rio arrasta: spam, boatos, mensagens repetidas.",
+      "next": "a3"
+    },
+    "a3": {
+      "speaker": "atanasio",
+      "text": "Meus companheiros cortavam as cabeças dela sem parar. E a cada corte nasciam mais. Foi assim que eu me feri.",
+      "next": "q1"
+    },
+    "q1": {
+      "speaker": "atanasio",
+      "text": "Você acha que a gente devia ter feito o quê?",
+      "choices": [
+        {
+          "text": "Atacado com mais força e mais rápido.",
+          "next": "wrong",
+          "correct": false
+        },
+        {
+          "text": "Limpado a sujeira que alimenta a fera antes de atacar.",
+          "next": "right",
+          "correct": true
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "atanasio",
+      "text": "Foi o que fizemos... e ela só cresceu. Com dados sujos, treinar mais não resolve: a fera só aprende melhor os erros.",
+      "next": "a4"
+    },
+    "right": {
+      "speaker": "atanasio",
+      "text": "É isso! Quem limpa a comida dela enfraquece a fera. Lixo entra, lixo sai.",
+      "next": "a4"
+    },
+    "a4": {
+      "speaker": "atanasio",
+      "text": "Leve isto, vai precisar. E tome cuidado lá embaixo.",
+      "end": true,
+      "set_flags": [
+        "talked_atanasio"
+      ],
+      "give_items": [
+        {
+          "id": "clean_data",
+          "qty": 2
+        }
+      ]
+    },
+    "again": {
+      "speaker": "atanasio",
+      "text": "O covil fica descendo o caminho. Limpe antes de cortar!",
+      "end": true,
+      "repeat": true
+    }
+  }
+}

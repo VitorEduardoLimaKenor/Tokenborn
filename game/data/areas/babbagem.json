@@ -955,19 +955,6 @@
    "facing": "right",
    "character": "von_neumar",
    "dialogue": "von_neumar"
-  },
-  {
-   "id": "elisa",
-   "name": "Vovó Elisa",
-   "sprite": "res://assets/sprites/npcs/elisa.png",
-   "feet": [
-    452,
-    418
-   ],
-   "height": 56,
-   "facing": "right",
-   "character": "elisa",
-   "dialogue": "elisa"
   }
  ],
  "lights": [
